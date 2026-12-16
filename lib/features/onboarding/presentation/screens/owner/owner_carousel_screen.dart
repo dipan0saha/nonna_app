@@ -55,9 +55,8 @@ class _OwnerCarouselScreenState extends ConsumerState<OwnerCarouselScreen> {
     final coordinator = ref.read(onboardingCoordinatorProvider.notifier);
     await coordinator.setPath(OnboardingPath.owner);
     await coordinator.goToStep(OnboardingStep.signup);
-    if (mounted) {
+    if (mounted)
       context.go(OnboardingRoutes.signupPathFor(OnboardingPath.owner));
-    }
   }
 
   @override

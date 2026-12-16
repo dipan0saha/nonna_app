@@ -96,13 +96,14 @@ class _OnboardingSignupScreenState
           displayName: onboardingEmailDisplayNamePlaceholder(email),
         );
 
-    if (context.mounted) setState(() => _isSubmitting = false);
-    if (!context.mounted || !success) return;
+    if (mounted) setState(() => _isSubmitting = false);
+    if (!mounted || !success) return;
 
     await ref.read(onboardingAnalyticsProvider).trackSignUp(method: 'email');
-    if (!context.mounted) return;
+
     await navigateAfterOnboardingAuth(
       ref: ref,
+      context: context,
       usedOAuth: false,
       isSignUp: true,
     );
@@ -111,11 +112,13 @@ class _OnboardingSignupScreenState
   Future<void> _signInWithOAuth(Future<void> Function() signIn) async {
     if (_isLoading) return;
     await signIn();
-    if (!context.mounted) return;
+    if (!mounted) return;
     final auth = ref.read(authProvider);
     if (auth.isAuthenticated) {
+      await ref.read(onboardingCoordinatorProvider.notifier).setUsedOAuth(true);
       await navigateAfterOnboardingAuth(
         ref: ref,
+        context: context,
         usedOAuth: true,
         isSignUp: true,
       );

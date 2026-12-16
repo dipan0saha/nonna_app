@@ -94,6 +94,7 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
     if (auth.isAuthenticated) {
       await navigateAfterOnboardingAuth(
         ref: ref,
+        context: context,
         usedOAuth: false,
         isSignUp: false,
       );
@@ -103,11 +104,13 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
   Future<void> _signInWithOAuth(Future<void> Function() signIn) async {
     if (_isLoading) return;
     await signIn();
-    if (!context.mounted) return;
+    if (!mounted) return;
     final auth = ref.read(authProvider);
     if (auth.isAuthenticated) {
+      await ref.read(onboardingCoordinatorProvider.notifier).setUsedOAuth(true);
       await navigateAfterOnboardingAuth(
         ref: ref,
+        context: context,
         usedOAuth: true,
         isSignUp: false,
       );

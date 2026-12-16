@@ -118,13 +118,15 @@ class InvitesStatusTile extends StatelessWidget {
       children: [
         _StatusDonutChart(invitations: invitations),
         AppSpacing.verticalGapS,
-        ...displayInvitations.map(
-          (inv) => _InvitationRow(
-            invitation: inv,
-            onResend: onResend,
-            onRevoke: onRevoke,
-          ),
-        ),
+        ...displayInvitations
+            .map(
+              (inv) => _InvitationRow(
+                invitation: inv,
+                onResend: onResend,
+                onRevoke: onRevoke,
+              ),
+            )
+            .toList(),
       ],
     );
   }

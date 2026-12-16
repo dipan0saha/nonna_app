@@ -43,7 +43,7 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
 
   // Follower invite state
   List<BabyMembership> _followers = [];
-  final Set<String> _selectedFollowerIds = {};
+  Set<String> _selectedFollowerIds = {};
   bool _loadingFollowers = true;
 
   @override

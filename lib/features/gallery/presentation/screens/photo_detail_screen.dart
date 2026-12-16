@@ -299,7 +299,7 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                   final success = await ref
                       .read(photoDetailProvider.notifier)
                       .deletePhoto(photo: _resolvedPhoto!);
-                  if (success && context.mounted) {
+                  if (success && mounted) {
                     Navigator.of(context).pop();
                   }
                 }

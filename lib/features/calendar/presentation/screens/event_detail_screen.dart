@@ -110,10 +110,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
         'updated_at': DateTime.now().toUtc().toIso8601String(),
       }).eq(SupabaseTables.id, _event.id);
 
-      if (!context.mounted) return;
+      if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (e) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Failed to delete event: $e')));
