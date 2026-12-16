@@ -250,7 +250,7 @@ Use a new email (e.g. `qa-manual-owner-<runId>@nonna.qa`) unless reusing E2E use
 
 ## Section 16 — Release build smoke
 
-- [ ] **16.1** `make build-android` → install release APK.
+- [ ] **16.1** `make build-android` → installs to Drive as `LaNonna/nonna_app.apk`; install on device from Drive or `adb install -r build/app/outputs/flutter-apk/app-release.apk`.
 - [ ] **16.2** Cold start → carousel → Skip → signup.
 - [ ] **16.3** Invite deep link on release APK.
 

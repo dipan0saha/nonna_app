@@ -97,21 +97,15 @@ Widget _buildScreen(
 void main() {
   group('HomeScreen', () {
     testWidgets('renders home app bar', (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(const HomeScreenState()),
-      );
+      await tester.pumpWidget(_buildScreen(const HomeScreenState()));
       expect(find.byKey(const Key('home_app_bar')), findsOneWidget);
     });
 
-    testWidgets('shows empty prompt when no baby profile is set',
-        (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(const HomeScreenState()),
-      );
-      expect(
-        find.text('Select a baby profile to get started'),
-        findsOneWidget,
-      );
+    testWidgets('shows empty prompt when no baby profile is set', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_buildScreen(const HomeScreenState()));
+      expect(find.text('Select a baby profile to get started'), findsOneWidget);
     });
 
     testWidgets('shows shimmer cards when loading', (tester) async {
@@ -152,8 +146,9 @@ void main() {
       expect(find.text('photo_tile'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when tiles list is empty and loaded',
-        (tester) async {
+    testWidgets('shows empty state when tiles list is empty and loaded', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(
           const HomeScreenState(),
@@ -177,8 +172,9 @@ void main() {
       expect(find.text('Follower'), findsOneWidget);
     });
 
-    testWidgets('does not show role toggle for single-role user',
-        (tester) async {
+    testWidgets('does not show role toggle for single-role user', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(
           const HomeScreenState(),
@@ -191,8 +187,9 @@ void main() {
       expect(find.text('Follower'), findsNothing);
     });
 
-    testWidgets('tapping follower role chip triggers role toggle',
-        (tester) async {
+    testWidgets('tapping follower role chip triggers role toggle', (
+      tester,
+    ) async {
       UserRole? toggled;
       final notifier = _FakeHomeNotifier(
         const HomeScreenState(selectedRole: UserRole.owner),

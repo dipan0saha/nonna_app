@@ -63,8 +63,10 @@ void main() {
 
       test('display names are capitalized', () {
         for (final status in RsvpStatus.values) {
-          expect(status.displayName[0],
-              equals(status.displayName[0].toUpperCase()));
+          expect(
+            status.displayName[0],
+            equals(status.displayName[0].toUpperCase()),
+          );
         }
       });
     });

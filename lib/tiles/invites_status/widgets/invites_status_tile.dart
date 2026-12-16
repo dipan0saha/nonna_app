@@ -11,6 +11,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/core/themes/colors.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays invitation statuses with resend/revoke actions.
 class InvitesStatusTile extends StatelessWidget {
@@ -37,7 +38,7 @@ class InvitesStatusTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('invites_status_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -97,11 +98,7 @@ class InvitesStatusTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -121,15 +118,13 @@ class InvitesStatusTile extends StatelessWidget {
       children: [
         _StatusDonutChart(invitations: invitations),
         AppSpacing.verticalGapS,
-        ...displayInvitations
-            .map(
-              (inv) => _InvitationRow(
-                invitation: inv,
-                onResend: onResend,
-                onRevoke: onRevoke,
-              ),
-            )
-            .toList(),
+        ...displayInvitations.map(
+          (inv) => _InvitationRow(
+            invitation: inv,
+            onResend: onResend,
+            onRevoke: onRevoke,
+          ),
+        ),
       ],
     );
   }
@@ -251,10 +246,7 @@ class _StatusDonutChartState extends State<_StatusDonutChart> {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    '${status.displayName} ($count)',
-                    style: _labelStyle,
-                  ),
+                  Text('${status.displayName} ($count)', style: _labelStyle),
                 ],
               );
             }).toList(),
@@ -325,8 +317,9 @@ class _InvitationRow extends StatelessWidget {
                 key: Key('status_chip_${invitation.id}'),
                 label: Text(
                   invitation.status.displayName,
-                  style: context.textTheme.labelSmall
-                      ?.copyWith(color: Colors.white),
+                  style: context.textTheme.labelSmall?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
                 backgroundColor: _statusColor(invitation.status),
                 visualDensity: VisualDensity.compact,

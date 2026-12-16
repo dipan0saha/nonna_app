@@ -91,8 +91,10 @@ class _OnboardingRelationshipScreenState
               decoration: BoxDecoration(
                 color: context.nonnaTheme.sageTint,
                 borderRadius: BorderRadius.circular(999),
-                border:
-                    Border.all(color: context.nonnaTheme.sageDark, width: 1.5),
+                border: Border.all(
+                  color: context.nonnaTheme.sageDark,
+                  width: 1.5,
+                ),
               ),
               child: Text(
                 relationship,

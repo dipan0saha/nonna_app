@@ -98,8 +98,8 @@ If doc and migration disagree, **migrations + live dump win**.
 | `integration_test/onboarding_e2e_signoff_test.dart` | Owner + follower + co-owner → `/home` |
 | `integration_test/ops_device_signoff_test.dart` | OPS-010 email verify advance, OPS-P1-012 batch dedupe |
 | `integration_test/onboarding_owner_flow_test.dart` | Carousel / invite route smoke |
-| `integration_test/app_test.dart` | General app integration (Makefile default) |
-| `integration_test/FLUTTER_DRIVE_E2E_SCENARIOS.md` | Drive scenarios (legacy/extra) |
+| `integration_test/fd_00`–`fd_05` | Feature E2E scenarios (`scripts/qa_run_automation_gates.sh`) |
+| `integration_test/FLUTTER_DRIVE_E2E_SCENARIOS.md` | Scenario catalog for `fd_*` tests |
 
 ## Unit test layout
 
@@ -145,4 +145,4 @@ Paused Supabase symptom: `Failed host lookup` for project URL — restore projec
 | `scripts/qa_emulator_preflight.sh` | Section 0: device, `.env`, Supabase reachability, adb helpers (`com.la_nonna.nonna_app`) |
 | `scripts/qa_run_automation_gates.sh` | Runs integration_test smoke on `emulator-5554` (+ E2E if service role in `.env`); clears app data before run |
 
-**`fd_*` / `auth_integration_test`:** `testuser_nonna@example.com` must exist in Auth with **confirmed email**, `isOnboardingCompleted`, and at least one baby membership (or tests stop on onboarding screens).
+**`fd_*`:** `testuser_nonna@example.com` must exist in Auth with **confirmed email**, `isOnboardingCompleted`, and at least one baby membership (or tests stop on onboarding screens).

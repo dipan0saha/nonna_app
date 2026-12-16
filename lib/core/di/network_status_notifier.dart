@@ -48,7 +48,8 @@ class NetworkStatusNotifier extends Notifier<bool> {
       (results) {
         final isOnline = _isOnlineFromResults(results);
         debugPrint(
-            '🌐 Connectivity changed → ${isOnline ? "online" : "offline"}');
+          '🌐 Connectivity changed → ${isOnline ? "online" : "offline"}',
+        );
 
         if (!_previousIsOnline && isOnline) {
           // Transition: offline → online
@@ -111,7 +112,8 @@ class NetworkStatusNotifier extends Notifier<bool> {
       _previousIsOnline = true;
       state = true;
       debugPrint(
-          '🌐 Network marked online (detected via successful HTTP request)');
+        '🌐 Network marked online (detected via successful HTTP request)',
+      );
     }
   }
 

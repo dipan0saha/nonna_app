@@ -84,9 +84,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Delete Event'),
-        content: Text(
-          'Are you sure you want to delete "${_event.title}"?',
-        ),
+        content: Text('Are you sure you want to delete "${_event.title}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -112,13 +110,13 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
         'updated_at': DateTime.now().toUtc().toIso8601String(),
       }).eq(SupabaseTables.id, _event.id);
 
-      if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.of(context).pop(true);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to delete event: $e')),
-      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to delete event: $e')));
     }
   }
 
@@ -178,7 +176,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     }
     if (_resolveError != null) {
       return Scaffold(
-          body: Center(child: Text('Failed to load event: $_resolveError')));
+        body: Center(child: Text('Failed to load event: $_resolveError')),
+      );
     }
     final dateFormat = DateFormat('EEE, MMM d, yyyy – h:mm a');
     final currentUserId = ref.watch(authProvider).user?.id;
@@ -223,9 +222,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
             Text(
               _event.title,
               key: const Key('event_title_text'),
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             AppSpacing.verticalGapM,
             _DetailRow(
@@ -259,9 +258,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
               AppSpacing.verticalGapL,
               Text(
                 'Description',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               AppSpacing.verticalGapXS,
               Text(
@@ -277,9 +276,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
               Text(
                 'Guests (${_rsvps.length})',
                 key: const Key('event_guests_header'),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               AppSpacing.verticalGapXS,
               ..._rsvps.map((entry) => _GuestRow(entry: entry)),

@@ -11,10 +11,7 @@ class BabyProfileSummary {
 
   String get fullName => name;
 
-  const BabyProfileSummary({
-    required this.id,
-    required this.name,
-  });
+  const BabyProfileSummary({required this.id, required this.name});
 
   factory BabyProfileSummary.fromJson(Map<String, dynamic> json) {
     return BabyProfileSummary(
@@ -52,7 +49,9 @@ final userBabyProfilesProvider =
       .order('created_at');
 
   return (profilesResponse as List)
-      .map((json) => BabyProfileSummary.fromJson(json as Map<String, dynamic>))
+      .map(
+        (json) => BabyProfileSummary.fromJson(json as Map<String, dynamic>),
+      )
       .toList();
 });
 

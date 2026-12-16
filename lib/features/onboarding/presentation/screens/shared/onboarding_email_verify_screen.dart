@@ -70,9 +70,10 @@ class _OnboardingEmailVerifyScreenState
 
   Future<void> _maybeAdvanceIfAuthenticated() async {
     if (!ref.read(isAuthenticatedProvider) || !mounted) return;
-    await ref
-        .read(onboardingCoordinatorProvider.notifier)
-        .goToStep(OnboardingStep.completeProfile);
+    final coordinator = ref.read(onboardingCoordinatorProvider.notifier);
+    if (!coordinator.isAwaitingEmailVerification()) return;
+    await coordinator.setAwaitingEmailVerification(false);
+    await coordinator.goToStep(OnboardingStep.completeProfile);
     if (mounted) context.go(OnboardingRoutes.completeProfile);
   }
 
@@ -102,7 +103,8 @@ class _OnboardingEmailVerifyScreenState
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('No email on file. Go back and sign up again.')),
+          content: Text('No email on file. Go back and sign up again.'),
+        ),
       );
       return;
     }
@@ -182,9 +184,7 @@ class _OnboardingEmailVerifyScreenState
                   height: 1.45,
                 ),
                 children: [
-                  const TextSpan(
-                    text: 'We sent a verification link to ',
-                  ),
+                  const TextSpan(text: 'We sent a verification link to '),
                   TextSpan(
                     text: email,
                     style: TextStyle(

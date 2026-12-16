@@ -107,10 +107,7 @@ void main() {
 
     group('copyWith', () {
       test('creates a copy with updated fields', () {
-        final updated = tileConfig.copyWith(
-          displayOrder: 5,
-          isVisible: false,
-        );
+        final updated = tileConfig.copyWith(displayOrder: 5, isVisible: false);
 
         expect(updated.id, tileConfig.id);
         expect(updated.displayOrder, 5);

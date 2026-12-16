@@ -9,10 +9,7 @@ import 'package:nonna_app/core/router/app_router.dart';
 void main() {
   group('NavigationService', () {
     test('navigatorKey is a GlobalKey<NavigatorState>', () {
-      expect(
-        NavigationService.navigatorKey,
-        isA<GlobalKey<NavigatorState>>(),
-      );
+      expect(NavigationService.navigatorKey, isA<GlobalKey<NavigatorState>>());
     });
 
     test('canPop returns false when no navigator is attached', () {
@@ -48,9 +45,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp.router(routerConfig: router),
-        ),
+        ProviderScope(child: MaterialApp.router(routerConfig: router)),
       );
       await tester.pumpAndSettle();
 
@@ -63,8 +58,9 @@ void main() {
       expect(find.text('Destination'), findsOneWidget);
     });
 
-    testWidgets('canPop returns true when a route can be popped',
-        (tester) async {
+    testWidgets('canPop returns true when a route can be popped', (
+      tester,
+    ) async {
       final router = GoRouter(
         navigatorKey: NavigationService.navigatorKey,
         initialLocation: '/start',
@@ -81,9 +77,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp.router(routerConfig: router),
-        ),
+        ProviderScope(child: MaterialApp.router(routerConfig: router)),
       );
       await tester.pumpAndSettle();
 

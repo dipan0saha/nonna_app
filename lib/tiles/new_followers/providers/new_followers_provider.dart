@@ -136,10 +136,7 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch new followers: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -155,10 +152,7 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
 
   /// Refresh followers
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchFollowers(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchFollowers(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   // ==========================================
@@ -199,8 +193,9 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
 
     final profileMap = <String, Map<String, dynamic>>{
       for (final p in profilesResponse as List<dynamic>)
-        (p as Map)[SupabaseTables.userId] as String:
-            Map<String, dynamic>.from(p),
+        (p as Map)[SupabaseTables.userId] as String: Map<String, dynamic>.from(
+          p,
+        ),
     };
 
     return memberships.map((json) {
@@ -228,8 +223,10 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
       if (cachedData == null) return null;
 
       return (cachedData as List)
-          .map((json) =>
-              BabyMembership.fromJson(Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) =>
+                BabyMembership.fromJson(Map<String, dynamic>.from(json as Map)),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
@@ -248,8 +245,11 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = followers.map((f) => f.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -310,9 +310,11 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
       } else if (eventType == 'UPDATE' && newData != null) {
         final updatedFollower = BabyMembership.fromJson(newData);
         final updatedFollowers = state.followers
-            .map((follower) => _isMatchingFollower(follower, updatedFollower)
-                ? updatedFollower
-                : follower)
+            .map(
+              (follower) => _isMatchingFollower(follower, updatedFollower)
+                  ? updatedFollower
+                  : follower,
+            )
             .toList();
         final activeCount =
             updatedFollowers.where((follower) => follower.isActive).length;
@@ -327,8 +329,13 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
           final deletedBabyProfileId = oldData['baby_profile_id'] as String;
           final deletedUserId = oldData['user_id'] as String;
           final updatedFollowers = state.followers
-              .where((follower) => _isNotDeletedFollower(
-                  follower, deletedBabyProfileId, deletedUserId))
+              .where(
+                (follower) => _isNotDeletedFollower(
+                  follower,
+                  deletedBabyProfileId,
+                  deletedUserId,
+                ),
+              )
               .toList();
           final activeCount =
               updatedFollowers.where((follower) => follower.isActive).length;
@@ -348,7 +355,9 @@ class NewFollowersNotifier extends Notifier<NewFollowersState> {
 
   /// Check if follower matches the updated follower
   bool _isMatchingFollower(
-      BabyMembership follower, BabyMembership updatedFollower) {
+    BabyMembership follower,
+    BabyMembership updatedFollower,
+  ) {
     return follower.babyProfileId == updatedFollower.babyProfileId &&
         follower.userId == updatedFollower.userId;
   }

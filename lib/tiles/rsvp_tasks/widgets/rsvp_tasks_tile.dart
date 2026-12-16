@@ -11,6 +11,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/rsvp_tasks/providers/rsvp_tasks_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays events requiring an RSVP response.
 class RsvpTasksTile extends StatelessWidget {
@@ -34,7 +35,7 @@ class RsvpTasksTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('rsvp_tasks_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -95,11 +96,7 @@ class RsvpTasksTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 

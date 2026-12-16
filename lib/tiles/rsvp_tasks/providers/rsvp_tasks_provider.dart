@@ -6,6 +6,8 @@ import '../../../core/constants/supabase_tables.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/models/event.dart';
 import '../../../core/models/event_rsvp.dart';
+import '../../../core/services/realtime_service.dart';
+import '../../../core/services/realtime_subscription_manager.dart';
 
 /// Event with RSVP status
 class EventWithRSVP {
@@ -67,22 +69,23 @@ class RSVPTasksState {
 ///
 /// Manages events needing RSVP with status tracking and real-time updates.
 class RSVPTasksNotifier extends Notifier<RSVPTasksState> {
+  // Configuration
+  static const String _cacheKeyPrefix = 'rsvp_tasks';
+
+  late final RealtimeService _realtimeService;
+  late final RealtimeSubscriptionManager _subscriptionManager;
+  String? _eventsSubscriptionId;
+  String? _rsvpsSubscriptionId;
+
   @override
   RSVPTasksState build() {
+    _realtimeService = ref.read(realtimeServiceProvider);
+    _subscriptionManager = ref.read(realtimeSubscriptionManagerProvider);
     ref.onDispose(() {
       _cancelRealtimeSubscriptions();
     });
     return const RSVPTasksState();
   }
-
-  // Configuration
-  static const String _cacheKeyPrefix = 'rsvp_tasks';
-
-  late final _realtimeService = ref.read(realtimeServiceProvider);
-  String? _eventsSubscriptionId;
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
-  String? _rsvpsSubscriptionId;
 
   // ==========================================
   // Public Methods
@@ -143,10 +146,7 @@ class RSVPTasksNotifier extends Notifier<RSVPTasksState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch RSVP tasks: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -207,8 +207,9 @@ class RSVPTasksNotifier extends Notifier<RSVPTasksState> {
         .inFilter('event_id', eventIds);
 
     final rsvps = (rsvpsResponse as List)
-        .map((json) =>
-            EventRsvp.fromJson(Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) => EventRsvp.fromJson(Map<String, dynamic>.from(json as Map)),
+        )
         .toList();
 
     // Create RSVP map for quick lookup
@@ -275,8 +276,11 @@ class RSVPTasksNotifier extends Notifier<RSVPTasksState> {
           'needsResponse': eventWithRSVP.needsResponse,
         };
       }).toList();
-      await ref.read(cacheServiceProvider).put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await ref.read(cacheServiceProvider).put(
+            cacheKey,
+            jsonData,
+            ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+          );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -317,10 +321,7 @@ class RSVPTasksNotifier extends Notifier<RSVPTasksState> {
       final rsvpsStream = _realtimeService.subscribe(
         table: 'event_rsvps',
         channelName: rsvpsChannelName,
-        filter: {
-          'column': SupabaseTables.userId,
-          'value': userId,
-        },
+        filter: {'column': SupabaseTables.userId, 'value': userId},
       );
 
       _rsvpsSubscriptionId = rsvpsChannelName;

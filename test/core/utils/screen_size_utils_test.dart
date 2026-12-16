@@ -18,10 +18,14 @@ void main() {
       });
 
       test('breakpoints are in ascending order', () {
-        expect(ScreenSizeUtils.mobileBreakpoint,
-            lessThan(ScreenSizeUtils.tabletBreakpoint));
-        expect(ScreenSizeUtils.tabletBreakpoint,
-            lessThan(ScreenSizeUtils.desktopBreakpoint));
+        expect(
+          ScreenSizeUtils.mobileBreakpoint,
+          lessThan(ScreenSizeUtils.tabletBreakpoint),
+        );
+        expect(
+          ScreenSizeUtils.tabletBreakpoint,
+          lessThan(ScreenSizeUtils.desktopBreakpoint),
+        );
       });
     });
 
@@ -93,7 +97,9 @@ void main() {
             home: Builder(
               builder: (context) {
                 expect(
-                    ScreenSizeUtils.getDeviceType(context), DeviceType.mobile);
+                  ScreenSizeUtils.getDeviceType(context),
+                  DeviceType.mobile,
+                );
                 return const SizedBox();
               },
             ),
@@ -164,8 +170,9 @@ void main() {
         );
       });
 
-      testWidgets('responsive falls back to mobile when tablet is null',
-          (tester) async {
+      testWidgets('responsive falls back to mobile when tablet is null', (
+        tester,
+      ) async {
         tester.view.physicalSize = const Size(800, 1200);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.reset);
@@ -289,14 +296,16 @@ void main() {
         );
       });
 
-      testWidgets('getContentConstraints returns BoxConstraints',
-          (tester) async {
+      testWidgets('getContentConstraints returns BoxConstraints', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             home: Builder(
               builder: (context) {
-                final constraints =
-                    ScreenSizeUtils.getContentConstraints(context);
+                final constraints = ScreenSizeUtils.getContentConstraints(
+                  context,
+                );
                 expect(constraints, isA<BoxConstraints>());
                 expect(constraints.maxWidth.isFinite, true);
                 return const SizedBox();

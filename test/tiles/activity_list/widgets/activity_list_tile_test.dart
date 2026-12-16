@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/tiles/activity_list/providers/activity_list_provider.dart';
@@ -27,7 +28,7 @@ Widget _buildWidget({
   void Function(int)? onPeriodChanged,
   int selectedDays = 30,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: ActivityListTile(
         metrics: metrics,
@@ -96,14 +97,16 @@ void main() {
       expect(find.text('18'), findsOneWidget);
     });
 
-    testWidgets('shows period selector when onPeriodChanged is provided',
-        (tester) async {
+    testWidgets('shows period selector when onPeriodChanged is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onPeriodChanged: (_) {}));
       expect(find.byKey(const Key('period_selector')), findsOneWidget);
     });
 
-    testWidgets('hides period selector when onPeriodChanged is null',
-        (tester) async {
+    testWidgets('hides period selector when onPeriodChanged is null', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.byKey(const Key('period_selector')), findsNothing);
     });
@@ -115,8 +118,9 @@ void main() {
       expect(find.text('90d'), findsOneWidget);
     });
 
-    testWidgets('period selector calls onPeriodChanged when segment tapped',
-        (tester) async {
+    testWidgets('period selector calls onPeriodChanged when segment tapped', (
+      tester,
+    ) async {
       int? selected;
       await tester.pumpWidget(
         _buildWidget(onPeriodChanged: (d) => selected = d, selectedDays: 30),

@@ -165,10 +165,7 @@ class InviteAcceptNotifier extends Notifier<InviteAcceptState> {
   Future<void> accept(String token) async {
     final normalizedToken = token.trim();
     if (normalizedToken.isEmpty) {
-      state = state.copyWith(
-        status: InviteAcceptStatus.notFound,
-        error: null,
-      );
+      state = state.copyWith(status: InviteAcceptStatus.notFound, error: null);
       return;
     }
 
@@ -184,10 +181,9 @@ class InviteAcceptNotifier extends Notifier<InviteAcceptState> {
     state = state.copyWith(status: InviteAcceptStatus.accepting, error: null);
 
     try {
-      final result = await ref.read(databaseServiceProvider).rpc(
-        'accept_invitation',
-        params: {'p_token_hash': normalizedToken},
-      );
+      final result = await ref
+          .read(databaseServiceProvider)
+          .rpc('accept_invitation', params: {'p_token_hash': normalizedToken});
       if (!ref.mounted) return;
 
       final data = _asMap(result);
@@ -250,10 +246,9 @@ class InviteAcceptNotifier extends Notifier<InviteAcceptState> {
   }
 
   Future<Map<String, dynamic>?> _fetchPreview(String token) async {
-    final result = await ref.read(databaseServiceProvider).rpc(
-      'get_invitation_preview',
-      params: {'p_token_hash': token},
-    );
+    final result = await ref
+        .read(databaseServiceProvider)
+        .rpc('get_invitation_preview', params: {'p_token_hash': token});
     if (result == null) return null;
     return _asMap(result);
   }

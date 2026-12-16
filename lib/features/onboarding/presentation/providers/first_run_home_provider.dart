@@ -28,8 +28,9 @@ class FirstRunHomeNotifier extends Notifier<FirstRunHomeState> {
     final storage = ref.read(localStorageServiceProvider);
     if (!storage.isInitialized) return const FirstRunHomeState();
 
-    final pending =
-        storage.getString(OnboardingStorageKeys.firstRunPendingBabyId);
+    final pending = storage.getString(
+      OnboardingStorageKeys.firstRunPendingBabyId,
+    );
     final dismissed = <String>{};
     if (pending != null &&
         storage.getBool(OnboardingStorageKeys.firstRunDismissedKey(pending)) ==

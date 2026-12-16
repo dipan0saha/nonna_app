@@ -45,6 +45,9 @@ class AppColors {
   /// Peach tint
   static const Color peachTint = secondaryLight;
 
+  /// Girl name-segment selected background (#380, prototype apricot).
+  static const Color girlNameSegmentSelected = Color(0xFFFDC9AF);
+
   /// Muted supporting text (prototype)
   static const Color muted = Color(0xFF9B9B9B);
 
@@ -258,11 +261,7 @@ class AppColors {
 
   /// Shimmer gradient for loading states
   static final LinearGradient shimmerGradient = LinearGradient(
-    colors: [
-      shimmerBase,
-      shimmerHighlight,
-      shimmerBase,
-    ],
+    colors: [shimmerBase, shimmerHighlight, shimmerBase],
     stops: const [0.0, 0.5, 1.0],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

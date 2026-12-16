@@ -34,20 +34,14 @@ class OnboardingCarouselArt extends StatelessWidget {
 class OnboardingCarouselSlideArt {
   static Widget homeIcon() => OnboardingCarouselArt(
         backgroundColor: AppColors.sageTint,
-        child: Icon(
-          Icons.home_outlined,
-          size: 64,
-          color: AppColors.primaryDark,
-        ),
+        child:
+            Icon(Icons.home_outlined, size: 64, color: AppColors.primaryDark),
       );
 
   static Widget peopleIcon() => OnboardingCarouselArt(
         backgroundColor: AppColors.peachTint,
-        child: Icon(
-          Icons.people_outline,
-          size: 64,
-          color: AppColors.secondaryDark,
-        ),
+        child: Icon(Icons.people_outline,
+            size: 64, color: AppColors.secondaryDark),
       );
 
   static Widget calendarIcon() => OnboardingCarouselArt(

@@ -156,7 +156,7 @@ Standard workflows are consolidated into the project **[Makefile](file:///Users/
 * Format code: `make format`
 * Run test suites: `make test`
 * Update test reporting: `make test-all`
-* Automated Emulator integration tests: `make test-integration`
+* Device integration / E2E: `scripts/ops_emulator_signoff.sh`, `scripts/qa_run_automation_gates.sh` (no GitHub Actions CI)
 * Build Android APK release: `make build-android`
 * Build iOS Simulator release: `make build-ios`
 

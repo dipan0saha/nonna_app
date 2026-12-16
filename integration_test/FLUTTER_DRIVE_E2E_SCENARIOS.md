@@ -24,20 +24,20 @@ Use this account for login in all primary scenarios:
 - Password: Password123!
 
 ## Execution Mode
-You can run these using either style:
 
-1) Integration-style (recommended for current repo setup)
-- flutter test integration_test/fd_app_test.dart -d <device_id>
+Use **integration_test** with `flutter test` (Flutter Drive and `test_driver/fd_integration_driver.dart` were removed Sept 2026):
 
-2) Drive-style target execution
-- flutter drive --driver=test_driver/fd_integration_driver.dart --target=integration_test/fd_app_test.dart
+```bash
+./scripts/qa_run_automation_gates.sh
+```
+
+Or run individual scenarios, e.g. `flutter test integration_test/fd_00_auth_navigation_test.dart -d <device_id>`. For OPS sign-off see `scripts/ops_emulator_signoff.sh`.
 
 ## Flutter Drive File Prefix
 All newly created flutter drive/integration scenario files use this prefix:
 - fd_
 
 Implemented files:
-- integration_test/fd_app_test.dart
 - integration_test/fd_00_auth_navigation_test.dart
 - integration_test/fd_01_profile_followers_test.dart
 - integration_test/fd_02_feature_flows_test.dart
@@ -45,7 +45,6 @@ Implemented files:
 - integration_test/fd_04_gallery_notifications_test.dart
 - integration_test/fd_05_context_constraints_test.dart
 - integration_test/fd_scenario_utils.dart
-- test_driver/fd_integration_driver.dart
 
 ## Critical Notes Before Automating
 1. Tile visibility is dynamic. The tile-configs edge function can hide tiles when data is empty.
@@ -59,17 +58,6 @@ Use a run id in created entities to avoid collisions:
 - runId format: e2e_<yyyyMMdd_HHmmss>
 - Example event title: E2E Event e2e_20260506_201500
 - Example profile name: E2E Baby e2e_20260506_201500
-
-## Suggested File Split
-Map scenarios to your existing integration files:
-- integration_test/auth_integration_test.dart
-- integration_test/baby_profile_integration_test.dart
-- integration_test/dashboard_integration_test.dart
-- integration_test/gallery_integration_test.dart
-- integration_test/events_integration_test.dart
-- integration_test/registry_integration_test.dart
-- integration_test/gamification_integration_test.dart
-- integration_test/notifications_integration_test.dart
 
 ## Scenario Matrix
 

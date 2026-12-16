@@ -98,9 +98,9 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
 
   Future<void> _save() async {
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Baby name is required')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Baby name is required')));
       return;
     }
 
@@ -177,10 +177,7 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                     textInputAction: TextInputAction.next,
                   ),
                   AppSpacing.verticalGapM,
-                  Text(
-                    'Gender',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
+                  Text('Gender', style: Theme.of(context).textTheme.labelLarge),
                   AppSpacing.verticalGapXS,
                   SegmentedButton<Gender>(
                     segments: Gender.values
@@ -200,13 +197,15 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Expected Birth Date'),
-                    subtitle:
-                        Text(_formatDate(_expectedBirthDate) ?? 'Not set'),
+                    subtitle: Text(
+                      _formatDate(_expectedBirthDate) ?? 'Not set',
+                    ),
                     trailing: const Icon(Icons.calendar_today),
                     onTap: () => _pickDate(
                       current: _expectedBirthDate,
-                      firstDate:
-                          DateTime.now().subtract(const Duration(days: 365)),
+                      firstDate: DateTime.now().subtract(
+                        const Duration(days: 365),
+                      ),
                       lastDate: DateTime.now().add(const Duration(days: 365)),
                       onPicked: (d) => setState(() => _expectedBirthDate = d),
                     ),
@@ -214,13 +213,15 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Actual Birth Date'),
-                    subtitle:
-                        Text(_formatDate(_actualBirthDate) ?? 'Not born yet'),
+                    subtitle: Text(
+                      _formatDate(_actualBirthDate) ?? 'Not born yet',
+                    ),
                     trailing: const Icon(Icons.calendar_today),
                     onTap: () => _pickDate(
                       current: _actualBirthDate,
-                      firstDate: DateTime.now()
-                          .subtract(const Duration(days: _twoYearsInDays)),
+                      firstDate: DateTime.now().subtract(
+                        const Duration(days: _twoYearsInDays),
+                      ),
                       lastDate: DateTime.now(),
                       onPicked: (d) => setState(() => _actualBirthDate = d),
                     ),
@@ -237,7 +238,8 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                             border: OutlineInputBorder(),
                           ),
                           keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
+                            decimal: true,
+                          ),
                           textInputAction: TextInputAction.next,
                         ),
                       ),
@@ -251,7 +253,8 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                             border: OutlineInputBorder(),
                           ),
                           keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
+                            decimal: true,
+                          ),
                           textInputAction: TextInputAction.done,
                         ),
                       ),
@@ -261,8 +264,9 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                     AppSpacing.verticalGapS,
                     Text(
                       state.saveError!,
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -288,7 +292,8 @@ class _EditBabyProfileScreenState extends ConsumerState<EditBabyProfileScreen> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.error,
                       side: BorderSide(
-                          color: Theme.of(context).colorScheme.error),
+                        color: Theme.of(context).colorScheme.error,
+                      ),
                     ),
                     child: const Text('Delete Profile'),
                   ),

@@ -92,10 +92,7 @@ void main() {
 
     group('clearUser', () {
       test('does not throw when not initialized', () async {
-        await expectLater(
-          ObservabilityService.clearUser(),
-          completes,
-        );
+        await expectLater(ObservabilityService.clearUser(), completes);
       });
     });
 

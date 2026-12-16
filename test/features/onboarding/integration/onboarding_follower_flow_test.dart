@@ -6,7 +6,7 @@ import 'package:nonna_app/core/router/app_router.dart';
 import 'package:nonna_app/core/services/deep_link_service.dart';
 import 'package:nonna_app/core/utils/invitation_link_helpers.dart';
 
-import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_integration_helpers.dart';
+import '../../../../integration_test/helpers/onboarding_integration_helpers.dart';
 
 /// Follower invite deep-link path helpers (#21, #54).
 void main() {

@@ -77,138 +77,193 @@ class FakePostgrestBuilder
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> eq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> neq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> like(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> ilike(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> isFilter(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> inFilter(
-          String column, List<dynamic> values) =>
+    String column,
+    List<dynamic> values,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> contains(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> containedBy(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeAdjacent(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> overlaps(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> textSearch(
-          String column, String query,
-          {TextSearchType? type, String? config}) =>
+    String column,
+    String query, {
+    TextSearchType? type,
+    String? config,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> match(
-          Map<String, dynamic> query) =>
+    Map<String, dynamic> query,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> not(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(String filters,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(
+    String filters, {
+    String? referencedTable,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> filter(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(String column,
-      {bool ascending = false,
-      bool nullsFirst = false,
-      String? referencedTable}) {
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(
+    String column, {
+    bool ascending = false,
+    bool nullsFirst = false,
+    String? referencedTable,
+  }) {
     _orderColumn = column;
     _ascending = ascending;
     return this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
   }
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(int count,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(
+    int count, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(int from, int to,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(
+    int from,
+    int to, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
@@ -232,23 +287,26 @@ class FakePostgrestBuilder
           Map<String, dynamic>, Map<String, dynamic>>;
 
   @override
-  PostgrestBuilder<String, String, String> explain(
-          {bool analyze = false,
-          bool verbose = false,
-          bool settings = false,
-          bool buffers = false,
-          bool wal = false}) =>
+  PostgrestBuilder<String, String, String> explain({
+    bool analyze = false,
+    bool verbose = false,
+    bool settings = false,
+    bool buffers = false,
+    bool wal = false,
+  }) =>
       this as PostgrestBuilder<String, String, String>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> select(
-          [String columns = '*']) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> select([
+    String columns = '*',
+  ]) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
   Future<U> then<U>(
-      FutureOr<U> Function(List<Map<String, dynamic>> value) onValue,
-      {Function? onError}) async {
+    FutureOr<U> Function(List<Map<String, dynamic>> value) onValue, {
+    Function? onError,
+  }) async {
     if (_delay != null) {
       await Future.delayed(_delay);
     }
@@ -306,135 +364,190 @@ class FakePostgrestUpdateBuilder
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> eq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> neq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> like(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> ilike(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> isFilter(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> inFilter(
-          String column, List<dynamic> values) =>
+    String column,
+    List<dynamic> values,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> contains(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> containedBy(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeAdjacent(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> overlaps(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> textSearch(
-          String column, String query,
-          {TextSearchType? type, String? config}) =>
+    String column,
+    String query, {
+    TextSearchType? type,
+    String? config,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> match(
-          Map<String, dynamic> query) =>
+    Map<String, dynamic> query,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> not(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(String filters,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(
+    String filters, {
+    String? referencedTable,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> filter(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(String column,
-          {bool ascending = false,
-          bool nullsFirst = false,
-          String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(
+    String column, {
+    bool ascending = false,
+    bool nullsFirst = false,
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(int count,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(
+    int count, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(int from, int to,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(
+    int from,
+    int to, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
@@ -456,23 +569,26 @@ class FakePostgrestUpdateBuilder
           Map<String, dynamic>, Map<String, dynamic>>;
 
   @override
-  PostgrestBuilder<String, String, String> explain(
-          {bool analyze = false,
-          bool verbose = false,
-          bool settings = false,
-          bool buffers = false,
-          bool wal = false}) =>
+  PostgrestBuilder<String, String, String> explain({
+    bool analyze = false,
+    bool verbose = false,
+    bool settings = false,
+    bool buffers = false,
+    bool wal = false,
+  }) =>
       this as PostgrestBuilder<String, String, String>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> select(
-          [String columns = '*']) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> select([
+    String columns = '*',
+  ]) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
   Future<U> then<U>(
-      FutureOr<U> Function(List<Map<String, dynamic>> value) onValue,
-      {Function? onError}) async {
+    FutureOr<U> Function(List<Map<String, dynamic>> value) onValue, {
+    Function? onError,
+  }) async {
     return onValue(_data != null ? [_data] : []);
   }
 }
@@ -484,135 +600,190 @@ class FakePostgrestDeleteBuilder
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> eq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> neq(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> gte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lt(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> lte(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> like(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> ilike(
-          String column, String pattern) =>
+    String column,
+    String pattern,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> isFilter(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> inFilter(
-          String column, List<dynamic> values) =>
+    String column,
+    List<dynamic> values,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> contains(
-          String column, dynamic value) =>
+    String column,
+    dynamic value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> containedBy(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGt(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeGte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeLte(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> rangeAdjacent(
-          String column, String range) =>
+    String column,
+    String range,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> overlaps(
-          String column, Object value) =>
+    String column,
+    Object value,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> textSearch(
-          String column, String query,
-          {TextSearchType? type, String? config}) =>
+    String column,
+    String query, {
+    TextSearchType? type,
+    String? config,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> match(
-          Map<String, dynamic> query) =>
+    Map<String, dynamic> query,
+  ) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> not(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(String filters,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> or(
+    String filters, {
+    String? referencedTable,
+  }) =>
       this;
 
   @override
   PostgrestFilterBuilder<List<Map<String, dynamic>>> filter(
-          String column, String operator, dynamic value) =>
+    String column,
+    String operator,
+    dynamic value,
+  ) =>
       this;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(String column,
-          {bool ascending = false,
-          bool nullsFirst = false,
-          String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> order(
+    String column, {
+    bool ascending = false,
+    bool nullsFirst = false,
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(int count,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> limit(
+    int count, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(int from, int to,
-          {String? referencedTable}) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> range(
+    int from,
+    int to, {
+    String? referencedTable,
+  }) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
@@ -634,23 +805,26 @@ class FakePostgrestDeleteBuilder
           Map<String, dynamic>, Map<String, dynamic>>;
 
   @override
-  PostgrestBuilder<String, String, String> explain(
-          {bool analyze = false,
-          bool verbose = false,
-          bool settings = false,
-          bool buffers = false,
-          bool wal = false}) =>
+  PostgrestBuilder<String, String, String> explain({
+    bool analyze = false,
+    bool verbose = false,
+    bool settings = false,
+    bool buffers = false,
+    bool wal = false,
+  }) =>
       this as PostgrestBuilder<String, String, String>;
 
   @override
-  PostgrestFilterBuilder<List<Map<String, dynamic>>> select(
-          [String columns = '*']) =>
+  PostgrestFilterBuilder<List<Map<String, dynamic>>> select([
+    String columns = '*',
+  ]) =>
       this as PostgrestFilterBuilder<List<Map<String, dynamic>>>;
 
   @override
   Future<U> then<U>(
-      FutureOr<U> Function(List<Map<String, dynamic>> value) onValue,
-      {Function? onError}) async {
+    FutureOr<U> Function(List<Map<String, dynamic>> value) onValue, {
+    Function? onError,
+  }) async {
     return onValue([]);
   }
 }
@@ -664,8 +838,9 @@ class FakePostgrestInsertBuilder {
   FakePostgrestInsertBuilder select([String columns = '*']) => this;
 
   Future<List<Map<String, dynamic>>> then<R>(
-      FutureOr<R> Function(List<Map<String, dynamic>> value) onValue,
-      {Function? onError}) async {
+    FutureOr<R> Function(List<Map<String, dynamic>> value) onValue, {
+    Function? onError,
+  }) async {
     return _data;
   }
 }
@@ -681,8 +856,10 @@ class FakeSinglePostgrestBuilder
       : super(_createSingleBaseBuilder());
 
   @override
-  Future<U> then<U>(FutureOr<U> Function(Map<String, dynamic> value) onValue,
-      {Function? onError}) async {
+  Future<U> then<U>(
+    FutureOr<U> Function(Map<String, dynamic> value) onValue, {
+    Function? onError,
+  }) async {
     if (_delay != null) {
       await Future.delayed(_delay);
     }
@@ -713,8 +890,10 @@ class FakeMaybeSinglePostgrestBuilder
       : super(_createMaybeSingleBaseBuilder());
 
   @override
-  Future<U> then<U>(FutureOr<U> Function(Map<String, dynamic>? value) onValue,
-      {Function? onError}) async {
+  Future<U> then<U>(
+    FutureOr<U> Function(Map<String, dynamic>? value) onValue, {
+    Function? onError,
+  }) async {
     if (_delay != null) {
       await Future.delayed(_delay);
     }

@@ -43,9 +43,7 @@ _FakeSyncManager _makeFakeSyncManager() {
   final fakeClient = SupabaseClient(
     'https://fake.supabase.co',
     'fake-anon-key',
-    realtimeClientOptions: const RealtimeClientOptions(
-      eventsPerSecond: 10,
-    ),
+    realtimeClientOptions: const RealtimeClientOptions(eventsPerSecond: 10),
   );
   return _FakeSyncManager(RealtimeService(fakeClient));
 }
@@ -96,68 +94,76 @@ void main() {
     // -------------------------------------------------------------------------
     // 2. Goes offline
     // -------------------------------------------------------------------------
-    test('2. state becomes false when stream emits ConnectivityResult.none',
-        () async {
-      container = makeContainer();
-      expect(container.read(isOnlineProvider), isTrue);
+    test(
+      '2. state becomes false when stream emits ConnectivityResult.none',
+      () async {
+        container = makeContainer();
+        expect(container.read(isOnlineProvider), isTrue);
 
-      fakeConnectivity.emit([ConnectivityResult.none]);
-      await Future<void>.delayed(Duration.zero);
+        fakeConnectivity.emit([ConnectivityResult.none]);
+        await Future<void>.delayed(Duration.zero);
 
-      expect(container.read(isOnlineProvider), isFalse);
-    });
+        expect(container.read(isOnlineProvider), isFalse);
+      },
+    );
 
     // -------------------------------------------------------------------------
     // 3. Comes back online
     // -------------------------------------------------------------------------
-    test('3. state becomes true again when stream emits wifi after none',
-        () async {
-      container = makeContainer();
-      expect(container.read(isOnlineProvider), isTrue);
+    test(
+      '3. state becomes true again when stream emits wifi after none',
+      () async {
+        container = makeContainer();
+        expect(container.read(isOnlineProvider), isTrue);
 
-      fakeConnectivity.emit([ConnectivityResult.none]);
-      await Future<void>.delayed(Duration.zero);
-      expect(container.read(isOnlineProvider), isFalse);
+        fakeConnectivity.emit([ConnectivityResult.none]);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(isOnlineProvider), isFalse);
 
-      fakeConnectivity.emit([ConnectivityResult.wifi]);
-      await Future<void>.delayed(Duration.zero);
-      expect(container.read(isOnlineProvider), isTrue);
-    });
+        fakeConnectivity.emit([ConnectivityResult.wifi]);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(isOnlineProvider), isTrue);
+      },
+    );
 
     // -------------------------------------------------------------------------
     // 4. Reconnect triggers SyncManager.forceFullSync exactly once
     // -------------------------------------------------------------------------
-    test('4. forceFullSync called exactly once on offline→online transition',
-        () async {
-      container = makeContainer();
-      expect(container.read(isOnlineProvider), isTrue);
-      expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
+    test(
+      '4. forceFullSync called exactly once on offline→online transition',
+      () async {
+        container = makeContainer();
+        expect(container.read(isOnlineProvider), isTrue);
+        expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
 
-      fakeConnectivity.emit([ConnectivityResult.none]);
-      await Future<void>.delayed(Duration.zero);
-      expect(container.read(isOnlineProvider), isFalse);
-      expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
+        fakeConnectivity.emit([ConnectivityResult.none]);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(isOnlineProvider), isFalse);
+        expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
 
-      fakeConnectivity.emit([ConnectivityResult.wifi]);
-      await Future<void>.delayed(Duration.zero);
-      expect(container.read(isOnlineProvider), isTrue);
-      expect(fakeSyncManager.forceFullSyncCallCount, equals(1));
-    });
+        fakeConnectivity.emit([ConnectivityResult.wifi]);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(isOnlineProvider), isTrue);
+        expect(fakeSyncManager.forceFullSyncCallCount, equals(1));
+      },
+    );
 
     // -------------------------------------------------------------------------
     // 5. Online→online (no transition) — forceFullSync NOT called
     // -------------------------------------------------------------------------
-    test('5. forceFullSync NOT called on online→online (no real transition)',
-        () async {
-      container = makeContainer();
-      expect(container.read(isOnlineProvider), isTrue);
+    test(
+      '5. forceFullSync NOT called on online→online (no real transition)',
+      () async {
+        container = makeContainer();
+        expect(container.read(isOnlineProvider), isTrue);
 
-      // Emit online again — previousIsOnline was already true.
-      fakeConnectivity.emit([ConnectivityResult.wifi]);
-      await Future<void>.delayed(Duration.zero);
-      expect(container.read(isOnlineProvider), isTrue);
-      expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
-    });
+        // Emit online again — previousIsOnline was already true.
+        fakeConnectivity.emit([ConnectivityResult.wifi]);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(isOnlineProvider), isTrue);
+        expect(fakeSyncManager.forceFullSyncCallCount, equals(0));
+      },
+    );
 
     // -------------------------------------------------------------------------
     // 6. Multiple reconnect cycles — forceFullSync count tracks correctly

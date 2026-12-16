@@ -18,9 +18,7 @@ void main() {
     );
 
     final container = ProviderContainer(
-      overrides: [
-        localStorageServiceProvider.overrideWithValue(storage),
-      ],
+      overrides: [localStorageServiceProvider.overrideWithValue(storage)],
     );
 
     expect(

@@ -26,46 +26,31 @@ void main() {
 
     group('get', () {
       test('throws StateError when not initialized', () async {
-        expect(
-          () async => await cacheService.get('key'),
-          throwsStateError,
-        );
+        expect(() async => await cacheService.get('key'), throwsStateError);
       });
     });
 
     group('delete', () {
       test('throws StateError when not initialized', () async {
-        expect(
-          () async => await cacheService.delete('key'),
-          throwsStateError,
-        );
+        expect(() async => await cacheService.delete('key'), throwsStateError);
       });
     });
 
     group('clear', () {
       test('throws StateError when not initialized', () async {
-        expect(
-          () async => await cacheService.clear(),
-          throwsStateError,
-        );
+        expect(() async => await cacheService.clear(), throwsStateError);
       });
     });
 
     group('has', () {
       test('throws StateError when not initialized', () async {
-        expect(
-          () async => await cacheService.has('key'),
-          throwsStateError,
-        );
+        expect(() async => await cacheService.has('key'), throwsStateError);
       });
     });
 
     group('getAllKeys', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => cacheService.getAllKeys(),
-          throwsStateError,
-        );
+        expect(() => cacheService.getAllKeys(), throwsStateError);
       });
     });
   });

@@ -124,10 +124,7 @@ void main() {
 
       test('returns error for name not starting with letter', () {
         final invalid = nameSuggestion.copyWith(suggestedName: '123Name');
-        expect(
-          invalid.validate(),
-          'Suggested name must start with a letter',
-        );
+        expect(invalid.validate(), 'Suggested name must start with a letter');
       });
 
       test('accepts name with spaces', () {
@@ -147,9 +144,7 @@ void main() {
       });
 
       test('returns true when deletedAt is set', () {
-        final deleted = nameSuggestion.copyWith(
-          deletedAt: DateTime.now(),
-        );
+        final deleted = nameSuggestion.copyWith(deletedAt: DateTime.now());
         expect(deleted.isDeleted, true);
       });
     });

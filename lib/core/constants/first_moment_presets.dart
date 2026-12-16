@@ -16,10 +16,7 @@ class FirstMomentEventPreset {
 }
 
 class FirstMomentRegistryPreset {
-  const FirstMomentRegistryPreset({
-    required this.id,
-    required this.label,
-  });
+  const FirstMomentRegistryPreset({required this.id, required this.label});
 
   final String id;
   final String label;
@@ -40,11 +37,7 @@ class FirstMomentPresets {
       label: 'Baby Shower',
       dayOffset: 7,
     ),
-    FirstMomentEventPreset(
-      id: 'due_date',
-      label: 'Due Date',
-      dayOffset: 14,
-    ),
+    FirstMomentEventPreset(id: 'due_date', label: 'Due Date', dayOffset: 14),
   ];
 
   static const List<FirstMomentRegistryPreset> expectingRegistry = [
@@ -59,11 +52,7 @@ class FirstMomentPresets {
       label: 'First Checkup',
       dayOffset: 0,
     ),
-    FirstMomentEventPreset(
-      id: 'baptism',
-      label: 'Baptism',
-      dayOffset: 7,
-    ),
+    FirstMomentEventPreset(id: 'baptism', label: 'Baptism', dayOffset: 7),
     FirstMomentEventPreset(
       id: 'first_holidays',
       label: 'First Holidays',
@@ -76,7 +65,4 @@ class FirstMomentPresets {
     FirstMomentRegistryPreset(id: 'onesies', label: 'Onesies'),
     FirstMomentRegistryPreset(id: 'bottles', label: 'Bottles'),
   ];
-
-  /// UI cap — DB trigger allows max 2 events per calendar day (#20).
-  static const int maxSelectableEvents = 2;
 }

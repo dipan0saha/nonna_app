@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/tiles/storage_usage/widgets/storage_usage_tile.dart';
@@ -27,7 +28,7 @@ Widget _buildWidget({
   String? error,
   VoidCallback? onRefresh,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: StorageUsageTile(
         info: info,
@@ -84,8 +85,9 @@ void main() {
       expect(find.byKey(const Key('storage_donut_chart')), findsOneWidget);
     });
 
-    testWidgets('shows photo count and available in detail text',
-        (tester) async {
+    testWidgets('shows photo count and available in detail text', (
+      tester,
+    ) async {
       final info = _makeInfo(photoCount: 50);
       await tester.pumpWidget(_buildWidget(info: info));
       expect(find.byKey(const Key('storage_detail_text')), findsOneWidget);

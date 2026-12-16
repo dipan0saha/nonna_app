@@ -8,14 +8,12 @@ import 'package:nonna_app/core/di/providers.dart';
 /// **Functional Requirements**: Section 3.6.4 - Additional Feature Screens
 class SettingsState {
   final bool notificationsEnabled;
-  final String language;
   final bool isSaving;
   final String? saveError;
   final bool saveSuccess;
 
   const SettingsState({
     this.notificationsEnabled = true,
-    this.language = 'en',
     this.isSaving = false,
     this.saveError,
     this.saveSuccess = false,
@@ -23,14 +21,12 @@ class SettingsState {
 
   SettingsState copyWith({
     bool? notificationsEnabled,
-    String? language,
     bool? isSaving,
     String? saveError,
     bool? saveSuccess,
   }) {
     return SettingsState(
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
-      language: language ?? this.language,
       isSaving: isSaving ?? this.isSaving,
       saveError: saveError,
       saveSuccess: saveSuccess ?? this.saveSuccess,
@@ -43,10 +39,7 @@ class SettingsNotifier extends Notifier<SettingsState> {
   @override
   SettingsState build() {
     final storage = ref.watch(localStorageServiceProvider);
-    return SettingsState(
-      notificationsEnabled: storage.isNotificationsEnabled,
-      language: storage.languageCode ?? 'en',
-    );
+    return SettingsState(notificationsEnabled: storage.isNotificationsEnabled);
   }
 
   /// Toggle notifications
@@ -56,13 +49,6 @@ class SettingsNotifier extends Notifier<SettingsState> {
         .read(localStorageServiceProvider)
         .setNotificationsEnabled(enabled);
     debugPrint('✅ Notifications toggled: $enabled');
-  }
-
-  /// Change language
-  void changeLanguage(String language) async {
-    state = state.copyWith(language: language, saveSuccess: false);
-    await ref.read(localStorageServiceProvider).setLanguageCode(language);
-    debugPrint('✅ Language changed: $language');
   }
 
   /// Save settings

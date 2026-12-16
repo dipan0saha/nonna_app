@@ -14,7 +14,6 @@ import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
 import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_analytics.dart';
-import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_follower_helpers.dart';
 
 /// Navigate from co-owner invite landing when user taps Accept (#21, #41).
 Future<void> navigateFromCoOwnerInviteAccept({
@@ -81,19 +80,18 @@ Future<void> finishCoOwnerOnboardingAndGoHome({
   }
 
   if (babyId != null) {
-    await ref.read(onboardingAnalyticsProvider).trackInvitationAccepted(
-          babyProfileId: babyId,
-        );
+    await ref
+        .read(onboardingAnalyticsProvider)
+        .trackInvitationAccepted(babyProfileId: babyId);
   }
 
   await ref.read(onboardingCoordinatorProvider.notifier).completeOnboarding();
   ref.invalidate(userBabyProfilesProvider);
 
   if (babyId != null) {
-    await ref.read(homeScreenProvider.notifier).loadTiles(
-          babyProfileId: babyId,
-          role: UserRole.owner,
-        );
+    await ref
+        .read(homeScreenProvider.notifier)
+        .loadTiles(babyProfileId: babyId, role: UserRole.owner);
   }
 
   if (context.mounted) context.go('/home');

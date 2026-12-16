@@ -54,15 +54,19 @@ void main() {
       // Add ALL default mock behaviors BEFORE creating container
       when(mockCacheService.isInitialized).thenReturn(true);
       when(mockCacheService.get(any)).thenAnswer((_) async => null);
-      when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mockDatabaseService.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mockStorageService.uploadFile(
-        filePath: anyNamed('filePath'),
-        storageKey: anyNamed('storageKey'),
-        bucket: anyNamed('bucket'),
-      )).thenAnswer((_) async => 'https://example.com/test-photo.jpg');
+      when(
+        mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mockDatabaseService.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mockStorageService.uploadFile(
+          filePath: anyNamed('filePath'),
+          storageKey: anyNamed('storageKey'),
+          bucket: anyNamed('bucket'),
+        ),
+      ).thenAnswer((_) async => 'https://example.com/test-photo.jpg');
 
       container = ProviderContainer(
         overrides: [
@@ -100,8 +104,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -126,8 +131,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -152,11 +158,13 @@ void main() {
 
       test('loads profile from cache when available', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockCacheService.get(any))
-            .thenAnswer((_) async => sampleProfile.toJson());
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => sampleProfile.toJson());
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleMembership.toJson()]);
@@ -178,8 +186,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -206,8 +215,9 @@ void main() {
       test('handles profile not found error', () async {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -222,8 +232,9 @@ void main() {
       test('handles database error gracefully', () async {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenThrow(Exception('Database error'));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenThrow(Exception('Database error'));
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -237,11 +248,13 @@ void main() {
 
       test('force refresh bypasses cache', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockCacheService.get(any))
-            .thenAnswer((_) async => sampleProfile.toJson());
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => sampleProfile.toJson());
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -265,8 +278,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -282,9 +296,9 @@ void main() {
           currentUserId: 'user_1',
         );
 
-        verify(mockCacheService.put(any, any,
-                ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
       });
     });
 
@@ -293,8 +307,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -330,8 +345,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -359,10 +375,12 @@ void main() {
     group('createProfile', () {
       test('creates baby profile successfully', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockDatabaseService.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
-        when(mockDatabaseService.insert(any, any))
-            .thenAnswer((_) async => [sampleProfile.toJson()]);
+        when(
+          mockDatabaseService.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mockDatabaseService.insert(any, any),
+        ).thenAnswer((_) async => [sampleProfile.toJson()]);
 
         final result = await notifier.createProfile(
           name: 'Baby Jane',
@@ -393,8 +411,9 @@ void main() {
 
       test('handles database error during creation', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockDatabaseService.insert(any, any))
-            .thenThrow(Exception('Creation failed'));
+        when(
+          mockDatabaseService.insert(any, any),
+        ).thenThrow(Exception('Creation failed'));
 
         final result = await notifier.createProfile(
           name: 'Baby Jane',
@@ -413,8 +432,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1 || callCount == 4) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -424,8 +444,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.update(any, any))
-            .thenAnswer((_) => FakePostgrestUpdateBuilder());
+        when(
+          mockDatabaseService.update(any, any),
+        ).thenAnswer((_) => FakePostgrestUpdateBuilder());
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -459,8 +480,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -476,10 +498,7 @@ void main() {
           currentUserId: 'user_1',
         );
 
-        await notifier.updateProfile(
-          babyProfileId: 'baby_1',
-          name: '   ',
-        );
+        await notifier.updateProfile(babyProfileId: 'baby_1', name: '   ');
 
         expect(notifier.state.isSaving, isFalse);
         expect(notifier.state.saveError, contains('Baby name is required'));
@@ -490,8 +509,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -501,8 +521,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.update(any, any))
-            .thenThrow(Exception('Update failed'));
+        when(
+          mockDatabaseService.update(any, any),
+        ).thenThrow(Exception('Update failed'));
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -525,8 +546,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -536,8 +558,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.update(any, any))
-            .thenAnswer((_) => FakePostgrestUpdateBuilder());
+        when(
+          mockDatabaseService.update(any, any),
+        ).thenAnswer((_) => FakePostgrestUpdateBuilder());
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -562,8 +585,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -573,8 +597,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.update(any, any))
-            .thenThrow(Exception('Delete failed'));
+        when(
+          mockDatabaseService.update(any, any),
+        ).thenThrow(Exception('Delete failed'));
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -590,11 +615,13 @@ void main() {
     group('uploadProfilePhoto', () {
       test('uploads profile photo successfully', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockStorageService.uploadFile(
-          filePath: anyNamed('filePath'),
-          storageKey: anyNamed('storageKey'),
-          bucket: anyNamed('bucket'),
-        )).thenAnswer((_) async => 'uploaded-photo.jpg');
+        when(
+          mockStorageService.uploadFile(
+            filePath: anyNamed('filePath'),
+            storageKey: anyNamed('storageKey'),
+            bucket: anyNamed('bucket'),
+          ),
+        ).thenAnswer((_) async => 'uploaded-photo.jpg');
 
         final result = await notifier.uploadProfilePhoto(
           babyProfileId: 'baby_1',
@@ -607,11 +634,13 @@ void main() {
 
       test('handles upload error gracefully', () async {
         final notifier = container.read(babyProfileProvider.notifier);
-        when(mockStorageService.uploadFile(
-          filePath: anyNamed('filePath'),
-          storageKey: anyNamed('storageKey'),
-          bucket: anyNamed('bucket'),
-        )).thenThrow(Exception('Upload failed'));
+        when(
+          mockStorageService.uploadFile(
+            filePath: anyNamed('filePath'),
+            storageKey: anyNamed('storageKey'),
+            bucket: anyNamed('bucket'),
+          ),
+        ).thenThrow(Exception('Upload failed'));
 
         final result = await notifier.uploadProfilePhoto(
           babyProfileId: 'baby_1',
@@ -627,8 +656,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -638,8 +668,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.delete(any))
-            .thenAnswer((_) => FakePostgrestDeleteBuilder());
+        when(
+          mockDatabaseService.delete(any),
+        ).thenAnswer((_) => FakePostgrestDeleteBuilder());
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -670,8 +701,9 @@ void main() {
         final notifier = container.read(babyProfileProvider.notifier);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -681,8 +713,9 @@ void main() {
             return FakePostgrestBuilder([]);
           }
         });
-        when(mockDatabaseService.delete(any))
-            .thenThrow(Exception('Delete failed'));
+        when(
+          mockDatabaseService.delete(any),
+        ).thenThrow(Exception('Delete failed'));
 
         await notifier.loadProfile(
           babyProfileId: 'baby_1',
@@ -702,8 +735,9 @@ void main() {
       test('refreshes profile with force refresh', () async {
         final notifier = container.read(babyProfileProvider.notifier);
         var callCount = 0;
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1 || callCount == 4) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);
@@ -725,8 +759,9 @@ void main() {
 
         // Clear interactions and reset the mock to allow new calls
         clearInteractions(mockDatabaseService);
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) {
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) {
           callCount++;
           if (callCount == 1 || callCount == 4) {
             return FakePostgrestBuilder([sampleProfile.toJson()]);

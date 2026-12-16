@@ -45,7 +45,7 @@ There is **one global light theme** for onboarding, shell, features, and tiles �
 | Palette tokens | `lib/core/themes/colors.dart` (`AppColors`) |
 | Brand extension | `lib/core/themes/nonna_theme_extension.dart` — sage/peach tints + semantic colors on `ThemeData.extensions` |
 | Layout metrics | `lib/core/themes/app_metrics.dart` — horizontal padding, radii, headline/support sizes (shared with onboarding) |
-| Legacy | `lib/core/themes/onboarding_theme.dart` — **deprecated** aliases only; do not use for new UI |
+| Legacy | `onboarding_theme.dart` removed (Sept 2026); use `AppTheme.lightTheme` only |
 
 ### Typography
 
@@ -310,7 +310,7 @@ targets — never the raw constants directly.
 | `lib/core/router/app_router.dart`                                                | GoRouter config with all named routes and auth redirect guards                            |
 | `lib/core/router/route_guards.dart`                                              | Onboarding completion gate, invite resume, legacy `/role-selection` handling              |
 | `lib/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart` | Persists onboarding path/step; resume after deep link or app restart                 |
-| `lib/core/themes/app_theme.dart` + `nonna_theme_extension.dart` + `app_metrics.dart` | Global light theme (Inter + Baloo 2, onboarding brand); `onboarding_theme.dart` deprecated aliases |
+| `lib/core/themes/app_theme.dart` + `nonna_theme_extension.dart` + `app_metrics.dart` | Global light theme (Inter + Baloo 2, onboarding brand); light-only |
 | `lib/core/constants/first_moment_presets.dart`                                   | Preset events/registry chips for owner first-moment step                                  |
 | `lib/features/baby_profile/presentation/providers/invite_accept_provider.dart`     | `get_invitation_preview` + `accept_invitation` RPC orchestration                        |
 | `lib/core/utils/tile_factory.dart`                                               | Core utility for dynamic tile instantiation from Supabase configs                         |

@@ -1,53 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// Supported locales for the application.
-///
-/// This class contains the list of locales that the application supports
-/// and provides helper methods for locale management.
+/// Supported locales for the application (English only).
 class L10n {
-  /// Private constructor to prevent instantiation
   L10n._();
 
-  /// List of all supported locales
-  static const List<Locale> all = [
-    Locale('en'), // English
-    Locale('es'), // Spanish
-  ];
+  static const List<Locale> all = [Locale('en')];
 
-  /// Default fallback locale when user's locale is not supported
   static const Locale fallback = Locale('en');
 
-  /// Get the locale name for display purposes
   static String getLocaleName(Locale locale) {
-    switch (locale.languageCode) {
-      case 'en':
-        return 'English';
-      case 'es':
-        return 'Español';
-      default:
-        return locale.languageCode;
+    if (locale.languageCode == 'en') {
+      return 'English';
     }
+    return locale.languageCode;
   }
 
-  /// Get the native locale name for display
   static String getNativeLocaleName(Locale locale) {
-    switch (locale.languageCode) {
-      case 'en':
-        return 'English';
-      case 'es':
-        return 'Español';
-      default:
-        return locale.languageCode;
-    }
+    return getLocaleName(locale);
   }
 
-  /// Check if a locale is supported
   static bool isSupported(Locale locale) {
-    return all.any((l) => l.languageCode == locale.languageCode);
+    return locale.languageCode == 'en';
   }
 
-  /// Get the best matching locale from the supported locales
-  /// based on the user's preferred locale
   static Locale? localeResolutionCallback(
     Locale? locale,
     Iterable<Locale> supportedLocales,
@@ -56,7 +31,6 @@ class L10n {
       return fallback;
     }
 
-    // Try to find an exact match
     for (final supportedLocale in supportedLocales) {
       if (supportedLocale.languageCode == locale.languageCode &&
           supportedLocale.countryCode == locale.countryCode) {
@@ -64,28 +38,18 @@ class L10n {
       }
     }
 
-    // Try to find a language match (ignoring country)
     for (final supportedLocale in supportedLocales) {
       if (supportedLocale.languageCode == locale.languageCode) {
         return supportedLocale;
       }
     }
 
-    // Return fallback locale if no match found
     return fallback;
   }
 
-  /// Get locale from language code string
   static Locale? fromLanguageCode(String? code) {
     if (code == null) return null;
-
-    try {
-      return all.firstWhere(
-        (locale) => locale.languageCode == code,
-        orElse: () => fallback,
-      );
-    } catch (e) {
-      return fallback;
-    }
+    if (code == 'en') return const Locale('en');
+    return fallback;
   }
 }

@@ -28,110 +28,60 @@ import 'package:supabase/supabase.dart' as _i2;
 
 class _FakeFunctionsClient_0 extends _i1.SmartFake
     implements _i2.FunctionsClient {
-  _FakeFunctionsClient_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeFunctionsClient_0(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeSupabaseStorageClient_1 extends _i1.SmartFake
     implements _i2.SupabaseStorageClient {
-  _FakeSupabaseStorageClient_1(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeSupabaseStorageClient_1(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeRealtimeClient_2 extends _i1.SmartFake
     implements _i2.RealtimeClient {
-  _FakeRealtimeClient_2(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeRealtimeClient_2(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakePostgrestClient_3 extends _i1.SmartFake
     implements _i2.PostgrestClient {
-  _FakePostgrestClient_3(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakePostgrestClient_3(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeGoTrueClient_4 extends _i1.SmartFake implements _i2.GoTrueClient {
-  _FakeGoTrueClient_4(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeGoTrueClient_4(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeSupabaseQueryBuilder_5 extends _i1.SmartFake
     implements _i2.SupabaseQueryBuilder {
-  _FakeSupabaseQueryBuilder_5(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeSupabaseQueryBuilder_5(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeSupabaseQuerySchema_6 extends _i1.SmartFake
     implements _i2.SupabaseQuerySchema {
-  _FakeSupabaseQuerySchema_6(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeSupabaseQuerySchema_6(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakePostgrestFilterBuilder_7<T1> extends _i1.SmartFake
     implements _i2.PostgrestFilterBuilder<T1> {
-  _FakePostgrestFilterBuilder_7(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakePostgrestFilterBuilder_7(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeRealtimeChannel_8 extends _i1.SmartFake
     implements _i2.RealtimeChannel {
-  _FakeRealtimeChannel_8(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeRealtimeChannel_8(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 class _FakeFirebaseApp_9 extends _i1.SmartFake implements _i3.FirebaseApp {
-  _FakeFirebaseApp_9(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeFirebaseApp_9(Object parent, Invocation parentInvocation)
+      : super(parent, parentInvocation);
 }
 
 /// A class which mocks [SupabaseClient].
@@ -153,10 +103,7 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
 
   @override
   set functions(_i2.FunctionsClient? _functions) => super.noSuchMethod(
-        Invocation.setter(
-          #functions,
-          _functions,
-        ),
+        Invocation.setter(#functions, _functions),
         returnValueForMissingStub: null,
       );
 
@@ -171,10 +118,7 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
 
   @override
   set storage(_i2.SupabaseStorageClient? _storage) => super.noSuchMethod(
-        Invocation.setter(
-          #storage,
-          _storage,
-        ),
+        Invocation.setter(#storage, _storage),
         returnValueForMissingStub: null,
       );
 
@@ -189,28 +133,19 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
 
   @override
   set realtime(_i2.RealtimeClient? _realtime) => super.noSuchMethod(
-        Invocation.setter(
-          #realtime,
-          _realtime,
-        ),
+        Invocation.setter(#realtime, _realtime),
         returnValueForMissingStub: null,
       );
 
   @override
   _i2.PostgrestClient get rest => (super.noSuchMethod(
         Invocation.getter(#rest),
-        returnValue: _FakePostgrestClient_3(
-          this,
-          Invocation.getter(#rest),
-        ),
+        returnValue: _FakePostgrestClient_3(this, Invocation.getter(#rest)),
       ) as _i2.PostgrestClient);
 
   @override
   set rest(_i2.PostgrestClient? _rest) => super.noSuchMethod(
-        Invocation.setter(
-          #rest,
-          _rest,
-        ),
+        Invocation.setter(#rest, _rest),
         returnValueForMissingStub: null,
       );
 
@@ -222,49 +157,31 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
 
   @override
   set headers(Map<String, String>? headers) => super.noSuchMethod(
-        Invocation.setter(
-          #headers,
-          headers,
-        ),
+        Invocation.setter(#headers, headers),
         returnValueForMissingStub: null,
       );
 
   @override
   _i2.GoTrueClient get auth => (super.noSuchMethod(
         Invocation.getter(#auth),
-        returnValue: _FakeGoTrueClient_4(
-          this,
-          Invocation.getter(#auth),
-        ),
+        returnValue: _FakeGoTrueClient_4(this, Invocation.getter(#auth)),
       ) as _i2.GoTrueClient);
 
   @override
   _i2.SupabaseQueryBuilder from(String? table) => (super.noSuchMethod(
-        Invocation.method(
-          #from,
-          [table],
-        ),
+        Invocation.method(#from, [table]),
         returnValue: _FakeSupabaseQueryBuilder_5(
           this,
-          Invocation.method(
-            #from,
-            [table],
-          ),
+          Invocation.method(#from, [table]),
         ),
       ) as _i2.SupabaseQueryBuilder);
 
   @override
   _i2.SupabaseQuerySchema schema(String? schema) => (super.noSuchMethod(
-        Invocation.method(
-          #schema,
-          [schema],
-        ),
+        Invocation.method(#schema, [schema]),
         returnValue: _FakeSupabaseQuerySchema_6(
           this,
-          Invocation.method(
-            #schema,
-            [schema],
-          ),
+          Invocation.method(#schema, [schema]),
         ),
       ) as _i2.SupabaseQuerySchema);
 
@@ -275,24 +192,10 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
     dynamic get = false,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #rpc,
-          [fn],
-          {
-            #params: params,
-            #get: get,
-          },
-        ),
+        Invocation.method(#rpc, [fn], {#params: params, #get: get}),
         returnValue: _FakePostgrestFilterBuilder_7<T>(
           this,
-          Invocation.method(
-            #rpc,
-            [fn],
-            {
-              #params: params,
-              #get: get,
-            },
-          ),
+          Invocation.method(#rpc, [fn], {#params: params, #get: get}),
         ),
       ) as _i2.PostgrestFilterBuilder<T>);
 
@@ -302,61 +205,40 @@ class MockSupabaseClient extends _i1.Mock implements _i2.SupabaseClient {
     _i2.RealtimeChannelConfig? opts = const _i2.RealtimeChannelConfig(),
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #channel,
-          [name],
-          {#opts: opts},
-        ),
+        Invocation.method(#channel, [name], {#opts: opts}),
         returnValue: _FakeRealtimeChannel_8(
           this,
-          Invocation.method(
-            #channel,
-            [name],
-            {#opts: opts},
-          ),
+          Invocation.method(#channel, [name], {#opts: opts}),
         ),
       ) as _i2.RealtimeChannel);
 
   @override
   List<_i2.RealtimeChannel> getChannels() => (super.noSuchMethod(
-        Invocation.method(
-          #getChannels,
-          [],
-        ),
+        Invocation.method(#getChannels, []),
         returnValue: <_i2.RealtimeChannel>[],
       ) as List<_i2.RealtimeChannel>);
 
   @override
   _i4.Future<String> removeChannel(_i2.RealtimeChannel? channel) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #removeChannel,
-          [channel],
-        ),
-        returnValue: _i4.Future<String>.value(_i5.dummyValue<String>(
-          this,
-          Invocation.method(
-            #removeChannel,
-            [channel],
+        Invocation.method(#removeChannel, [channel]),
+        returnValue: _i4.Future<String>.value(
+          _i5.dummyValue<String>(
+            this,
+            Invocation.method(#removeChannel, [channel]),
           ),
-        )),
+        ),
       ) as _i4.Future<String>);
 
   @override
   _i4.Future<List<String>> removeAllChannels() => (super.noSuchMethod(
-        Invocation.method(
-          #removeAllChannels,
-          [],
-        ),
+        Invocation.method(#removeAllChannels, []),
         returnValue: _i4.Future<List<String>>.value(<String>[]),
       ) as _i4.Future<List<String>>);
 
   @override
   _i4.Future<void> dispose() => (super.noSuchMethod(
-        Invocation.method(
-          #dispose,
-          [],
-        ),
+        Invocation.method(#dispose, []),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -373,18 +255,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
   @override
   _i3.FirebaseApp get app => (super.noSuchMethod(
         Invocation.getter(#app),
-        returnValue: _FakeFirebaseApp_9(
-          this,
-          Invocation.getter(#app),
-        ),
+        returnValue: _FakeFirebaseApp_9(this, Invocation.getter(#app)),
       ) as _i3.FirebaseApp);
 
   @override
   set app(_i3.FirebaseApp? _app) => super.noSuchMethod(
-        Invocation.setter(
-          #app,
-          _app,
-        ),
+        Invocation.setter(#app, _app),
         returnValueForMissingStub: null,
       );
 
@@ -402,19 +278,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
 
   @override
   _i4.Future<bool> isSupported() => (super.noSuchMethod(
-        Invocation.method(
-          #isSupported,
-          [],
-        ),
+        Invocation.method(#isSupported, []),
         returnValue: _i4.Future<bool>.value(false),
       ) as _i4.Future<bool>);
 
   @override
   _i4.Future<int?> getSessionId() => (super.noSuchMethod(
-        Invocation.method(
-          #getSessionId,
-          [],
-        ),
+        Invocation.method(#getSessionId, []),
         returnValue: _i4.Future<int?>.value(),
       ) as _i4.Future<int?>);
 
@@ -425,15 +295,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logEvent,
-          [],
-          {
-            #name: name,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logEvent, [], {
+          #name: name,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -449,34 +315,28 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     bool? securityStorageConsentGranted,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setConsent,
-          [],
-          {
-            #adStorageConsentGranted: adStorageConsentGranted,
-            #analyticsStorageConsentGranted: analyticsStorageConsentGranted,
-            #adPersonalizationSignalsConsentGranted:
-                adPersonalizationSignalsConsentGranted,
-            #adUserDataConsentGranted: adUserDataConsentGranted,
-            #functionalityStorageConsentGranted:
-                functionalityStorageConsentGranted,
-            #personalizationStorageConsentGranted:
-                personalizationStorageConsentGranted,
-            #securityStorageConsentGranted: securityStorageConsentGranted,
-          },
-        ),
+        Invocation.method(#setConsent, [], {
+          #adStorageConsentGranted: adStorageConsentGranted,
+          #analyticsStorageConsentGranted: analyticsStorageConsentGranted,
+          #adPersonalizationSignalsConsentGranted:
+              adPersonalizationSignalsConsentGranted,
+          #adUserDataConsentGranted: adUserDataConsentGranted,
+          #functionalityStorageConsentGranted:
+              functionalityStorageConsentGranted,
+          #personalizationStorageConsentGranted:
+              personalizationStorageConsentGranted,
+          #securityStorageConsentGranted: securityStorageConsentGranted,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
 
   @override
   _i4.Future<void> setDefaultEventParameters(
-          Map<String, Object?>? defaultParameters) =>
+    Map<String, Object?>? defaultParameters,
+  ) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setDefaultEventParameters,
-          [defaultParameters],
-        ),
+        Invocation.method(#setDefaultEventParameters, [defaultParameters]),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -484,10 +344,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
   @override
   _i4.Future<void> setAnalyticsCollectionEnabled(bool? enabled) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setAnalyticsCollectionEnabled,
-          [enabled],
-        ),
+        Invocation.method(#setAnalyticsCollectionEnabled, [enabled]),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -498,14 +355,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setUserId,
-          [],
-          {
-            #id: id,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#setUserId, [], {
+          #id: id,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -517,25 +370,18 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setUserProperty,
-          [],
-          {
-            #name: name,
-            #value: value,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#setUserProperty, [], {
+          #name: name,
+          #value: value,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
 
   @override
   _i4.Future<void> resetAnalyticsData() => (super.noSuchMethod(
-        Invocation.method(
-          #resetAnalyticsData,
-          [],
-        ),
+        Invocation.method(#resetAnalyticsData, []),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -551,19 +397,15 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAddPaymentInfo,
-          [],
-          {
-            #coupon: coupon,
-            #currency: currency,
-            #paymentType: paymentType,
-            #value: value,
-            #items: items,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logAddPaymentInfo, [], {
+          #coupon: coupon,
+          #currency: currency,
+          #paymentType: paymentType,
+          #value: value,
+          #items: items,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -579,19 +421,15 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAddShippingInfo,
-          [],
-          {
-            #coupon: coupon,
-            #currency: currency,
-            #value: value,
-            #shippingTier: shippingTier,
-            #items: items,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logAddShippingInfo, [], {
+          #coupon: coupon,
+          #currency: currency,
+          #value: value,
+          #shippingTier: shippingTier,
+          #items: items,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -605,17 +443,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAddToCart,
-          [],
-          {
-            #items: items,
-            #value: value,
-            #currency: currency,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logAddToCart, [], {
+          #items: items,
+          #value: value,
+          #currency: currency,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -629,17 +463,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAddToWishlist,
-          [],
-          {
-            #items: items,
-            #value: value,
-            #currency: currency,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logAddToWishlist, [], {
+          #items: items,
+          #value: value,
+          #currency: currency,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -656,20 +486,16 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAdImpression,
-          [],
-          {
-            #adPlatform: adPlatform,
-            #adSource: adSource,
-            #adFormat: adFormat,
-            #adUnitName: adUnitName,
-            #value: value,
-            #currency: currency,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logAdImpression, [], {
+          #adPlatform: adPlatform,
+          #adSource: adSource,
+          #adFormat: adFormat,
+          #adUnitName: adUnitName,
+          #value: value,
+          #currency: currency,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -680,14 +506,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logAppOpen,
-          [],
-          {
-            #callOptions: callOptions,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logAppOpen, [], {
+          #callOptions: callOptions,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -702,18 +524,14 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logBeginCheckout,
-          [],
-          {
-            #value: value,
-            #currency: currency,
-            #items: items,
-            #coupon: coupon,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logBeginCheckout, [], {
+          #value: value,
+          #currency: currency,
+          #items: items,
+          #coupon: coupon,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -731,21 +549,17 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logCampaignDetails,
-          [],
-          {
-            #source: source,
-            #medium: medium,
-            #campaign: campaign,
-            #term: term,
-            #content: content,
-            #aclid: aclid,
-            #cp1: cp1,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logCampaignDetails, [], {
+          #source: source,
+          #medium: medium,
+          #campaign: campaign,
+          #term: term,
+          #content: content,
+          #aclid: aclid,
+          #cp1: cp1,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -758,16 +572,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logEarnVirtualCurrency,
-          [],
-          {
-            #virtualCurrencyName: virtualCurrencyName,
-            #value: value,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logEarnVirtualCurrency, [], {
+          #virtualCurrencyName: virtualCurrencyName,
+          #value: value,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -780,16 +590,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logGenerateLead,
-          [],
-          {
-            #currency: currency,
-            #value: value,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logGenerateLead, [], {
+          #currency: currency,
+          #value: value,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -801,15 +607,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logJoinGroup,
-          [],
-          {
-            #groupId: groupId,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logJoinGroup, [], {
+          #groupId: groupId,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -822,16 +624,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logLevelUp,
-          [],
-          {
-            #level: level,
-            #character: character,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logLevelUp, [], {
+          #level: level,
+          #character: character,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -843,15 +641,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logLevelStart,
-          [],
-          {
-            #levelName: levelName,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logLevelStart, [], {
+          #levelName: levelName,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -864,16 +658,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logLevelEnd,
-          [],
-          {
-            #levelName: levelName,
-            #success: success,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logLevelEnd, [], {
+          #levelName: levelName,
+          #success: success,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -885,15 +675,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logLogin,
-          [],
-          {
-            #loginMethod: loginMethod,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logLogin, [], {
+          #loginMethod: loginMethod,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -907,17 +693,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logPostScore,
-          [],
-          {
-            #score: score,
-            #level: level,
-            #character: character,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logPostScore, [], {
+          #score: score,
+          #level: level,
+          #character: character,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -936,22 +718,18 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logPurchase,
-          [],
-          {
-            #currency: currency,
-            #coupon: coupon,
-            #value: value,
-            #items: items,
-            #tax: tax,
-            #shipping: shipping,
-            #transactionId: transactionId,
-            #affiliation: affiliation,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logPurchase, [], {
+          #currency: currency,
+          #coupon: coupon,
+          #value: value,
+          #items: items,
+          #tax: tax,
+          #shipping: shipping,
+          #transactionId: transactionId,
+          #affiliation: affiliation,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -965,17 +743,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logRemoveFromCart,
-          [],
-          {
-            #currency: currency,
-            #value: value,
-            #items: items,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logRemoveFromCart, [], {
+          #currency: currency,
+          #value: value,
+          #items: items,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -988,16 +762,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logScreenView,
-          [],
-          {
-            #screenClass: screenClass,
-            #screenName: screenName,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logScreenView, [], {
+          #screenClass: screenClass,
+          #screenName: screenName,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1011,17 +781,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSelectItem,
-          [],
-          {
-            #itemListId: itemListId,
-            #itemListName: itemListName,
-            #items: items,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logSelectItem, [], {
+          #itemListId: itemListId,
+          #itemListName: itemListName,
+          #items: items,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1038,20 +804,16 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSelectPromotion,
-          [],
-          {
-            #creativeName: creativeName,
-            #creativeSlot: creativeSlot,
-            #items: items,
-            #locationId: locationId,
-            #promotionId: promotionId,
-            #promotionName: promotionName,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logSelectPromotion, [], {
+          #creativeName: creativeName,
+          #creativeSlot: creativeSlot,
+          #items: items,
+          #locationId: locationId,
+          #promotionId: promotionId,
+          #promotionName: promotionName,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1065,17 +827,13 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logViewCart,
-          [],
-          {
-            #currency: currency,
-            #value: value,
-            #items: items,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logViewCart, [], {
+          #currency: currency,
+          #value: value,
+          #items: items,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1095,23 +853,19 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     _i7.AnalyticsCallOptions? callOptions,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSearch,
-          [],
-          {
-            #searchTerm: searchTerm,
-            #numberOfNights: numberOfNights,
-            #numberOfRooms: numberOfRooms,
-            #numberOfPassengers: numberOfPassengers,
-            #origin: origin,
-            #destination: destination,
-            #startDate: startDate,
-            #endDate: endDate,
-            #travelClass: travelClass,
-            #parameters: parameters,
-            #callOptions: callOptions,
-          },
-        ),
+        Invocation.method(#logSearch, [], {
+          #searchTerm: searchTerm,
+          #numberOfNights: numberOfNights,
+          #numberOfRooms: numberOfRooms,
+          #numberOfPassengers: numberOfPassengers,
+          #origin: origin,
+          #destination: destination,
+          #startDate: startDate,
+          #endDate: endDate,
+          #travelClass: travelClass,
+          #parameters: parameters,
+          #callOptions: callOptions,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1123,15 +877,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSelectContent,
-          [],
-          {
-            #contentType: contentType,
-            #itemId: itemId,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logSelectContent, [], {
+          #contentType: contentType,
+          #itemId: itemId,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1144,16 +894,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logShare,
-          [],
-          {
-            #contentType: contentType,
-            #itemId: itemId,
-            #method: method,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logShare, [], {
+          #contentType: contentType,
+          #itemId: itemId,
+          #method: method,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1164,14 +910,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSignUp,
-          [],
-          {
-            #signUpMethod: signUpMethod,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logSignUp, [], {
+          #signUpMethod: signUpMethod,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1184,16 +926,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logSpendVirtualCurrency,
-          [],
-          {
-            #itemName: itemName,
-            #virtualCurrencyName: virtualCurrencyName,
-            #value: value,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logSpendVirtualCurrency, [], {
+          #itemName: itemName,
+          #virtualCurrencyName: virtualCurrencyName,
+          #value: value,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1201,11 +939,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
   @override
   _i4.Future<void> logTutorialBegin({Map<String, Object>? parameters}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logTutorialBegin,
-          [],
-          {#parameters: parameters},
-        ),
+        Invocation.method(#logTutorialBegin, [], {#parameters: parameters}),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1213,11 +947,9 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
   @override
   _i4.Future<void> logTutorialComplete({Map<String, Object>? parameters}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logTutorialComplete,
-          [],
-          {#parameters: parameters},
-        ),
+        Invocation.method(#logTutorialComplete, [], {
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1228,14 +960,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logUnlockAchievement,
-          [],
-          {
-            #id: id,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logUnlockAchievement, [], {
+          #id: id,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1248,16 +976,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logViewItem,
-          [],
-          {
-            #currency: currency,
-            #value: value,
-            #items: items,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logViewItem, [], {
+          #currency: currency,
+          #value: value,
+          #items: items,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1270,16 +994,12 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logViewItemList,
-          [],
-          {
-            #items: items,
-            #itemListId: itemListId,
-            #itemListName: itemListName,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logViewItemList, [], {
+          #items: items,
+          #itemListId: itemListId,
+          #itemListName: itemListName,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1295,19 +1015,15 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logViewPromotion,
-          [],
-          {
-            #creativeName: creativeName,
-            #creativeSlot: creativeSlot,
-            #items: items,
-            #locationId: locationId,
-            #promotionId: promotionId,
-            #promotionName: promotionName,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logViewPromotion, [], {
+          #creativeName: creativeName,
+          #creativeSlot: creativeSlot,
+          #items: items,
+          #locationId: locationId,
+          #promotionId: promotionId,
+          #promotionName: promotionName,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1318,14 +1034,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logViewSearchResults,
-          [],
-          {
-            #searchTerm: searchTerm,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logViewSearchResults, [], {
+          #searchTerm: searchTerm,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1343,21 +1055,17 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logRefund,
-          [],
-          {
-            #currency: currency,
-            #coupon: coupon,
-            #value: value,
-            #tax: tax,
-            #shipping: shipping,
-            #transactionId: transactionId,
-            #affiliation: affiliation,
-            #items: items,
-            #parameters: parameters,
-          },
-        ),
+        Invocation.method(#logRefund, [], {
+          #currency: currency,
+          #coupon: coupon,
+          #value: value,
+          #tax: tax,
+          #shipping: shipping,
+          #transactionId: transactionId,
+          #affiliation: affiliation,
+          #items: items,
+          #parameters: parameters,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1375,21 +1083,17 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
     num? value,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #logInAppPurchase,
-          [],
-          {
-            #currency: currency,
-            #freeTrial: freeTrial,
-            #price: price,
-            #priceIsDiscounted: priceIsDiscounted,
-            #productID: productID,
-            #productName: productName,
-            #quantity: quantity,
-            #subscription: subscription,
-            #value: value,
-          },
-        ),
+        Invocation.method(#logInAppPurchase, [], {
+          #currency: currency,
+          #freeTrial: freeTrial,
+          #price: price,
+          #priceIsDiscounted: priceIsDiscounted,
+          #productID: productID,
+          #productName: productName,
+          #quantity: quantity,
+          #subscription: subscription,
+          #value: value,
+        }),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
@@ -1397,17 +1101,15 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
   @override
   _i4.Future<void> setSessionTimeoutDuration(Duration? timeout) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setSessionTimeoutDuration,
-          [timeout],
-        ),
+        Invocation.method(#setSessionTimeoutDuration, [timeout]),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
 
   @override
   _i4.Future<void> initiateOnDeviceConversionMeasurementWithEmailAddress(
-          String? emailAddress) =>
+    String? emailAddress,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #initiateOnDeviceConversionMeasurementWithEmailAddress,
@@ -1419,7 +1121,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
 
   @override
   _i4.Future<void> initiateOnDeviceConversionMeasurementWithPhoneNumber(
-          String? phoneNumber) =>
+    String? phoneNumber,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #initiateOnDeviceConversionMeasurementWithPhoneNumber,
@@ -1431,7 +1134,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
 
   @override
   _i4.Future<void> initiateOnDeviceConversionMeasurementWithHashedEmailAddress(
-          String? hashedEmailAddress) =>
+    String? hashedEmailAddress,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #initiateOnDeviceConversionMeasurementWithHashedEmailAddress,
@@ -1443,7 +1147,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i6.FirebaseAnalytics {
 
   @override
   _i4.Future<void> initiateOnDeviceConversionMeasurementWithHashedPhoneNumber(
-          String? hashedPhoneNumber) =>
+    String? hashedPhoneNumber,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #initiateOnDeviceConversionMeasurementWithHashedPhoneNumber,

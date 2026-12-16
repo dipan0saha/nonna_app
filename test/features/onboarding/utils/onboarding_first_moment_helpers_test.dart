@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nonna_app/core/enums/gender.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
 import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_first_moment_helpers.dart';
 
@@ -11,16 +10,6 @@ void main() {
       final day0 = eventStartsAt(anchor, 0);
       final day7 = eventStartsAt(anchor, 7);
       expect(day0.toUtc().day, isNot(day7.toUtc().day));
-    });
-  });
-
-  group('canSelectMoreEvents', () {
-    test('caps at max selectable events', () {
-      expect(canSelectMoreEvents({'a'}), isTrue);
-      expect(
-        canSelectMoreEvents({'a', 'b'}),
-        isFalse,
-      );
     });
   });
 
@@ -36,10 +25,7 @@ void main() {
         due,
       );
       expect(
-        firstMomentAnchorDate(
-          status: BabyStatus.born,
-          actualBirthDate: born,
-        ),
+        firstMomentAnchorDate(status: BabyStatus.born, actualBirthDate: born),
         born,
       );
     });

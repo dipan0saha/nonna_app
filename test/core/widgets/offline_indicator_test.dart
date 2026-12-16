@@ -11,13 +11,12 @@ void main() {
     // -------------------------------------------------------------------------
 
     group('Visibility', () {
-      testWidgets('renders nothing when online (isOffline = false)',
-          (tester) async {
+      testWidgets('renders nothing when online (isOffline = false)', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: false),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: false)),
           ),
         );
 
@@ -25,13 +24,12 @@ void main() {
         expect(find.byIcon(Icons.wifi_off), findsNothing);
       });
 
-      testWidgets('renders banner when offline (isOffline = true)',
-          (tester) async {
+      testWidgets('renders banner when offline (isOffline = true)', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: true),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: true)),
           ),
         );
 
@@ -47,9 +45,7 @@ void main() {
       testWidgets('shows default offline message', (tester) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: true),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: true)),
           ),
         );
 
@@ -61,10 +57,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: OfflineIndicator(
-                isOffline: true,
-                message: customMessage,
-              ),
+              body: OfflineIndicator(isOffline: true, message: customMessage),
             ),
           ),
         );
@@ -76,10 +69,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: OfflineIndicator(
-                isOffline: true,
-                isSyncing: true,
-              ),
+              body: OfflineIndicator(isOffline: true, isSyncing: true),
             ),
           ),
         );
@@ -87,8 +77,9 @@ void main() {
         expect(find.text('Syncing data…'), findsOneWidget);
       });
 
-      testWidgets('shows custom syncMessage when isSyncing is true',
-          (tester) async {
+      testWidgets('shows custom syncMessage when isSyncing is true', (
+        tester,
+      ) async {
         const customSync = 'Uploading changes…';
         await tester.pumpWidget(
           const MaterialApp(
@@ -111,24 +102,24 @@ void main() {
     // -------------------------------------------------------------------------
 
     group('Retry button', () {
-      testWidgets('shows retry button when onRetry is provided and not syncing',
-          (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(
-                isOffline: true,
-                onRetry: () {},
+      testWidgets(
+        'shows retry button when onRetry is provided and not syncing',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: OfflineIndicator(isOffline: true, onRetry: () {}),
               ),
             ),
-          ),
-        );
+          );
 
-        expect(find.text('Retry'), findsOneWidget);
-      });
+          expect(find.text('Retry'), findsOneWidget);
+        },
+      );
 
-      testWidgets('retry button is hidden when isSyncing is true',
-          (tester) async {
+      testWidgets('retry button is hidden when isSyncing is true', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
@@ -144,21 +135,21 @@ void main() {
         expect(find.text('Retry'), findsNothing);
       });
 
-      testWidgets('retry button is hidden when onRetry is null',
-          (tester) async {
+      testWidgets('retry button is hidden when onRetry is null', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: true),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: true)),
           ),
         );
 
         expect(find.text('Retry'), findsNothing);
       });
 
-      testWidgets('tapping retry button calls onRetry callback',
-          (tester) async {
+      testWidgets('tapping retry button calls onRetry callback', (
+        tester,
+      ) async {
         var retryCount = 0;
         await tester.pumpWidget(
           MaterialApp(
@@ -181,15 +172,13 @@ void main() {
     // -------------------------------------------------------------------------
 
     group('Syncing indicator', () {
-      testWidgets('shows progress spinner when isSyncing is true',
-          (tester) async {
+      testWidgets('shows progress spinner when isSyncing is true', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: OfflineIndicator(
-                isOffline: true,
-                isSyncing: true,
-              ),
+              body: OfflineIndicator(isOffline: true, isSyncing: true),
             ),
           ),
         );
@@ -197,13 +186,12 @@ void main() {
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
       });
 
-      testWidgets('hides progress spinner when isSyncing is false',
-          (tester) async {
+      testWidgets('hides progress spinner when isSyncing is false', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: true),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: true)),
           ),
         );
 
@@ -219,9 +207,7 @@ void main() {
       testWidgets('uses default red background', (tester) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: OfflineIndicator(isOffline: true),
-            ),
+            home: Scaffold(body: OfflineIndicator(isOffline: true)),
           ),
         );
 
@@ -295,8 +281,9 @@ void main() {
       await controller.close();
     });
 
-    testWidgets('hides banner when stream emits true after offline',
-        (tester) async {
+    testWidgets('hides banner when stream emits true after offline', (
+      tester,
+    ) async {
       final controller = StreamController<bool>();
 
       await tester.pumpWidget(
@@ -323,8 +310,9 @@ void main() {
       await controller.close();
     });
 
-    testWidgets('shows syncing indicator when syncStatusStream emits true',
-        (tester) async {
+    testWidgets('shows syncing indicator when syncStatusStream emits true', (
+      tester,
+    ) async {
       final connectController = StreamController<bool>();
       final syncController = StreamController<bool>();
 

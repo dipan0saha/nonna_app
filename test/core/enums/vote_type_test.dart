@@ -121,10 +121,7 @@ void main() {
       });
 
       test('can be used in maps', () {
-        final voteCounts = {
-          VoteType.gender: 10,
-          VoteType.birthdate: 15,
-        };
+        final voteCounts = {VoteType.gender: 10, VoteType.birthdate: 15};
         expect(voteCounts[VoteType.gender], 10);
         expect(voteCounts[VoteType.birthdate], 15);
       });
@@ -152,10 +149,7 @@ void main() {
 
     group('serialization', () {
       test('can be serialized to JSON', () {
-        final data = {
-          'voteType': VoteType.gender.toJson(),
-          'count': 5,
-        };
+        final data = {'voteType': VoteType.gender.toJson(), 'count': 5};
 
         expect(data['voteType'], 'gender');
       });

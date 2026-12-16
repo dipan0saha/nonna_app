@@ -33,10 +33,8 @@ class _OnboardingCoOwnerInviteScreenState
     super.initState();
     scheduleInvitePreviewLoad(
       WidgetsBinding.instance,
-      () => ensureInvitePreviewLoaded(
-        ref,
-        fallbackPath: OnboardingPath.coOwner,
-      ),
+      () =>
+          ensureInvitePreviewLoaded(ref, fallbackPath: OnboardingPath.coOwner),
     );
   }
 
@@ -95,7 +93,8 @@ class _OnboardingCoOwnerInviteScreenState
               color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
-                  color: context.nonnaTheme.peachDark.withValues(alpha: 0.5)),
+                color: context.nonnaTheme.peachDark.withValues(alpha: 0.5),
+              ),
             ),
             child: Column(
               children: [
@@ -138,10 +137,8 @@ class _OnboardingCoOwnerInviteScreenState
           OnboardingPrimaryButton(
             buttonKey: OnboardingIntegrationKeys.coOwnerInviteAccept,
             label: 'Accept & Join as Owner',
-            onPressed: () => navigateFromCoOwnerInviteAccept(
-              ref: ref,
-              context: context,
-            ),
+            onPressed: () =>
+                navigateFromCoOwnerInviteAccept(ref: ref, context: context),
           ),
           OnboardingBottomLink(
             prefix: '',

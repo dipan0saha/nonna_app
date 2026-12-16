@@ -62,10 +62,12 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
       context.go(OnboardingRoutes.signupPathFor(path));
       return;
     }
-    context.go(route ??
-        OnboardingRoutes.signupPathFor(
-          ref.read(onboardingCoordinatorProvider).path,
-        ));
+    context.go(
+      route ??
+          OnboardingRoutes.signupPathFor(
+            ref.read(onboardingCoordinatorProvider).path,
+          ),
+    );
   }
 
   Future<void> _goToSignup() async {
@@ -92,7 +94,6 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
     if (auth.isAuthenticated) {
       await navigateAfterOnboardingAuth(
         ref: ref,
-        context: context,
         usedOAuth: false,
         isSignUp: false,
       );
@@ -102,13 +103,11 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
   Future<void> _signInWithOAuth(Future<void> Function() signIn) async {
     if (_isLoading) return;
     await signIn();
-    if (!mounted) return;
+    if (!context.mounted) return;
     final auth = ref.read(authProvider);
     if (auth.isAuthenticated) {
-      await ref.read(onboardingCoordinatorProvider.notifier).setUsedOAuth(true);
       await navigateAfterOnboardingAuth(
         ref: ref,
-        context: context,
         usedOAuth: true,
         isSignUp: false,
       );
@@ -160,7 +159,9 @@ class _OnboardingLoginScreenState extends ConsumerState<OnboardingLoginScreen> {
             Text(
               auth.errorMessage!,
               style: TextStyle(
-                  color: Theme.of(context).colorScheme.error, fontSize: 13),
+                color: Theme.of(context).colorScheme.error,
+                fontSize: 13,
+              ),
             ),
             const SizedBox(height: 12),
           ],

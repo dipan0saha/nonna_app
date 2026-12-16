@@ -8,6 +8,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/checklist/providers/checklist_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 export 'package:nonna_app/tiles/checklist/providers/checklist_provider.dart'
     show ChecklistItem;
@@ -37,7 +38,7 @@ class ChecklistTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('checklist_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -71,10 +72,9 @@ class ChecklistTile extends StatelessWidget {
           ? LinearProgressIndicator(
               key: const Key('checklist_progress_bar'),
               value: progressPercentage / 100,
-              backgroundColor: Theme.of(context)
-                  .colorScheme
-                  .onSurfaceVariant
-                  .withValues(alpha: 0.2),
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.onSurfaceVariant.withValues(alpha: 0.2),
               valueColor: AlwaysStoppedAnimation<Color>(
                 Theme.of(context).colorScheme.primary,
               ),
@@ -86,11 +86,7 @@ class ChecklistTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 

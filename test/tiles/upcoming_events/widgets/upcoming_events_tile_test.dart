@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/enums/rsvp_status.dart';
 import 'package:nonna_app/core/models/event.dart';
@@ -55,7 +56,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: UpcomingEventsTile(
         events: events,
@@ -119,17 +120,15 @@ void main() {
       Event? tappedEvent;
       final item = _makeEventWithRsvp();
       await tester.pumpWidget(
-        _buildWidget(
-          events: [item],
-          onEventTap: (e) => tappedEvent = e,
-        ),
+        _buildWidget(events: [item], onEventTap: (e) => tappedEvent = e),
       );
       await tester.tap(find.byKey(const Key('event_card_e1')));
       expect(tappedEvent, equals(item.event));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(find.byKey(const Key('upcoming_events_view_all')), findsOneWidget);
     });

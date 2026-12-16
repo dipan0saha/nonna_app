@@ -6,7 +6,7 @@ import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_baby
 
 void main() {
   group('onboardingBabyNameFieldsMode', () {
-    test('expecting always shows both name fields', () {
+    test('expecting shows both names when gender not sure (#384)', () {
       expect(
         onboardingBabyNameFieldsMode(
           status: BabyStatus.expecting,
@@ -15,6 +15,26 @@ void main() {
         OnboardingBabyNameFieldsMode.expectingBoth,
       );
     });
+
+    test(
+      'expecting shows single boy or girl field when gender chosen (#384)',
+      () {
+        expect(
+          onboardingBabyNameFieldsMode(
+            status: BabyStatus.expecting,
+            gender: Gender.male,
+          ),
+          OnboardingBabyNameFieldsMode.bornSingleBoy,
+        );
+        expect(
+          onboardingBabyNameFieldsMode(
+            status: BabyStatus.expecting,
+            gender: Gender.female,
+          ),
+          OnboardingBabyNameFieldsMode.bornSingleGirl,
+        );
+      },
+    );
 
     test('born branch uses single field by gender (#47)', () {
       expect(
@@ -38,6 +58,25 @@ void main() {
     test('hides unsure pill when already born', () {
       expect(onboardingShowsUnsureGenderPill(BabyStatus.born), isFalse);
       expect(onboardingShowsUnsureGenderPill(BabyStatus.expecting), isTrue);
+    });
+  });
+
+  group('born birth date helpers (#383)', () {
+    test('sanitize clears future dates', () {
+      final future = DateTime.now().add(const Duration(days: 30));
+      expect(onboardingSanitizeBornBirthDate(future), isNull);
+    });
+
+    test('sanitize keeps past dates', () {
+      final past = DateTime.now().subtract(const Duration(days: 10));
+      expect(onboardingSanitizeBornBirthDate(past), past);
+    });
+
+    test('born picker initial clamps future selection to today', () {
+      final now = DateTime(2026, 3, 15, 14);
+      final future = DateTime(2026, 6, 1);
+      final initial = onboardingBornDatePickerInitial(future, now);
+      expect(initial, DateTime(2026, 3, 15));
     });
   });
 

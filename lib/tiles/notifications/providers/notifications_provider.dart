@@ -130,10 +130,7 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch notifications: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -206,10 +203,7 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
 
   /// Refresh notifications
   Future<void> refresh({required String userId}) async {
-    await fetchNotifications(
-      userId: userId,
-      forceRefresh: true,
-    );
+    await fetchNotifications(userId: userId, forceRefresh: true);
   }
 
   // ==========================================
@@ -228,8 +222,11 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
         .limit(_maxNotifications);
 
     return (response as List)
-        .map((json) => app_notification.Notification.fromJson(
-            Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) => app_notification.Notification.fromJson(
+            Map<String, dynamic>.from(json as Map),
+          ),
+        )
         .toList();
   }
 
@@ -247,8 +244,11 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
       if (cachedData == null) return null;
 
       return (cachedData as List)
-          .map((json) => app_notification.Notification.fromJson(
-              Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) => app_notification.Notification.fromJson(
+              Map<String, dynamic>.from(json as Map),
+            ),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
@@ -267,8 +267,11 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
     try {
       final cacheKey = _getCacheKey(userId);
       final jsonData = notifications.map((n) => n.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.highFrequencyCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.highFrequencyCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -288,10 +291,7 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
       final stream = _realtimeService.subscribe(
         table: SupabaseTables.notifications,
         channelName: channelName,
-        filter: {
-          'column': 'recipient_user_id',
-          'value': userId,
-        },
+        filter: {'column': 'recipient_user_id', 'value': userId},
       );
 
       _subscriptionId = channelName;
@@ -325,11 +325,13 @@ class NotificationsNotifier extends Notifier<NotificationsState> {
         );
         _saveToCache(userId, updatedNotifications);
       } else if (eventType == 'UPDATE' && newData != null) {
-        final updatedNotification =
-            app_notification.Notification.fromJson(newData);
+        final updatedNotification = app_notification.Notification.fromJson(
+          newData,
+        );
         final updatedNotifications = state.notifications
             .map(
-                (n) => n.id == updatedNotification.id ? updatedNotification : n)
+              (n) => n.id == updatedNotification.id ? updatedNotification : n,
+            )
             .toList();
         final unreadCount = updatedNotifications.where((n) => !n.isRead).length;
         state = state.copyWith(

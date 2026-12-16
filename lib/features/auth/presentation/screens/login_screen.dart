@@ -20,11 +20,7 @@ import 'package:nonna_app/features/auth/presentation/widgets/auth_form_widgets.d
 /// Navigation is handled through callbacks to keep this widget
 /// easy to test without a full router setup.
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({
-    super.key,
-    this.onSignUpTap,
-    this.onForgotPasswordTap,
-  });
+  const LoginScreen({super.key, this.onSignUpTap, this.onForgotPasswordTap});
 
   /// Called when the user wants to navigate to the sign-up screen.
   final VoidCallback? onSignUpTap;

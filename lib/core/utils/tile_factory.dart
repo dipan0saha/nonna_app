@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:async';
 
 import 'package:nonna_app/core/models/tile_config.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 import 'package:nonna_app/core/di/providers.dart';
 
 // Tiles and Providers
@@ -102,8 +103,7 @@ class TileFactory {
   }
 
   static Widget _buildFallback(TileConfig config) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16.0),
+    return TileCard(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Row(
@@ -118,8 +118,10 @@ class TileFactory {
                     config.componentName ?? config.tileDefinitionId,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  const Text('Coming soon...',
-                      style: TextStyle(color: Colors.grey)),
+                  const Text(
+                    'Coming soon...',
+                    style: TextStyle(color: Colors.grey),
+                  ),
                 ],
               ),
             ),
@@ -176,8 +178,13 @@ class _RecentPhotosSmartTileState
 
     return RecentPhotosTile(
       photos: state.photos
-          .map((p) =>
-              PhotoWithSquishCount(photo: p, squishCount: 0, isSquished: false))
+          .map(
+            (p) => PhotoWithSquishCount(
+              photo: p,
+              squishCount: 0,
+              isSquished: false,
+            ),
+          )
           .toList(),
       isLoading: state.isLoading && state.photos.isEmpty,
       error: state.error,
@@ -290,7 +297,9 @@ class _CountdownSmartTileState extends ConsumerState<_CountdownSmartTile> {
       error: state.error,
       onRefresh: babyProfileId != null
           ? () => ref.read(countdownProvider.notifier).fetchCountdowns(
-              babyProfileIds: [babyProfileId], forceRefresh: true)
+                babyProfileIds: [babyProfileId],
+                forceRefresh: true,
+              )
           : null,
     );
   }
@@ -365,9 +374,10 @@ class _ActivityListSmartTileState extends ConsumerState<_ActivityListSmartTile>
       isLoading: state.isLoading && state.metrics == null,
       error: state.error,
       onRefresh: babyProfileId != null
-          ? () => ref
-              .read(activityListProvider.notifier)
-              .fetchEngagement(babyProfileId: babyProfileId, forceRefresh: true)
+          ? () => ref.read(activityListProvider.notifier).fetchEngagement(
+                babyProfileId: babyProfileId,
+                forceRefresh: true,
+              )
           : null,
     );
   }
@@ -414,9 +424,10 @@ class _RegistryHighlightsSmartTileState
       isLoading: state.isLoading && state.items.isEmpty,
       error: state.error,
       onRefresh: babyProfileId != null
-          ? () => ref
-              .read(registryHighlightsProvider.notifier)
-              .fetchHighlights(babyProfileId: babyProfileId, forceRefresh: true)
+          ? () => ref.read(registryHighlightsProvider.notifier).fetchHighlights(
+                babyProfileId: babyProfileId,
+                forceRefresh: true,
+              )
           : null,
     );
   }
@@ -473,9 +484,7 @@ class _GalleryFavoritesSmartTileState
                   const Divider(height: 16),
                   if (users.isEmpty)
                     const Expanded(
-                      child: Center(
-                        child: Text('No squishes yet'),
-                      ),
+                      child: Center(child: Text('No squishes yet')),
                     )
                   else
                     Expanded(
@@ -484,8 +493,9 @@ class _GalleryFavoritesSmartTileState
                         separatorBuilder: (_, __) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final user = users[index];
-                          final hasRasterAvatar =
-                              _isRasterAvatarUrl(user.avatarUrl);
+                          final hasRasterAvatar = _isRasterAvatarUrl(
+                            user.avatarUrl,
+                          );
                           final initial = user.displayName.isNotEmpty
                               ? user.displayName[0].toUpperCase()
                               : '?';
@@ -512,7 +522,8 @@ class _GalleryFavoritesSmartTileState
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Failed to load squishes. Please try again.')),
+          content: Text('Failed to load squishes. Please try again.'),
+        ),
       );
     }
   }
@@ -734,10 +745,9 @@ class _ChecklistSmartTileState extends ConsumerState<_ChecklistSmartTile> {
       error: state.error,
       onItemToggle: (item) {
         if (babyProfileId != null) {
-          ref.read(checklistProvider.notifier).toggleItem(
-                itemId: item.id,
-                babyProfileId: babyProfileId,
-              );
+          ref
+              .read(checklistProvider.notifier)
+              .toggleItem(itemId: item.id, babyProfileId: babyProfileId);
         }
       },
       onRefresh: babyProfileId != null
@@ -792,7 +802,9 @@ class _InvitesStatusSmartTileState
       error: state.error,
       onRefresh: babyProfileId != null
           ? () => ref.read(invitesStatusProvider.notifier).fetchInvitations(
-              babyProfileId: babyProfileId, forceRefresh: true)
+                babyProfileId: babyProfileId,
+                forceRefresh: true,
+              )
           : null,
     );
   }
@@ -841,16 +853,17 @@ class _NewFollowersSmartTileState
       isLoading: state.isLoading && state.followers.isEmpty,
       error: state.error,
       onRefresh: babyProfileId != null
-          ? () => ref
-              .read(newFollowersProvider.notifier)
-              .fetchFollowers(babyProfileId: babyProfileId, forceRefresh: true)
+          ? () => ref.read(newFollowersProvider.notifier).fetchFollowers(
+                babyProfileId: babyProfileId,
+                forceRefresh: true,
+              )
           : null,
       onViewAll: babyProfileId != null && user != null
           ? () => context.push(
                 AppRoutes.babyProfileFollowers,
                 extra: {
                   'babyProfileId': babyProfileId,
-                  'currentUserId': user.id,
+                  'currentUserId': user.id
                 },
               )
           : null,
@@ -904,9 +917,10 @@ class _RecentPurchasesSmartTileState
       error: state.error,
       maxItems: maxItems,
       onRefresh: babyProfileId != null
-          ? () => ref
-              .read(recentPurchasesProvider.notifier)
-              .fetchPurchases(babyProfileId: babyProfileId, forceRefresh: true)
+          ? () => ref.read(recentPurchasesProvider.notifier).fetchPurchases(
+                babyProfileId: babyProfileId,
+                forceRefresh: true,
+              )
           : null,
     );
   }
@@ -1004,10 +1018,9 @@ class _SystemAnnouncementsSmartTileState
       error: state.error,
       onDismiss: (id) {
         if (user != null) {
-          ref.read(systemAnnouncementsProvider.notifier).dismissAnnouncement(
-                announcementId: id,
-                userId: user.id,
-              );
+          ref
+              .read(systemAnnouncementsProvider.notifier)
+              .dismissAnnouncement(announcementId: id, userId: user.id);
         }
       },
       onRefresh: user != null
@@ -1034,10 +1047,9 @@ class _NewBabyWelcomeSmartTile extends ConsumerStatefulWidget {
 class _NewBabyWelcomeSmartTileState
     extends ConsumerState<_NewBabyWelcomeSmartTile> {
   void _fetch(String babyProfileId, {bool forceRefresh = false}) {
-    ref.read(newBabyWelcomeProvider.notifier).fetchProfile(
-          babyProfileId: babyProfileId,
-          forceRefresh: forceRefresh,
-        );
+    ref
+        .read(newBabyWelcomeProvider.notifier)
+        .fetchProfile(babyProfileId: babyProfileId, forceRefresh: forceRefresh);
   }
 
   @override

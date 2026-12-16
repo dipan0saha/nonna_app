@@ -15,6 +15,7 @@ import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_anal
 import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_home_helpers.dart';
 import 'package:nonna_app/features/onboarding/presentation/widgets/onboarding_buttons.dart';
 import 'package:nonna_app/features/onboarding/presentation/widgets/onboarding_fields.dart';
+import 'package:nonna_app/features/onboarding/presentation/models/invite_relationship_option.dart';
 import 'package:nonna_app/features/onboarding/presentation/widgets/onboarding_invite_row.dart';
 import 'package:nonna_app/features/onboarding/presentation/widgets/onboarding_scaffold.dart';
 
@@ -25,7 +26,7 @@ class _InviteRowState {
 
   final TextEditingController nameController;
   final TextEditingController emailController;
-  String relationship = kOnboardingRelationshipOptions.first;
+  InviteRelationshipOption relationship = kInviteRelationshipOptions.first;
   bool isSending = false;
   String? error;
   String? skipMessage;
@@ -36,8 +37,7 @@ class _InviteRowState {
     emailController.dispose();
   }
 
-  bool get showOwnerBadge =>
-      relationship == 'Wife' || relationship == 'Husband';
+  bool get showOwnerBadge => relationship.grantsCoOwner;
 
   UserRole get invitedRole =>
       showOwnerBadge ? UserRole.owner : UserRole.follower;
@@ -106,9 +106,9 @@ class _OnboardingBatchInviteScreenState
     final userId = ref.read(currentAuthUserProvider)?.id;
     final babyId = ref.read(onboardingCoordinatorProvider).createdBabyProfileId;
     if (userId == null || babyId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Baby profile not found.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Baby profile not found.')));
       return;
     }
 
@@ -142,14 +142,14 @@ class _OnboardingBatchInviteScreenState
           invitedByUserId: userId,
           email: email,
           inviteeName: row.nameController.text.trim(),
-          relationshipLabel: row.relationship,
+          relationshipLabel: row.relationship.membershipLabel,
           invitedRole: row.invitedRole,
         );
         row.sent = true;
         anySent = true;
         await ref.read(onboardingAnalyticsProvider).trackInvitationSent(
               babyProfileId: babyId,
-              relationshipType: row.relationship,
+              relationshipType: row.relationship.pickerLabel,
             );
       } catch (e) {
         row.error = e.toString().replaceFirst('Exception: ', '');
@@ -213,8 +213,8 @@ class _OnboardingBatchInviteScreenState
                       emailController: row.emailController,
                       relationship: row.relationship,
                       showOwnerBadge: row.showOwnerBadge,
-                      onRelationshipChanged: (value) {
-                        setState(() => row.relationship = value);
+                      onRelationshipChanged: (option) {
+                        setState(() => row.relationship = option);
                       },
                       onRemove:
                           _rows.length > 1 ? () => _removeRow(index) : null,
@@ -226,7 +226,7 @@ class _OnboardingBatchInviteScreenState
                           '👑 This person will also be a Baby Profile Owner',
                           style: GoogleFonts.inter(
                             fontSize: 12,
-                            color: context.nonnaTheme.peachDark,
+                            color: context.nonnaTheme.sageDark,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -235,14 +235,17 @@ class _OnboardingBatchInviteScreenState
                       Text(
                         row.skipMessage!,
                         style: TextStyle(
-                            color: context.nonnaTheme.warning, fontSize: 12),
+                          color: context.nonnaTheme.warning,
+                          fontSize: 12,
+                        ),
                       ),
                     if (row.error != null)
                       Text(
                         row.error!,
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                            fontSize: 12),
+                          color: Theme.of(context).colorScheme.error,
+                          fontSize: 12,
+                        ),
                       ),
                     if (row.sent)
                       Text(

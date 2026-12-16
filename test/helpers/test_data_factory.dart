@@ -260,10 +260,8 @@ class TestDataFactory {
   static List<BabyProfile> createBabyProfiles(int count) {
     return List.generate(
       count,
-      (index) => createBabyProfile(
-        id: 'test-baby-$index',
-        name: 'Baby Test $index',
-      ),
+      (index) =>
+          createBabyProfile(id: 'test-baby-$index', name: 'Baby Test $index'),
     );
   }
 
@@ -309,8 +307,10 @@ class TestDataFactory {
   }
 
   /// Create multiple notifications at once
-  static List<Notification> createNotifications(int count,
-      {String? recipientUserId}) {
+  static List<Notification> createNotifications(
+    int count, {
+    String? recipientUserId,
+  }) {
     return List.generate(
       count,
       (index) => createNotification(

@@ -87,9 +87,9 @@ class CalendarWidget extends StatelessWidget {
                             style:
                                 Theme.of(context).textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurfaceVariant,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
                                     ),
                           ),
                         ),
@@ -146,9 +146,9 @@ class _MonthHeader extends StatelessWidget {
             child: Text(
               label,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           IconButton(
@@ -181,8 +181,11 @@ class _DayGrid extends StatelessWidget {
     final firstDay = DateTime(focusedMonth.year, focusedMonth.month, 1);
     // weekday: Monday=1 … Sunday=7. We want Sunday=0 offset.
     final startOffset = firstDay.weekday % 7;
-    final daysInMonth =
-        DateTime(focusedMonth.year, focusedMonth.month + 1, 0).day;
+    final daysInMonth = DateTime(
+      focusedMonth.year,
+      focusedMonth.month + 1,
+      0,
+    ).day;
 
     final today = DateTime.now();
     final todayNorm = DateTime(today.year, today.month, today.day);
@@ -197,11 +200,7 @@ class _DayGrid extends StatelessWidget {
     for (var day = 1; day <= daysInMonth; day++) {
       final date = DateTime(focusedMonth.year, focusedMonth.month, day);
       final isSelected = date ==
-          DateTime(
-            selectedDate.year,
-            selectedDate.month,
-            selectedDate.day,
-          );
+          DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
       final isToday = date == todayNorm;
       final hasEvent = datesWithEvents.contains(date);
 

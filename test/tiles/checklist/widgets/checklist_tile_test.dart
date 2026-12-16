@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/tiles/checklist/widgets/checklist_tile.dart';
@@ -28,7 +29,7 @@ Widget _buildWidget({
   void Function(ChecklistItem)? onItemToggle,
   VoidCallback? onRefresh,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: ChecklistTile(
         items: items,
@@ -70,17 +71,16 @@ void main() {
       expect(find.text('Getting Started'), findsOneWidget);
     });
 
-    testWidgets('shows progress text with completed/total counts',
-        (tester) async {
+    testWidgets('shows progress text with completed/total counts', (
+      tester,
+    ) async {
       final items = [
         _makeItem(id: 'i1', isCompleted: true),
         _makeItem(id: 'i2'),
       ];
-      await tester.pumpWidget(_buildWidget(
-        items: items,
-        completedCount: 1,
-        progressPercentage: 50,
-      ));
+      await tester.pumpWidget(
+        _buildWidget(items: items, completedCount: 1, progressPercentage: 50),
+      );
       expect(find.byKey(const Key('checklist_progress_text')), findsOneWidget);
       expect(find.text('1/2'), findsOneWidget);
     });
@@ -128,10 +128,7 @@ void main() {
       ChecklistItem? toggled;
       final item = _makeItem(id: 'i1');
       await tester.pumpWidget(
-        _buildWidget(
-          items: [item],
-          onItemToggle: (i) => toggled = i,
-        ),
+        _buildWidget(items: [item], onItemToggle: (i) => toggled = i),
       );
       await tester.tap(find.byKey(const Key('checklist_item_i1')));
       expect(toggled, equals(item));

@@ -67,8 +67,9 @@ class NotificationService {
       }
 
       // Request notification permissions
-      final hasPermission =
-          await OneSignal.Notifications.requestPermission(true);
+      final hasPermission = await OneSignal.Notifications.requestPermission(
+        true,
+      );
       debugPrint('📱 Notification permission granted: $hasPermission');
 
       // Get player ID
@@ -77,7 +78,8 @@ class NotificationService {
 
       // Set up notification click handler
       OneSignal.Notifications.addClickListener(
-          _instance._handleNotificationClick);
+        _instance._handleNotificationClick,
+      );
 
       // Set up notification will show listener
       OneSignal.Notifications.addForegroundWillDisplayListener(

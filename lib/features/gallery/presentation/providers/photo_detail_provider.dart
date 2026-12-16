@@ -233,10 +233,7 @@ class PhotoDetailNotifier extends Notifier<PhotoDetailState> {
     final db = ref.read(databaseServiceProvider);
 
     final squishesResponse = await db
-        .select(
-          SupabaseTables.photoSquishes,
-          columns: 'user_id, created_at',
-        )
+        .select(SupabaseTables.photoSquishes, columns: 'user_id, created_at')
         .eq('photo_id', photoId)
         .order('created_at', ascending: false);
 

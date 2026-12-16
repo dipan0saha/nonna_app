@@ -10,6 +10,7 @@ import 'package:nonna_app/tiles/recent_photos/providers/recent_photos_provider.d
 
 import '../../../helpers/fake_postgrest_builders.dart';
 import '../../../helpers/mock_factory.dart';
+import '../../../helpers/tile_provider_test_stubs.dart';
 
 void main() {
   group('RecentPhotosProvider Tests', () {
@@ -32,22 +33,28 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(SupabaseTables.photos))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(SupabaseTables.photos),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
+      stubGalleryStorageUrls(mocks.storage);
 
       container = ProviderContainer(
         overrides: [
           databaseServiceProvider.overrideWithValue(mocks.database),
           cacheServiceProvider.overrideWithValue(mocks.cache),
           realtimeServiceProvider.overrideWithValue(mocks.realtime),
+          storageServiceProvider.overrideWithValue(mocks.storage),
         ],
       );
     });
@@ -75,8 +82,9 @@ void main() {
       test('sets loading state while fetching', () async {
         // Setup mock to delay response
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Start fetching
         final notifier = container.read(recentPhotosProvider.notifier);
@@ -93,13 +101,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -117,26 +128,30 @@ void main() {
 
       test('loads photos from cache when available', () async {
         // Setup cache to return data
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [samplePhoto.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [samplePhoto.toJson()]);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
 
-        // Verify database was not called
-        verifyNever(mocks.database.select(SupabaseTables.photos));
-
-        // Verify state updated from cache
+        // Verify state updated from cache (background refresh may still query DB)
         final state = container.read(recentPhotosProvider);
         expect(state.photos, hasLength(1));
         expect(state.photos.first.id, equals('photo_1'));
+        expect(state.isLoading, isFalse);
+        verify(mocks.cache.get(any)).called(greaterThanOrEqualTo(1));
       });
 
       test('handles errors gracefully', () async {
         // Setup mock to throw error
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenThrow(Exception('Database error'));
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenThrow(Exception('Database error'));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -150,17 +165,21 @@ void main() {
 
       test('force refresh bypasses cache', () async {
         // Setup mocks
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [samplePhoto.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [samplePhoto.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(
@@ -178,20 +197,24 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
 
         // Verify cache put was called
-        verify(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
 
         realtimeController.close();
       });
@@ -203,20 +226,24 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
 
         final photo2 = samplePhoto.copyWith(id: 'photo_2');
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([photo2.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([photo2.toJson()]));
 
         await notifier.loadMore(babyProfileId: 'profile_1');
 
@@ -233,13 +260,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -270,13 +300,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -293,17 +326,21 @@ void main() {
 
     group('refresh', () {
       test('refreshes photos with force refresh', () async {
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [samplePhoto.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [samplePhoto.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.refresh(babyProfileId: 'profile_1');
@@ -321,13 +358,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -351,13 +391,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');
@@ -374,13 +417,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(SupabaseTables.photos))
-            .thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(SupabaseTables.photos),
+        ).thenAnswer((_) => FakePostgrestBuilder([samplePhoto.toJson()]));
 
         final notifier = container.read(recentPhotosProvider.notifier);
         await notifier.fetchPhotos(babyProfileId: 'profile_1');

@@ -12,6 +12,7 @@ import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dar
 import 'package:nonna_app/tiles/prediction_votes/providers/prediction_votes_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 class PredictionVotesSmartTile extends ConsumerStatefulWidget {
   const PredictionVotesSmartTile({super.key, this.babyProfileId});
@@ -50,11 +51,9 @@ class _PredictionVotesSmartTileState
     final userId = _userId;
     if (id.isEmpty || userId.isEmpty) return;
 
-    await ref.read(predictionVotesProvider.notifier).voteGender(
-          babyProfileId: id,
-          userId: userId,
-          genderValue: gender,
-        );
+    await ref
+        .read(predictionVotesProvider.notifier)
+        .voteGender(babyProfileId: id, userId: userId, genderValue: gender);
   }
 
   Future<void> _voteBirthdate() async {
@@ -72,11 +71,9 @@ class _PredictionVotesSmartTileState
     );
 
     if (picked != null && mounted) {
-      await ref.read(predictionVotesProvider.notifier).voteBirthdate(
-            babyProfileId: id,
-            userId: userId,
-            date: picked,
-          );
+      await ref
+          .read(predictionVotesProvider.notifier)
+          .voteBirthdate(babyProfileId: id, userId: userId, date: picked);
     }
   }
 
@@ -92,7 +89,7 @@ class _PredictionVotesSmartTileState
     final userId = _userId;
     final theme = Theme.of(context);
 
-    return Card(
+    return TileCard(
       key: const Key('prediction_votes_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -120,9 +117,7 @@ class _PredictionVotesSmartTileState
               Center(
                 child: Text(
                   state.error!,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               )
             else ...[
@@ -199,8 +194,11 @@ class _GenderVoteSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.face,
-                size: 20, color: Theme.of(context).colorScheme.secondary),
+            Icon(
+              Icons.face,
+              size: 20,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
             const SizedBox(width: 8),
             Text(
               l10n.tile_predictions_gender_title,
@@ -216,7 +214,8 @@ class _GenderVoteSection extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               l10n.tile_predictions_gender_your_vote(
-                  translatedGenderValue ?? ''),
+                translatedGenderValue ?? '',
+              ),
               style: TextStyle(
                 color: context.nonnaTheme.sageDark,
                 fontWeight: FontWeight.w500,
@@ -363,8 +362,11 @@ class _BirthdateVoteSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.calendar_today,
-                size: 20, color: Theme.of(context).colorScheme.secondary),
+            Icon(
+              Icons.calendar_today,
+              size: 20,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
             const SizedBox(width: 8),
             Text(
               l10n.tile_predictions_birthdate_title,
@@ -440,8 +442,11 @@ class _VoteSummary extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(Icons.bar_chart,
-            size: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        Icon(
+          Icons.bar_chart,
+          size: 18,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
         const SizedBox(width: 6),
         Text(
           l10n.tile_predictions_summary(genderVotes, birthdateVotes),

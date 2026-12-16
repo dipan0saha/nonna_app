@@ -23,8 +23,10 @@ class AppConfig {
   /// Current app environment
   static AppEnvironment get environment {
     // Prefer dart-define ENV; fall back to .env ENVIRONMENT when loaded.
-    const String envFromDefine =
-        String.fromEnvironment('ENV', defaultValue: '');
+    const String envFromDefine = String.fromEnvironment(
+      'ENV',
+      defaultValue: '',
+    );
     final env = envFromDefine.isNotEmpty
         ? envFromDefine
         : (dotenv.isInitialized

@@ -19,8 +19,9 @@ class _FakeInviteAcceptNotifier extends InviteAcceptNotifier {
 }
 
 void main() {
-  testWidgets('OnboardingCoOwnerInviteScreen shows co-own copy',
-      (tester) async {
+  testWidgets('OnboardingCoOwnerInviteScreen shows co-own copy', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -48,8 +49,9 @@ void main() {
     expect(find.textContaining('full access to edit'), findsOneWidget);
   });
 
-  testWidgets('OnboardingCoOwnerWelcomeScreen shows crown welcome',
-      (tester) async {
+  testWidgets('OnboardingCoOwnerWelcomeScreen shows crown welcome', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

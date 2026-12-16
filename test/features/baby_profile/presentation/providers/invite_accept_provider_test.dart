@@ -55,41 +55,43 @@ void main() {
       container.dispose();
     });
 
-    test('lookupToken maps preview RPC to found state with owner role',
-        () async {
-      fakeDatabase = _FakeDatabaseService((name, params) async {
-        if (name == 'get_invitation_preview') {
-          return {
-            'baby_profile_id': 'baby-1',
-            'baby_name': 'Luna',
-            'inviter_display_name': 'Maya',
-            'invitee_email': 'guest@test.com',
-            'invited_role': 'owner',
-            'status': 'pending',
-          };
-        }
-        return null;
-      });
-      container.dispose();
-      container = ProviderContainer(
-        overrides: [
-          databaseServiceProvider.overrideWithValue(fakeDatabase),
-          localStorageServiceProvider.overrideWithValue(storage),
-          isAuthenticatedProvider.overrideWithValue(false),
-          currentAuthUserProvider.overrideWithValue(null),
-        ],
-      );
+    test(
+      'lookupToken maps preview RPC to found state with owner role',
+      () async {
+        fakeDatabase = _FakeDatabaseService((name, params) async {
+          if (name == 'get_invitation_preview') {
+            return {
+              'baby_profile_id': 'baby-1',
+              'baby_name': 'Luna',
+              'inviter_display_name': 'Maya',
+              'invitee_email': 'guest@test.com',
+              'invited_role': 'owner',
+              'status': 'pending',
+            };
+          }
+          return null;
+        });
+        container.dispose();
+        container = ProviderContainer(
+          overrides: [
+            databaseServiceProvider.overrideWithValue(fakeDatabase),
+            localStorageServiceProvider.overrideWithValue(storage),
+            isAuthenticatedProvider.overrideWithValue(false),
+            currentAuthUserProvider.overrideWithValue(null),
+          ],
+        );
 
-      await container
-          .read(inviteAcceptProvider.notifier)
-          .lookupToken('token-1');
+        await container
+            .read(inviteAcceptProvider.notifier)
+            .lookupToken('token-1');
 
-      final state = container.read(inviteAcceptProvider);
-      expect(state.status, InviteAcceptStatus.found);
-      expect(state.babyName, 'Luna');
-      expect(state.inviterName, 'Maya');
-      expect(state.invitedRole, UserRole.owner);
-    });
+        final state = container.read(inviteAcceptProvider);
+        expect(state.status, InviteAcceptStatus.found);
+        expect(state.babyName, 'Luna');
+        expect(state.inviterName, 'Maya');
+        expect(state.invitedRole, UserRole.owner);
+      },
+    );
 
     test('lookupToken returns expired for preview status expired', () async {
       fakeDatabase = _FakeDatabaseService((name, params) async {
@@ -118,47 +120,49 @@ void main() {
       );
     });
 
-    test('lookupAndSyncCoordinator updates coordinator path from invited_role',
-        () async {
-      fakeDatabase = _FakeDatabaseService((name, params) async {
-        if (name == 'get_invitation_preview') {
-          return {
-            'baby_profile_id': 'baby-1',
-            'baby_name': 'Luna',
-            'inviter_display_name': 'Maya',
-            'invitee_email': 'guest@test.com',
-            'invited_role': 'owner',
-            'status': 'pending',
-          };
-        }
-        return null;
-      });
-      container.dispose();
-      container = ProviderContainer(
-        overrides: [
-          databaseServiceProvider.overrideWithValue(fakeDatabase),
-          localStorageServiceProvider.overrideWithValue(storage),
-          isAuthenticatedProvider.overrideWithValue(false),
-          currentAuthUserProvider.overrideWithValue(null),
-        ],
-      );
+    test(
+      'lookupAndSyncCoordinator updates coordinator path from invited_role',
+      () async {
+        fakeDatabase = _FakeDatabaseService((name, params) async {
+          if (name == 'get_invitation_preview') {
+            return {
+              'baby_profile_id': 'baby-1',
+              'baby_name': 'Luna',
+              'inviter_display_name': 'Maya',
+              'invitee_email': 'guest@test.com',
+              'invited_role': 'owner',
+              'status': 'pending',
+            };
+          }
+          return null;
+        });
+        container.dispose();
+        container = ProviderContainer(
+          overrides: [
+            databaseServiceProvider.overrideWithValue(fakeDatabase),
+            localStorageServiceProvider.overrideWithValue(storage),
+            isAuthenticatedProvider.overrideWithValue(false),
+            currentAuthUserProvider.overrideWithValue(null),
+          ],
+        );
 
-      await container
-          .read(inviteAcceptProvider.notifier)
-          .lookupAndSyncCoordinator(
-            token: 'token-3',
-            fallbackPath: OnboardingPath.follower,
-          );
+        await container
+            .read(inviteAcceptProvider.notifier)
+            .lookupAndSyncCoordinator(
+              token: 'token-3',
+              fallbackPath: OnboardingPath.follower,
+            );
 
-      final coordinator = container.read(onboardingCoordinatorProvider);
-      expect(coordinator.path, OnboardingPath.coOwner);
-      expect(coordinator.pendingInviteToken, 'token-3');
-      expect(coordinator.inviteeEmail, 'guest@test.com');
-      expect(
-        storage.getString(OnboardingStorageKeys.path),
-        OnboardingPath.coOwner.name,
-      );
-    });
+        final coordinator = container.read(onboardingCoordinatorProvider);
+        expect(coordinator.path, OnboardingPath.coOwner);
+        expect(coordinator.pendingInviteToken, 'token-3');
+        expect(coordinator.inviteeEmail, 'guest@test.com');
+        expect(
+          storage.getString(OnboardingStorageKeys.path),
+          OnboardingPath.coOwner.name,
+        );
+      },
+    );
 
     test('accept maps email_mismatch RPC error', () async {
       final user = supabase.User(
@@ -171,10 +175,7 @@ void main() {
       );
       fakeDatabase = _FakeDatabaseService((name, params) async {
         if (name == 'accept_invitation') {
-          return {
-            'error': 'email_mismatch',
-            'invitee_email': 'guest@test.com',
-          };
+          return {'error': 'email_mismatch', 'invitee_email': 'guest@test.com'};
         }
         return null;
       });

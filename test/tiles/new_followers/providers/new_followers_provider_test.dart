@@ -9,8 +9,8 @@ import 'package:nonna_app/core/enums/user_role.dart';
 import 'package:nonna_app/core/models/baby_membership.dart';
 import 'package:nonna_app/tiles/new_followers/providers/new_followers_provider.dart';
 
-import '../../../helpers/fake_postgrest_builders.dart';
 import '../../../helpers/mock_factory.dart';
+import '../../../helpers/tile_provider_test_stubs.dart';
 import '../../../mocks/mock_services.mocks.dart';
 
 void main() {
@@ -43,11 +43,13 @@ void main() {
 
     void setupDefaultMocks() {
       // Setup default realtime stubs
-      when(mockRealtimeService.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+      when(
+        mockRealtimeService.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
       when(mockRealtimeService.unsubscribe(any)).thenAnswer((_) async {});
     }
 
@@ -85,11 +87,11 @@ void main() {
 
         // Setup mock to delay response
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        stubNewFollowersDatabaseFetch(mockDatabaseService, memberships: []);
 
         // Start fetching
         final fetchFuture = container!
@@ -108,10 +110,13 @@ void main() {
         // Setup mocks
         when(mockCacheService.isInitialized).thenReturn(true);
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
         await container!
             .read(newFollowersProvider.notifier)
@@ -119,8 +124,10 @@ void main() {
 
         // Verify state updated
         expect(container!.read(newFollowersProvider).followers, hasLength(1));
-        expect(container!.read(newFollowersProvider).followers.first.userId,
-            equals('user_1'));
+        expect(
+          container!.read(newFollowersProvider).followers.first.userId,
+          equals('user_1'),
+        );
         expect(container!.read(newFollowersProvider).isLoading, isFalse);
         expect(container!.read(newFollowersProvider).error, isNull);
       });
@@ -130,10 +137,12 @@ void main() {
 
         // Setup cache to return data
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
-        when(mockCacheService.get(any))
-            .thenAnswer((_) async => [sampleFollower.toJson()]);
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => [sampleFollower.toJson()]);
 
         await container!
             .read(newFollowersProvider.notifier)
@@ -144,8 +153,10 @@ void main() {
 
         // Verify state updated from cache
         expect(container!.read(newFollowersProvider).followers, hasLength(1));
-        expect(container!.read(newFollowersProvider).followers.first.userId,
-            equals('user_1'));
+        expect(
+          container!.read(newFollowersProvider).followers.first.userId,
+          equals('user_1'),
+        );
       });
 
       test('handles errors gracefully', () async {
@@ -153,11 +164,13 @@ void main() {
 
         // Setup mock to throw error
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenThrow(Exception('Database error'));
+        when(
+          mockDatabaseService.select(SupabaseTables.babyMemberships),
+        ).thenThrow(Exception('Database error'));
 
         await container!
             .read(newFollowersProvider.notifier)
@@ -165,8 +178,10 @@ void main() {
 
         // Verify error state
         expect(container!.read(newFollowersProvider).isLoading, isFalse);
-        expect(container!.read(newFollowersProvider).error,
-            contains('Database error'));
+        expect(
+          container!.read(newFollowersProvider).error,
+          contains('Database error'),
+        );
         expect(container!.read(newFollowersProvider).followers, isEmpty);
       });
 
@@ -175,26 +190,32 @@ void main() {
 
         // Setup mocks
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
-        when(mockCacheService.get(any))
-            .thenAnswer((_) async => [sampleFollower.toJson()]);
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.empty());
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => [sampleFollower.toJson()]);
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.empty());
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
-        await container!.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: 'profile_1',
-              forceRefresh: true,
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: 'profile_1', forceRefresh: true);
 
         // Verify database was called despite cache
-        verify(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .called(greaterThanOrEqualTo(1));
+        verify(
+          mockDatabaseService.select(SupabaseTables.babyMemberships),
+        ).called(greaterThanOrEqualTo(1));
       });
 
       test('filters only recent followers', () async {
@@ -206,40 +227,48 @@ void main() {
         );
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([recentFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [recentFollower.toJson()],
+        );
 
-        await container!.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: 'profile_1',
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: 'profile_1');
 
         // Should only have recent followers
         expect(container!.read(newFollowersProvider).followers, hasLength(1));
-        expect(container!.read(newFollowersProvider).followers.first.userId,
-            equals('user_1'));
+        expect(
+          container!.read(newFollowersProvider).followers.first.userId,
+          equals('user_1'),
+        );
       });
 
       test('saves fetched followers to cache', () async {
         container = createContainer();
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
         await container!
             .read(newFollowersProvider.notifier)
             .fetchFollowers(babyProfileId: 'profile_1');
 
         // Verify cache put was called
-        verify(mockCacheService.put(any, any,
-                ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
       });
 
       test('limits to recent followers only', () async {
@@ -255,22 +284,24 @@ void main() {
         );
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer(
-          (_) =>
-              FakePostgrestBuilder(followers.map((f) => f.toJson()).toList()),
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: followers.map((f) => f.toJson()).toList(),
         );
 
-        await container!.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: 'profile_1',
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: 'profile_1');
 
         // Should limit results
-        expect(container!.read(newFollowersProvider).followers.length,
-            lessThanOrEqualTo(30));
+        expect(
+          container!.read(newFollowersProvider).followers.length,
+          lessThanOrEqualTo(30),
+        );
       });
     });
 
@@ -279,20 +310,25 @@ void main() {
         container = createContainer();
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
-        when(mockCacheService.get(any))
-            .thenAnswer((_) async => [sampleFollower.toJson()]);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => [sampleFollower.toJson()]);
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
-        await container!.read(newFollowersProvider.notifier).refresh(
-              babyProfileId: 'profile_1',
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .refresh(babyProfileId: 'profile_1');
 
         // Verify database was called (bypassing cache)
-        verify(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .called(greaterThanOrEqualTo(1));
+        verify(
+          mockDatabaseService.select(SupabaseTables.babyMemberships),
+        ).called(greaterThanOrEqualTo(1));
       });
     });
 
@@ -300,11 +336,14 @@ void main() {
       test('handles new follower', () async {
         // Setup initial state
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
         container = createContainer();
 
@@ -321,11 +360,14 @@ void main() {
       test('handles follower removed', () async {
         // Setup initial state
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
         container = createContainer();
 
@@ -345,15 +387,18 @@ void main() {
         container = createContainer();
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
-        await container!.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: 'profile_1',
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: 'profile_1');
 
         expect(container!.read(newFollowersProvider).followers, isNotEmpty);
       });
@@ -362,15 +407,18 @@ void main() {
         container = createContainer();
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [sampleFollower.toJson()],
+        );
 
-        await container!.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: 'profile_1',
-            );
+        await container!
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: 'profile_1');
 
         expect(container!.read(newFollowersProvider).followers, isNotEmpty);
       });
@@ -394,27 +442,36 @@ void main() {
         );
 
         when(mockCacheService.isInitialized).thenReturn(true);
-        when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .thenAnswer((_) async {});
+        when(
+          mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).thenAnswer((_) async {});
         when(mockCacheService.get(any)).thenAnswer((_) async => null);
-        when(mockDatabaseService.select(SupabaseTables.babyMemberships))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  follower1.toJson(),
-                  follower2.toJson(),
-                  follower3.toJson(),
-                ]));
+        stubNewFollowersDatabaseFetch(
+          mockDatabaseService,
+          memberships: [
+            follower1.toJson(),
+            follower2.toJson(),
+            follower3.toJson(),
+          ],
+        );
 
         await container!
             .read(newFollowersProvider.notifier)
             .fetchFollowers(babyProfileId: 'profile_1');
 
         // Most recent should be first
-        expect(container!.read(newFollowersProvider).followers[0].userId,
-            equals('user_3'));
-        expect(container!.read(newFollowersProvider).followers[1].userId,
-            equals('user_2'));
-        expect(container!.read(newFollowersProvider).followers[2].userId,
-            equals('user_1'));
+        expect(
+          container!.read(newFollowersProvider).followers[0].userId,
+          equals('user_3'),
+        );
+        expect(
+          container!.read(newFollowersProvider).followers[1].userId,
+          equals('user_2'),
+        );
+        expect(
+          container!.read(newFollowersProvider).followers[2].userId,
+          equals('user_1'),
+        );
       });
     });
   });

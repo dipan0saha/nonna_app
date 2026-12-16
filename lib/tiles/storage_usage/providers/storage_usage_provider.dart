@@ -79,11 +79,7 @@ class StorageUsageState {
   final bool isLoading;
   final String? error;
 
-  const StorageUsageState({
-    this.info,
-    this.isLoading = false,
-    this.error,
-  });
+  const StorageUsageState({this.info, this.isLoading = false, this.error});
 
   StorageUsageState copyWith({
     StorageUsageInfo? info,
@@ -135,10 +131,7 @@ class StorageUsageNotifier extends Notifier<StorageUsageState> {
         final cachedInfo = await _loadFromCache(babyProfileId);
         if (!ref.mounted) return;
         if (cachedInfo != null) {
-          state = state.copyWith(
-            info: cachedInfo,
-            isLoading: false,
-          );
+          state = state.copyWith(info: cachedInfo, isLoading: false);
           return;
         }
       }
@@ -151,10 +144,7 @@ class StorageUsageNotifier extends Notifier<StorageUsageState> {
       await _saveToCache(babyProfileId, info);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        info: info,
-        isLoading: false,
-      );
+      state = state.copyWith(info: info, isLoading: false);
 
       debugPrint(
         '✅ Loaded storage usage for profile: $babyProfileId (${info.usagePercentage.toStringAsFixed(1)}% used)',
@@ -163,19 +153,13 @@ class StorageUsageNotifier extends Notifier<StorageUsageState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch storage usage: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
   /// Refresh storage usage
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchUsage(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchUsage(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   /// Check if storage is near limit
@@ -230,7 +214,8 @@ class StorageUsageNotifier extends Notifier<StorageUsageState> {
       if (cachedData == null) return null;
 
       return StorageUsageInfo.fromJson(
-          Map<String, dynamic>.from(cachedData as Map));
+        Map<String, dynamic>.from(cachedData as Map),
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
       return null;
@@ -238,17 +223,17 @@ class StorageUsageNotifier extends Notifier<StorageUsageState> {
   }
 
   /// Save usage info to cache
-  Future<void> _saveToCache(
-    String babyProfileId,
-    StorageUsageInfo info,
-  ) async {
+  Future<void> _saveToCache(String babyProfileId, StorageUsageInfo info) async {
     if (!ref.read(cacheServiceProvider).isInitialized) return;
 
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = info.toJson();
-      await ref.read(cacheServiceProvider).put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await ref.read(cacheServiceProvider).put(
+            cacheKey,
+            jsonData,
+            ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+          );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }

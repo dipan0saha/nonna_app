@@ -88,8 +88,10 @@ void main() {
         // We cannot call initialize() directly in unit tests because it
         // requires real Supabase/Firebase/OneSignal SDKs and .env files.
         // Integration testing covers the actual initialization flow.
-        expect(AppInitializationService.initialize,
-            isA<Future<InitializationResult> Function()>());
+        expect(
+          AppInitializationService.initialize,
+          isA<Future<InitializationResult> Function()>(),
+        );
       });
 
       test('supabase timeout is 30 seconds', () {

@@ -41,19 +41,13 @@ class _FakeBabyProfileNotifier extends BabyProfileNotifier {
 // Helpers
 // ---------------------------------------------------------------------------
 
-Widget _buildScreen(
-  BabyProfileState state, {
-  VoidCallback? onCancelled,
-}) {
+Widget _buildScreen(BabyProfileState state, {VoidCallback? onCancelled}) {
   return ProviderScope(
     overrides: [
       babyProfileProvider.overrideWith(() => _FakeBabyProfileNotifier(state)),
     ],
     child: MaterialApp(
-      home: CreateBabyProfileScreen(
-        userId: 'user-1',
-        onCancelled: onCancelled,
-      ),
+      home: CreateBabyProfileScreen(userId: 'user-1', onCancelled: onCancelled),
     ),
   );
 }
@@ -64,8 +58,9 @@ Widget _buildScreen(
 
 void main() {
   group('CreateBabyProfileScreen', () {
-    testWidgets("renders Scaffold with key 'create_baby_profile_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'create_baby_profile_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const BabyProfileState()));
       expect(
         find.byKey(const Key('create_baby_profile_screen')),
@@ -88,13 +83,13 @@ void main() {
       expect(find.widgetWithText(OutlinedButton, 'Cancel'), findsOneWidget);
     });
 
-    testWidgets('Create button is disabled when isSaving is true',
-        (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(const BabyProfileState(isSaving: true)));
-      final button = tester.widget<ElevatedButton>(
-        find.byType(ElevatedButton),
+    testWidgets('Create button is disabled when isSaving is true', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildScreen(const BabyProfileState(isSaving: true)),
       );
+      final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
       expect(button.onPressed, isNull);
     });
 
@@ -111,8 +106,9 @@ void main() {
       expect(cancelled, isTrue);
     });
 
-    testWidgets('gender segmented button shows Male, Female, Unknown options',
-        (tester) async {
+    testWidgets('gender segmented button shows Male, Female, Unknown options', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const BabyProfileState()));
       expect(find.text('Male'), findsOneWidget);
       expect(find.text('Female'), findsOneWidget);

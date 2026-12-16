@@ -12,10 +12,12 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
     });
 
     tearDown(() {
@@ -31,40 +33,42 @@ void main() {
     });
 
     group('fetchEngagement', () {
-      test('fetches engagement metrics from database when cache is empty',
-          () async {
-        // Setup mocks
-        when(mocks.cache.get(any)).thenAnswer((_) async => null);
+      test(
+        'fetches engagement metrics from database when cache is empty',
+        () async {
+          // Setup mocks
+          when(mocks.cache.get(any)).thenAnswer((_) async => null);
 
-        // Mock photo queries
-        when(mocks.database.select(any)).thenAnswer((invocation) {
-          final table = invocation.positionalArguments[0] as String;
-          if (table.contains('photos')) {
-            return FakePostgrestBuilder([
-              {'id': 'photo_1'}
-            ]);
-          } else if (table.contains('squishes')) {
-            return FakePostgrestBuilder([
-              {'id': 'squish_1', 'photo_id': 'photo_1'}
-            ]);
-          } else if (table.contains('comments')) {
-            return FakePostgrestBuilder([
-              {'id': 'comment_1', 'photo_id': 'photo_1'}
-            ]);
-          } else if (table.contains('events')) {
-            return FakePostgrestBuilder([
-              {'id': 'event_1'}
-            ]);
-          } else if (table.contains('rsvps')) {
-            return FakePostgrestBuilder([
-              {'id': 'rsvp_1', 'event_id': 'event_1'}
-            ]);
-          }
-          return FakePostgrestBuilder([]);
-        });
+          // Mock photo queries
+          when(mocks.database.select(any)).thenAnswer((invocation) {
+            final table = invocation.positionalArguments[0] as String;
+            if (table.contains('photos')) {
+              return FakePostgrestBuilder([
+                {'id': 'photo_1'},
+              ]);
+            } else if (table.contains('squishes')) {
+              return FakePostgrestBuilder([
+                {'id': 'squish_1', 'photo_id': 'photo_1'},
+              ]);
+            } else if (table.contains('comments')) {
+              return FakePostgrestBuilder([
+                {'id': 'comment_1', 'photo_id': 'photo_1'},
+              ]);
+            } else if (table.contains('events')) {
+              return FakePostgrestBuilder([
+                {'id': 'event_1'},
+              ]);
+            } else if (table.contains('rsvps')) {
+              return FakePostgrestBuilder([
+                {'id': 'rsvp_1', 'event_id': 'event_1'},
+              ]);
+            }
+            return FakePostgrestBuilder([]);
+          });
 
-        // Test would require provider container to verify behavior
-      });
+          // Test would require provider container to verify behavior
+        },
+      );
 
       test('loads metrics from cache when available', () async {
         // Setup cache to return data
@@ -98,8 +102,9 @@ void main() {
           'calculatedAt': DateTime.now().toIso8601String(),
         };
         when(mocks.cache.get(any)).thenAnswer((_) async => cachedData);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Test would require provider container to verify behavior
       });

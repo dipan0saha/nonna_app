@@ -74,11 +74,7 @@ class CacheService {
   /// [key] Cache key
   /// [data] Data to cache
   /// [ttlMinutes] Time-to-live in minutes (null = no expiration)
-  Future<void> put(
-    String key,
-    dynamic data, {
-    int? ttlMinutes,
-  }) async {
+  Future<void> put(String key, dynamic data, {int? ttlMinutes}) async {
     _ensureInitialized();
 
     try {
@@ -205,8 +201,9 @@ class CacheService {
           if (metadata != null) {
             final cachedTimestamp = metadata[_timestampKey] as int?;
             if (cachedTimestamp != null) {
-              final cachedDate =
-                  DateTime.fromMillisecondsSinceEpoch(cachedTimestamp);
+              final cachedDate = DateTime.fromMillisecondsSinceEpoch(
+                cachedTimestamp,
+              );
               if (cachedDate.isBefore(ownerUpdateMarker.tilesLastUpdatedAt)) {
                 keysToDelete.add(key.toString());
               }
@@ -221,7 +218,8 @@ class CacheService {
       }
 
       debugPrint(
-          '✅ Invalidated ${keysToDelete.length} cache entries for baby profile $babyProfileId');
+        '✅ Invalidated ${keysToDelete.length} cache entries for baby profile $babyProfileId',
+      );
     } catch (e) {
       debugPrint('❌ Error invalidating cache: $e');
     }
@@ -248,7 +246,8 @@ class CacheService {
       }
 
       debugPrint(
-          '✅ Invalidated ${keysToDelete.length} cache entries for baby profile $babyProfileId');
+        '✅ Invalidated ${keysToDelete.length} cache entries for baby profile $babyProfileId',
+      );
     } catch (e) {
       debugPrint('❌ Error invalidating cache for baby profile: $e');
     }
@@ -326,7 +325,8 @@ class CacheService {
   void _ensureInitialized() {
     if (!_isInitialized) {
       throw StateError(
-          'CacheService not initialized. Call initialize() first.');
+        'CacheService not initialized. Call initialize() first.',
+      );
     }
   }
 }

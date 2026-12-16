@@ -85,9 +85,7 @@ void main() {
 
     group('copyWith', () {
       test('creates a copy with updated fields', () {
-        final updated = purchase.copyWith(
-          note: 'Updated note',
-        );
+        final updated = purchase.copyWith(note: 'Updated note');
 
         expect(updated.id, purchase.id);
         expect(updated.registryItemId, purchase.registryItemId);

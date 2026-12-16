@@ -16,9 +16,7 @@ class _FakeAuthNotifier extends AuthNotifier {
 
 Widget _buildAppBar({VoidCallback? onBabyProfileTap}) {
   return ProviderScope(
-    overrides: [
-      authProvider.overrideWith(_FakeAuthNotifier.new),
-    ],
+    overrides: [authProvider.overrideWith(_FakeAuthNotifier.new)],
     child: MaterialApp(
       home: Scaffold(
         appBar: HomeAppBar(onBabyProfileTap: onBabyProfileTap),
@@ -40,8 +38,9 @@ void main() {
       expect(find.text('Nonna'), findsOneWidget);
     });
 
-    testWidgets('renders search icon button in the leading position',
-        (tester) async {
+    testWidgets('renders search icon button in the leading position', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildAppBar());
       expect(find.byKey(const Key('search_icon_button')), findsOneWidget);
     });
@@ -51,8 +50,9 @@ void main() {
       expect(find.byKey(const Key('profile_avatar_button')), findsOneWidget);
     });
 
-    testWidgets('calls onBabyProfileTap when avatar button is tapped',
-        (tester) async {
+    testWidgets('calls onBabyProfileTap when avatar button is tapped', (
+      tester,
+    ) async {
       bool tapped = false;
       await tester.pumpWidget(
         _buildAppBar(onBabyProfileTap: () => tapped = true),

@@ -18,11 +18,8 @@ import 'package:url_launcher/url_launcher.dart';
 ///
 /// **Functional Requirements**: Section 3.6.2 - Main App Screens Part II
 class RegistryItemDetailScreen extends ConsumerStatefulWidget {
-  const RegistryItemDetailScreen({
-    super.key,
-    this.item,
-    this.itemId,
-  }) : assert(
+  const RegistryItemDetailScreen({super.key, this.item, this.itemId})
+      : assert(
           item != null || itemId != null,
           'Either item or itemId must be supplied',
         );
@@ -98,8 +95,10 @@ class _RegistryItemDetailScreenState
     }
     if (_resolveError != null) {
       return Scaffold(
-          body: Center(
-              child: Text('Failed to load registry item: $_resolveError')));
+        body: Center(
+          child: Text('Failed to load registry item: $_resolveError'),
+        ),
+      );
     }
     final item = _resolvedItem!;
     final state = ref.watch(registryScreenProvider);
@@ -133,9 +132,9 @@ class _RegistryItemDetailScreenState
                 );
 
                 if (updated == true) {
-                  await ref.read(registryScreenProvider.notifier).refresh(
-                        role: role,
-                      );
+                  await ref
+                      .read(registryScreenProvider.notifier)
+                      .refresh(role: role);
                 }
               },
             ),
@@ -180,17 +179,15 @@ class _RegistryItemDetailScreenState
             ],
             // Link
             if (item.linkUrl != null) ...[
-              Text(
-                'Item Link:',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
+              Text('Item Link:', style: Theme.of(context).textTheme.labelLarge),
               AppSpacing.verticalGapXS,
               InkWell(
                 onTap: () => _launchUrl(item.linkUrl),
                 child: Text(
                   item.linkUrl!,
-                  style:
-                      TextStyle(color: Theme.of(context).colorScheme.primary),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
               AppSpacing.verticalGapM,
@@ -238,9 +235,11 @@ class _RegistryItemDetailScreenState
                           ? NetworkImage(user.avatarUrl!)
                           : null,
                       child: !hasRasterAvatar
-                          ? Text(user.displayName.isNotEmpty
-                              ? user.displayName[0].toUpperCase()
-                              : '?')
+                          ? Text(
+                              user.displayName.isNotEmpty
+                                  ? user.displayName[0].toUpperCase()
+                                  : '?',
+                            )
                           : null,
                     ),
                     label: Text(user.displayName),

@@ -9,9 +9,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: EmptyState(message: message),
-          ),
+          home: Scaffold(body: EmptyState(message: message)),
         ),
       );
 
@@ -21,9 +19,7 @@ void main() {
     testWidgets('displays default icon when not specified', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: EmptyState(message: 'No items'),
-          ),
+          home: Scaffold(body: EmptyState(message: 'No items')),
         ),
       );
 
@@ -36,10 +32,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              icon: customIcon,
-            ),
+            body: EmptyState(message: 'No items', icon: customIcon),
           ),
         ),
       );
@@ -53,10 +46,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              title: title,
-            ),
+            body: EmptyState(message: 'No items', title: title),
           ),
         ),
       );
@@ -67,9 +57,7 @@ void main() {
     testWidgets('hides title when not provided', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: EmptyState(message: 'No items'),
-          ),
+          home: Scaffold(body: EmptyState(message: 'No items')),
         ),
       );
 
@@ -83,10 +71,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              description: description,
-            ),
+            body: EmptyState(message: 'No items', description: description),
           ),
         ),
       );
@@ -94,37 +79,36 @@ void main() {
       expect(find.text(description), findsOneWidget);
     });
 
-    testWidgets('displays action button when onAction and actionLabel provided',
-        (tester) async {
-      const actionLabel = 'Add Item';
-      var actionTapped = false;
+    testWidgets(
+      'displays action button when onAction and actionLabel provided',
+      (tester) async {
+        const actionLabel = 'Add Item';
+        var actionTapped = false;
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              actionLabel: actionLabel,
-              onAction: () => actionTapped = true,
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: EmptyState(
+                message: 'No items',
+                actionLabel: actionLabel,
+                onAction: () => actionTapped = true,
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text(actionLabel), findsOneWidget);
+        expect(find.text(actionLabel), findsOneWidget);
 
-      await tester.tap(find.text(actionLabel));
-      expect(actionTapped, isTrue);
-    });
+        await tester.tap(find.text(actionLabel));
+        expect(actionTapped, isTrue);
+      },
+    );
 
     testWidgets('hides action button when onAction is null', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              actionLabel: 'Add Item',
-            ),
+            body: EmptyState(message: 'No items', actionLabel: 'Add Item'),
           ),
         ),
       );
@@ -136,10 +120,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: EmptyState(
-              message: 'No items',
-              onAction: () {},
-            ),
+            body: EmptyState(message: 'No items', onAction: () {}),
           ),
         ),
       );
@@ -150,9 +131,7 @@ void main() {
     testWidgets('is centered on screen', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: EmptyState(message: 'No items'),
-          ),
+          home: Scaffold(body: EmptyState(message: 'No items')),
         ),
       );
 
@@ -216,9 +195,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: CompactEmptyState(message: message),
-          ),
+          home: Scaffold(body: CompactEmptyState(message: message)),
         ),
       );
 
@@ -228,9 +205,7 @@ void main() {
     testWidgets('displays default icon', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: CompactEmptyState(message: 'No data'),
-          ),
+          home: Scaffold(body: CompactEmptyState(message: 'No data')),
         ),
       );
 
@@ -243,10 +218,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: CompactEmptyState(
-              message: 'No data',
-              icon: customIcon,
-            ),
+            body: CompactEmptyState(message: 'No data', icon: customIcon),
           ),
         ),
       );
@@ -257,9 +229,7 @@ void main() {
     testWidgets('is centered', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: CompactEmptyState(message: 'No data'),
-          ),
+          home: Scaffold(body: CompactEmptyState(message: 'No data')),
         ),
       );
 
@@ -274,15 +244,11 @@ void main() {
     testWidgets('has smaller icon than regular EmptyState', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: CompactEmptyState(message: 'No data'),
-          ),
+          home: Scaffold(body: CompactEmptyState(message: 'No data')),
         ),
       );
 
-      final icon = tester.widget<Icon>(
-        find.byIcon(Icons.inbox_outlined),
-      );
+      final icon = tester.widget<Icon>(find.byIcon(Icons.inbox_outlined));
 
       expect(icon.size, equals(48.0));
     });
@@ -290,9 +256,7 @@ void main() {
     testWidgets('uses Column with minimum size', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: CompactEmptyState(message: 'No data'),
-          ),
+          home: Scaffold(body: CompactEmptyState(message: 'No data')),
         ),
       );
 

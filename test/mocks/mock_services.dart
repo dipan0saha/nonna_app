@@ -7,7 +7,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 // Core App Services
 import 'package:nonna_app/core/services/analytics_service.dart';
 import 'package:nonna_app/core/services/auth_service.dart';
-import 'package:nonna_app/core/services/backup_service.dart';
 import 'package:nonna_app/core/services/cache_service.dart';
 import 'package:nonna_app/core/services/database_service.dart';
 import 'package:nonna_app/core/services/local_storage_service.dart';
@@ -15,7 +14,6 @@ import 'package:nonna_app/core/services/notification_service.dart';
 import 'package:nonna_app/core/services/observability_service.dart';
 import 'package:nonna_app/core/services/realtime_service.dart';
 import 'package:nonna_app/core/services/storage_service.dart';
-import 'package:nonna_app/core/services/supabase_service.dart';
 
 /// Centralized Mock Generation
 ///
@@ -67,12 +65,10 @@ import 'mock_services.mocks.dart';
   LocalStorageService,
   RealtimeService,
   StorageService,
-  SupabaseService,
 
   // ==========================================
   // App Services - Additional Features
   // ==========================================
-  BackupService,
   NotificationService,
   ObservabilityService,
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/enums/notification_type.dart';
 import 'package:nonna_app/core/models/notification.dart' as app_notification;
@@ -34,7 +35,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: NotificationsTile(
         notifications: notifications,
@@ -67,8 +68,9 @@ void main() {
       expect(find.text('Network error'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when notifications list is empty',
-        (tester) async {
+    testWidgets('shows empty state when notifications list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.text('No notifications'), findsOneWidget);
     });
@@ -84,8 +86,10 @@ void main() {
     });
 
     testWidgets('shows at most 5 notifications', (tester) async {
-      final notifications =
-          List.generate(7, (i) => _makeNotification(id: 'n$i', title: 'N $i'));
+      final notifications = List.generate(
+        7,
+        (i) => _makeNotification(id: 'n$i', title: 'N $i'),
+      );
       await tester.pumpWidget(_buildWidget(notifications: notifications));
       int count = 0;
       for (int i = 0; i < 5; i++) {
@@ -126,10 +130,7 @@ void main() {
     testWidgets('mark all read button calls onMarkAllRead', (tester) async {
       var called = false;
       await tester.pumpWidget(
-        _buildWidget(
-          unreadCount: 1,
-          onMarkAllRead: () => called = true,
-        ),
+        _buildWidget(unreadCount: 1, onMarkAllRead: () => called = true),
       );
       await tester.tap(find.byKey(const Key('mark_all_read_button')));
       expect(called, isTrue);
@@ -148,8 +149,9 @@ void main() {
       expect(tapped, equals(notification));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(find.byKey(const Key('notifications_view_all')), findsOneWidget);
     });

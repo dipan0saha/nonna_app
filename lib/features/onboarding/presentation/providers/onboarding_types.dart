@@ -1,15 +1,8 @@
 /// Onboarding path implied by entry point (owner carousel vs invite link).
-enum OnboardingPath {
-  owner,
-  follower,
-  coOwner,
-}
+enum OnboardingPath { owner, follower, coOwner }
 
 /// Baby status selected during owner create-baby step.
-enum BabyStatus {
-  expecting,
-  born,
-}
+enum BabyStatus { expecting, born }
 
 /// Ordered steps across owner, follower, and co-owner flows.
 enum OnboardingStep {

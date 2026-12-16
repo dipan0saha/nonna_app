@@ -34,39 +34,32 @@ void main() {
 
       test('throws StateError on sync before initialization', () {
         manager = SyncManager(realtimeService: mockRealtime);
-        expect(
-          () async => await manager.sync(),
-          throwsStateError,
-        );
+        expect(() async => await manager.sync(), throwsStateError);
       });
 
       test('throws StateError on forceFullSync before initialization', () {
         manager = SyncManager(realtimeService: mockRealtime);
-        expect(
-          () async => await manager.forceFullSync(),
-          throwsStateError,
-        );
+        expect(() async => await manager.forceFullSync(), throwsStateError);
       });
 
       test('throws StateError on retrySync before initialization', () {
         manager = SyncManager(realtimeService: mockRealtime);
-        expect(
-          () => manager.retrySync(),
-          throwsStateError,
-        );
+        expect(() => manager.retrySync(), throwsStateError);
       });
 
-      test('throws StateError on subscribeToRealtime before initialization',
-          () {
-        manager = SyncManager(realtimeService: mockRealtime);
-        expect(
-          () => manager.subscribeToRealtime(
-            table: 'events',
-            channelName: 'test',
-          ),
-          throwsStateError,
-        );
-      });
+      test(
+        'throws StateError on subscribeToRealtime before initialization',
+        () {
+          manager = SyncManager(realtimeService: mockRealtime);
+          expect(
+            () => manager.subscribeToRealtime(
+              table: 'events',
+              channelName: 'test',
+            ),
+            throwsStateError,
+          );
+        },
+      );
 
       test('isInitialized is true after initialize()', () async {
         manager = SyncManager(realtimeService: mockRealtime);
@@ -183,8 +176,10 @@ void main() {
         // Allow event loop to deliver queued events to listeners
         await Future.delayed(Duration.zero);
 
-        expect(statuses,
-            containsAllInOrder([SyncStatus.syncing, SyncStatus.synced]));
+        expect(
+          statuses,
+          containsAllInOrder([SyncStatus.syncing, SyncStatus.synced]),
+        );
       });
 
       test('sync sets status to error when handler returns false', () async {
@@ -249,24 +244,26 @@ void main() {
         await manager.initialize();
       });
 
-      test('forceFullSync resets lastSyncTime to null before syncing',
-          () async {
-        manager.registerSyncHandler('test', (_) async => true);
+      test(
+        'forceFullSync resets lastSyncTime to null before syncing',
+        () async {
+          manager.registerSyncHandler('test', (_) async => true);
 
-        // Do an initial sync to set lastSyncTime
-        await manager.sync();
-        expect(manager.lastSyncTime, isNotNull);
+          // Do an initial sync to set lastSyncTime
+          await manager.sync();
+          expect(manager.lastSyncTime, isNotNull);
 
-        DateTime? capturedSince;
-        manager.registerSyncHandler('capture', (since) async {
-          capturedSince = since;
-          return true;
-        });
+          DateTime? capturedSince;
+          manager.registerSyncHandler('capture', (since) async {
+            capturedSince = since;
+            return true;
+          });
 
-        // Force full sync
-        await manager.forceFullSync();
-        expect(capturedSince, isNull);
-      });
+          // Force full sync
+          await manager.forceFullSync();
+          expect(capturedSince, isNull);
+        },
+      );
     });
 
     // -------------------------------------------------------------------------
@@ -282,13 +279,15 @@ void main() {
         await manager.initialize();
       });
 
-      test('retrySync does not throw when called after a failed sync',
-          () async {
-        manager.registerSyncHandler('fail', (_) async => false);
-        await manager.sync();
-        // retrySync is called internally – calling it again should not throw
-        expect(() => manager.retrySync(), returnsNormally);
-      });
+      test(
+        'retrySync does not throw when called after a failed sync',
+        () async {
+          manager.registerSyncHandler('fail', (_) async => false);
+          await manager.sync();
+          // retrySync is called internally – calling it again should not throw
+          expect(() => manager.retrySync(), returnsNormally);
+        },
+      );
 
       test('after sync failure lastError is set', () async {
         manager.registerSyncHandler('fail', (_) async => false);
@@ -316,11 +315,13 @@ void main() {
       });
 
       test('subscribeToRealtime returns a stream', () {
-        when(mockRealtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => const Stream<dynamic>.empty());
+        when(
+          mockRealtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => const Stream<dynamic>.empty());
 
         final stream = manager.subscribeToRealtime(
           table: 'baby_profiles',
@@ -328,28 +329,29 @@ void main() {
         );
 
         expect(stream, isA<Stream<dynamic>>());
-        verify(mockRealtime.subscribe(
-          table: 'baby_profiles',
-          channelName: 'ch_baby',
-          filter: null,
-        )).called(1);
+        verify(
+          mockRealtime.subscribe(
+            table: 'baby_profiles',
+            channelName: 'ch_baby',
+            filter: null,
+          ),
+        ).called(1);
       });
 
       test('subscribeToRealtime triggers sync on realtime event', () async {
         final controller = StreamController<dynamic>();
 
-        when(mockRealtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => controller.stream);
+        when(
+          mockRealtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => controller.stream);
 
         manager.registerSyncHandler('rt_test', (_) async => true);
 
-        manager.subscribeToRealtime(
-          table: 'events',
-          channelName: 'ch_events',
-        );
+        manager.subscribeToRealtime(table: 'events', channelName: 'ch_events');
 
         final statusEvents = <SyncStatus>[];
         manager.syncStatusStream.listen(statusEvents.add);
@@ -394,10 +396,7 @@ void main() {
       });
 
       test('toString contains message and timestamp', () {
-        final error = SyncError(
-          message: 'boom',
-          timestamp: DateTime(2024),
-        );
+        final error = SyncError(message: 'boom', timestamp: DateTime(2024));
         expect(error.toString(), contains('boom'));
       });
     });

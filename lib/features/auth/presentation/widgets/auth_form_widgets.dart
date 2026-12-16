@@ -158,9 +158,11 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
         prefixIcon: const Icon(Icons.lock_outlined),
         suffixIcon: IconButton(
           key: const Key('password_visibility_toggle'),
-          icon: Icon(_obscure
-              ? Icons.visibility_outlined
-              : Icons.visibility_off_outlined),
+          icon: Icon(
+            _obscure
+                ? Icons.visibility_outlined
+                : Icons.visibility_off_outlined,
+          ),
           onPressed: () => setState(() => _obscure = !_obscure),
         ),
       ),
@@ -380,10 +382,7 @@ class AuthDivider extends StatelessWidget {
 
 /// Styled error banner displayed below the form.
 class AuthErrorMessage extends StatelessWidget {
-  const AuthErrorMessage({
-    super.key,
-    required this.message,
-  });
+  const AuthErrorMessage({super.key, required this.message});
 
   final String message;
 
@@ -397,13 +396,17 @@ class AuthErrorMessage extends StatelessWidget {
         color: Theme.of(context).colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3)),
+          color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline,
-              color: Theme.of(context).colorScheme.error, size: 20),
+          Icon(
+            Icons.error_outline,
+            color: Theme.of(context).colorScheme.error,
+            size: 20,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

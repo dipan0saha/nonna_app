@@ -81,10 +81,7 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
         final cachedItems = await _loadFromCache(babyProfileId);
         if (!ref.mounted) return;
         if (cachedItems != null && cachedItems.isNotEmpty) {
-          state = state.copyWith(
-            items: cachedItems,
-            isLoading: false,
-          );
+          state = state.copyWith(items: cachedItems, isLoading: false);
           return;
         }
       }
@@ -101,10 +98,7 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
       await _saveToCache(babyProfileId, itemsWithStatus);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        items: itemsWithStatus,
-        isLoading: false,
-      );
+      state = state.copyWith(items: itemsWithStatus, isLoading: false);
 
       debugPrint(
         '✅ Loaded ${itemsWithStatus.length} registry highlights for profile: $babyProfileId',
@@ -113,19 +107,13 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch registry highlights: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
   /// Refresh registry highlights
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchHighlights(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchHighlights(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   /// Get unpurchased items only
@@ -155,8 +143,10 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
 
     return (response as List)
         .take(_maxItems)
-        .map((json) =>
-            RegistryItem.fromJson(Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) =>
+              RegistryItem.fromJson(Map<String, dynamic>.from(json as Map)),
+        )
         .toList();
   }
 
@@ -177,8 +167,11 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
             .eq('registry_item_id', item.id);
 
         final purchases = (response as List)
-            .map((json) => RegistryPurchase.fromJson(
-                Map<String, dynamic>.from(json as Map)))
+            .map(
+              (json) => RegistryPurchase.fromJson(
+                Map<String, dynamic>.from(json as Map),
+              ),
+            )
             .toList();
 
         itemsWithStatus.add(
@@ -190,14 +183,11 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
         );
       } catch (e) {
         debugPrint(
-            '⚠️  Failed to fetch purchase status for item ${item.id}: $e');
+          '⚠️  Failed to fetch purchase status for item ${item.id}: $e',
+        );
         // Add item without purchase status
         itemsWithStatus.add(
-          RegistryItemWithStatus(
-            item: item,
-            isPurchased: false,
-            purchases: [],
-          ),
+          RegistryItemWithStatus(item: item, isPurchased: false, purchases: []),
         );
       }
     }
@@ -226,8 +216,11 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
           item: RegistryItem.fromJson(itemData),
           isPurchased: isPurchased,
           purchases: purchasesData
-              .map((p) => RegistryPurchase.fromJson(
-                  Map<String, dynamic>.from(p as Map)))
+              .map(
+                (p) => RegistryPurchase.fromJson(
+                  Map<String, dynamic>.from(p as Map),
+                ),
+              )
               .toList(),
         );
       }).toList();
@@ -253,8 +246,11 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
           'purchases': itemWithStatus.purchases.map((p) => p.toJson()).toList(),
         };
       }).toList();
-      await ref.read(cacheServiceProvider).put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await ref.read(cacheServiceProvider).put(
+            cacheKey,
+            jsonData,
+            ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+          );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -275,6 +271,5 @@ class RegistryHighlightsNotifier extends Notifier<RegistryHighlightsState> {
 /// await notifier.fetchHighlights(babyProfileId: 'abc');
 /// ```
 final registryHighlightsProvider = NotifierProvider.autoDispose<
-    RegistryHighlightsNotifier, RegistryHighlightsState>(
-  RegistryHighlightsNotifier.new,
-);
+    RegistryHighlightsNotifier,
+    RegistryHighlightsState>(RegistryHighlightsNotifier.new);

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/di/providers.dart';
 import 'package:nonna_app/core/enums/vote_type.dart';
 import 'package:nonna_app/core/models/vote.dart';
 import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nonna_app/features/auth/presentation/providers/auth_state.dart';
-import 'package:nonna_app/flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nonna_app/tiles/prediction_votes/providers/prediction_votes_provider.dart';
 import 'package:nonna_app/tiles/prediction_votes/widgets/prediction_votes_tile.dart';
 
@@ -23,8 +23,10 @@ class _FakePredictionVotesNotifier extends PredictionVotesNotifier {
   PredictionVotesState build() => _state;
 
   @override
-  Future<void> load(
-      {required String babyProfileId, bool forceRefresh = false}) async {}
+  Future<void> load({
+    required String babyProfileId,
+    bool forceRefresh = false,
+  }) async {}
 
   @override
   Future<bool> voteGender({
@@ -99,15 +101,15 @@ Widget _buildWidget(PredictionVotesState votesState, {AuthState? authState}) {
   final resolvedAuth = authState ?? const AuthState.unauthenticated();
   return ProviderScope(
     overrides: [
-      predictionVotesProvider
-          .overrideWith(() => _FakePredictionVotesNotifier(votesState)),
+      predictionVotesProvider.overrideWith(
+        () => _FakePredictionVotesNotifier(votesState),
+      ),
       authProvider.overrideWith(() => _FakeAuthNotifier(resolvedAuth)),
-      selectedBabyProfileProvider
-          .overrideWith(() => _FakeSelectedBabyProfileNotifier()),
+      selectedBabyProfileProvider.overrideWith(
+        () => _FakeSelectedBabyProfileNotifier(),
+      ),
     ],
-    child: MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+    child: localizedMaterialApp(
       home: const Scaffold(
         body: PredictionVotesSmartTile(babyProfileId: 'bp_1'),
       ),
@@ -127,17 +129,20 @@ void main() {
       expect(find.byKey(const Key('prediction_votes_tile')), findsOneWidget);
     });
 
-    testWidgets('shows CircularProgressIndicator when isLoading',
-        (tester) async {
+    testWidgets('shows CircularProgressIndicator when isLoading', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-          _buildWidget(const PredictionVotesState(isLoading: true)));
+        _buildWidget(const PredictionVotesState(isLoading: true)),
+      );
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('shows error text when error is set', (tester) async {
       await tester.pumpWidget(
-          _buildWidget(const PredictionVotesState(error: 'Network error')));
+        _buildWidget(const PredictionVotesState(error: 'Network error')),
+      );
       await tester.pump();
       expect(find.text('Network error'), findsOneWidget);
     });
@@ -149,16 +154,18 @@ void main() {
       expect(find.text('Girl'), findsOneWidget);
     });
 
-    testWidgets('shows "Pick a date" when user has no birthdate vote',
-        (tester) async {
+    testWidgets('shows "Pick a date" when user has no birthdate vote', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const PredictionVotesState()));
       await tester.pump();
       expect(find.byKey(const Key('vote_birthdate_button')), findsOneWidget);
       expect(find.text('Pick a date'), findsOneWidget);
     });
 
-    testWidgets('shows "Change your prediction" when user has birthdate vote',
-        (tester) async {
+    testWidgets('shows "Change your prediction" when user has birthdate vote', (
+      tester,
+    ) async {
       final vote = _makeBirthdateVote(userId: 'u_1');
       await tester.pumpWidget(
         _buildWidget(
@@ -173,28 +180,30 @@ void main() {
     });
 
     testWidgets(
-        'shows "Change your prediction" for authenticated user with vote',
-        (tester) async {
-      final vote = _makeBirthdateVote(userId: 'u_auth');
-      final fakeSupa =
-          const AuthState.unauthenticated(); // placeholder, no real Session
+      'shows "Change your prediction" for authenticated user with vote',
+      (tester) async {
+        final vote = _makeBirthdateVote(userId: 'u_auth');
+        final fakeSupa =
+            const AuthState.unauthenticated(); // placeholder, no real Session
 
-      // We need a user with id 'u_auth'. AuthState.authenticated requires
-      // a real supabase User object which is hard to construct in unit tests,
-      // so we verify the simpler case: no vote → 'Pick a date'.
-      await tester.pumpWidget(
-        _buildWidget(
-          PredictionVotesState(votes: [vote]),
-          authState: fakeSupa,
-        ),
-      );
-      await tester.pump();
-      // userId resolves to '' because state is unauthenticated
-      expect(find.text('Pick a date'), findsOneWidget);
-    });
+        // We need a user with id 'u_auth'. AuthState.authenticated requires
+        // a real supabase User object which is hard to construct in unit tests,
+        // so we verify the simpler case: no vote → 'Pick a date'.
+        await tester.pumpWidget(
+          _buildWidget(
+            PredictionVotesState(votes: [vote]),
+            authState: fakeSupa,
+          ),
+        );
+        await tester.pump();
+        // userId resolves to '' because state is unauthenticated
+        expect(find.text('Pick a date'), findsOneWidget);
+      },
+    );
 
-    testWidgets('vote summary not shown when votes list is empty',
-        (tester) async {
+    testWidgets('vote summary not shown when votes list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const PredictionVotesState()));
       await tester.pump();
       // The summary text starts with 'Total:' — should not appear
@@ -202,10 +211,7 @@ void main() {
     });
 
     testWidgets('vote summary shown when votes are present', (tester) async {
-      final votes = [
-        _makeGenderVote(),
-        _makeBirthdateVote(),
-      ];
+      final votes = [_makeGenderVote(), _makeBirthdateVote()];
       await tester.pumpWidget(_buildWidget(PredictionVotesState(votes: votes)));
       await tester.pump();
       expect(find.textContaining('Total:'), findsOneWidget);

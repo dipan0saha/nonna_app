@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nonna_app/core/constants/onboarding_storage_keys.dart';
 import 'package:nonna_app/core/di/providers.dart';
 import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dart';
+import 'package:nonna_app/features/home/presentation/providers/home_screen_provider.dart';
 import 'package:nonna_app/features/home/presentation/providers/user_baby_profiles_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
@@ -79,7 +80,7 @@ class OnboardingCoordinatorNotifier
     }
 
     final loaded = _loadFromStorage();
-    final isAuthenticated = ref.watch(isAuthenticatedProvider);
+    final isAuthenticated = ref.watch(isAuthenticatedForRoutingProvider);
     if (isAuthenticated &&
         !storage.isOnboardingCompleted &&
         !loaded.hasActiveStep) {
@@ -90,7 +91,22 @@ class OnboardingCoordinatorNotifier
           if (ref.read(onboardingCoordinatorProvider).hasActiveStep) return;
           final currentStorage = ref.read(localStorageServiceProvider);
           if (currentStorage.isOnboardingCompleted) return;
-          await currentStorage.setOnboardingCompleted(true);
+          if (!ref.read(isAuthenticatedForRoutingProvider)) return;
+
+          final babyId = profiles.first.id;
+          ref.read(selectedBabyProfileProvider.notifier).select(babyId);
+
+          final role = await ref.read(
+            currentUserRoleForBabyProfileProvider(babyId).future,
+          );
+          if (!ref.mounted) return;
+
+          await completeOnboarding();
+          ref.invalidate(userBabyProfilesProvider);
+
+          await ref
+              .read(homeScreenProvider.notifier)
+              .loadTiles(babyProfileId: babyId, role: role);
         });
       });
     }
@@ -106,15 +122,18 @@ class OnboardingCoordinatorNotifier
           ) ??
           OnboardingPath.owner,
       step: onboardingStepFromStorage(
-          storage.getString(OnboardingStorageKeys.step)),
+        storage.getString(OnboardingStorageKeys.step),
+      ),
       carouselIndex: storage.getInt(OnboardingStorageKeys.carouselIndex) ?? 0,
-      pendingInviteToken:
-          storage.getString(OnboardingStorageKeys.pendingInviteToken),
+      pendingInviteToken: storage.getString(
+        OnboardingStorageKeys.pendingInviteToken,
+      ),
       babyStatus: babyStatusFromStorage(
         storage.getString(OnboardingStorageKeys.babyStatus),
       ),
-      createdBabyProfileId:
-          storage.getString(OnboardingStorageKeys.createdBabyProfileId),
+      createdBabyProfileId: storage.getString(
+        OnboardingStorageKeys.createdBabyProfileId,
+      ),
       inviteeEmail: storage.getString(OnboardingStorageKeys.inviteeEmail),
       usedOAuth: storage.getBool(OnboardingStorageKeys.usedOAuth) ?? false,
     );
@@ -132,7 +151,9 @@ class OnboardingCoordinatorNotifier
       await storage.remove(OnboardingStorageKeys.step);
     }
     await storage.setInt(
-        OnboardingStorageKeys.carouselIndex, next.carouselIndex);
+      OnboardingStorageKeys.carouselIndex,
+      next.carouselIndex,
+    );
 
     if (next.pendingInviteToken != null) {
       await storage.setString(
@@ -145,7 +166,9 @@ class OnboardingCoordinatorNotifier
 
     if (next.babyStatus != null) {
       await storage.setString(
-          OnboardingStorageKeys.babyStatus, next.babyStatus!.name);
+        OnboardingStorageKeys.babyStatus,
+        next.babyStatus!.name,
+      );
     } else {
       await storage.remove(OnboardingStorageKeys.babyStatus);
     }
@@ -161,7 +184,9 @@ class OnboardingCoordinatorNotifier
 
     if (next.inviteeEmail != null) {
       await storage.setString(
-          OnboardingStorageKeys.inviteeEmail, next.inviteeEmail!);
+        OnboardingStorageKeys.inviteeEmail,
+        next.inviteeEmail!,
+      );
     } else {
       await storage.remove(OnboardingStorageKeys.inviteeEmail);
     }
@@ -183,10 +208,9 @@ class OnboardingCoordinatorNotifier
   Future<void> goToStep(OnboardingStep step) async {
     final next = state.copyWith(step: step);
     await _persist(next);
-    await ref.read(onboardingAnalyticsProvider).trackStepViewed(
-          step: step,
-          path: next.path,
-        );
+    await ref
+        .read(onboardingAnalyticsProvider)
+        .trackStepViewed(step: step, path: next.path);
   }
 
   Future<void> advanceToRoute(String route) async {
@@ -199,8 +223,10 @@ class OnboardingCoordinatorNotifier
     await _persist(state.copyWith(carouselIndex: index));
   }
 
-  Future<void> setPendingInviteToken(String? token,
-      {OnboardingPath? path}) async {
+  Future<void> setPendingInviteToken(
+    String? token, {
+    OnboardingPath? path,
+  }) async {
     await _persist(
       state.copyWith(
         pendingInviteToken: token,
@@ -223,10 +249,7 @@ class OnboardingCoordinatorNotifier
 
   Future<void> setInviteeEmail(String? email) async {
     await _persist(
-      state.copyWith(
-        inviteeEmail: email,
-        clearInviteeEmail: email == null,
-      ),
+      state.copyWith(inviteeEmail: email, clearInviteeEmail: email == null),
     );
   }
 
@@ -245,11 +268,32 @@ class OnboardingCoordinatorNotifier
     );
   }
 
+  Future<void> setAwaitingEmailVerification(bool value) async {
+    final storage = ref.read(localStorageServiceProvider);
+    if (!storage.isInitialized) return;
+    if (value) {
+      await storage.setBool(
+        OnboardingStorageKeys.awaitingEmailVerification,
+        true,
+      );
+    } else {
+      await storage.remove(OnboardingStorageKeys.awaitingEmailVerification);
+    }
+  }
+
+  bool isAwaitingEmailVerification() {
+    final storage = ref.read(localStorageServiceProvider);
+    if (!storage.isInitialized) return false;
+    return storage.getBool(OnboardingStorageKeys.awaitingEmailVerification) ??
+        false;
+  }
+
   /// Marks wizard complete and clears transient coordinator keys.
   Future<void> completeOnboarding() async {
     final completedPath = state.path;
     final storage = ref.read(localStorageServiceProvider);
     await storage.setOnboardingCompleted(true);
+    await storage.remove(OnboardingStorageKeys.awaitingEmailVerification);
     await storage.clearOnboardingCoordinatorState();
     await ref
         .read(onboardingAnalyticsProvider)
@@ -284,6 +328,7 @@ class OnboardingCoordinatorNotifier
         await goToStep(OnboardingStep.signup);
         return OnboardingRoutes.signupPathFor(state.path);
       case OnboardingStep.emailVerify:
+        await setAwaitingEmailVerification(false);
         await goToStep(OnboardingStep.signup);
         return OnboardingRoutes.signupPathFor(state.path);
       case OnboardingStep.completeProfile:

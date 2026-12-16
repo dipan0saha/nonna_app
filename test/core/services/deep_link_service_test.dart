@@ -63,9 +63,7 @@ void main() {
   group('OnboardingRoutes.isPublicPath', () {
     test('treats invite-accept with query as public', () {
       expect(
-        OnboardingRoutes.isPublicPath(
-          '${AppRoutes.inviteAccept}?token=abc',
-        ),
+        OnboardingRoutes.isPublicPath('${AppRoutes.inviteAccept}?token=abc'),
         isTrue,
       );
     });

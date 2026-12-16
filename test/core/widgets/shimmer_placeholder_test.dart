@@ -11,10 +11,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ShimmerPlaceholder(
-              width: width,
-              height: height,
-            ),
+            body: ShimmerPlaceholder(width: width, height: height),
           ),
         ),
       );
@@ -33,12 +30,7 @@ void main() {
     testWidgets('uses rectangle shape by default', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerPlaceholder(
-              width: 100,
-              height: 50,
-            ),
-          ),
+          home: Scaffold(body: ShimmerPlaceholder(width: 100, height: 50)),
         ),
       );
 
@@ -108,10 +100,7 @@ void main() {
         MaterialApp(
           theme: ThemeData.dark(),
           home: const Scaffold(
-            body: ShimmerPlaceholder(
-              width: 100,
-              height: 50,
-            ),
+            body: ShimmerPlaceholder(width: 100, height: 50),
           ),
         ),
       );
@@ -125,10 +114,7 @@ void main() {
         MaterialApp(
           theme: ThemeData.light(),
           home: const Scaffold(
-            body: ShimmerPlaceholder(
-              width: 100,
-              height: 50,
-            ),
+            body: ShimmerPlaceholder(width: 100, height: 50),
           ),
         ),
       );
@@ -141,11 +127,7 @@ void main() {
   group('ShimmerListTile', () {
     testWidgets('renders with all elements by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerListTile())),
       );
 
       final placeholders = find.byType(ShimmerPlaceholder);
@@ -154,11 +136,7 @@ void main() {
 
     testWidgets('shows leading placeholder by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerListTile())),
       );
 
       final placeholders = tester.widgetList<ShimmerPlaceholder>(
@@ -172,13 +150,12 @@ void main() {
       expect(hasCircular, isTrue);
     });
 
-    testWidgets('hides leading placeholder when hasLeading is false',
-        (tester) async {
+    testWidgets('hides leading placeholder when hasLeading is false', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(hasLeading: false),
-          ),
+          home: Scaffold(body: ShimmerListTile(hasLeading: false)),
         ),
       );
 
@@ -195,11 +172,7 @@ void main() {
 
     testWidgets('shows subtitle by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerListTile())),
       );
 
       final placeholders = find.byType(ShimmerPlaceholder);
@@ -211,10 +184,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ShimmerListTile(
-              hasLeading: false,
-              hasSubtitle: false,
-            ),
+            body: ShimmerListTile(hasLeading: false, hasSubtitle: false),
           ),
         ),
       );
@@ -227,9 +197,7 @@ void main() {
     testWidgets('shows trailing when hasTrailing is true', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(hasTrailing: true),
-          ),
+          home: Scaffold(body: ShimmerListTile(hasTrailing: true)),
         ),
       );
 
@@ -249,18 +217,13 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerListTile(padding: customPadding),
-          ),
+          home: Scaffold(body: ShimmerListTile(padding: customPadding)),
         ),
       );
 
       final padding = tester.widget<Padding>(
         find
-            .ancestor(
-              of: find.byType(Row),
-              matching: find.byType(Padding),
-            )
+            .ancestor(of: find.byType(Row), matching: find.byType(Padding))
             .first,
       );
 
@@ -274,9 +237,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(height: height),
-          ),
+          home: Scaffold(body: ShimmerCard(height: height)),
         ),
       );
 
@@ -286,11 +247,7 @@ void main() {
 
     testWidgets('shows image placeholder by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerCard())),
       );
 
       expect(find.byType(ShimmerPlaceholder), findsWidgets);
@@ -299,11 +256,7 @@ void main() {
 
     testWidgets('hides image when hasImage is false', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(hasImage: false),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerCard(hasImage: false))),
       );
 
       expect(find.byType(Expanded), findsNothing);
@@ -311,11 +264,7 @@ void main() {
 
     testWidgets('shows title by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(hasImage: false),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerCard(hasImage: false))),
       );
 
       // Should have placeholders for title and subtitle
@@ -343,9 +292,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(width: width),
-          ),
+          home: Scaffold(body: ShimmerCard(width: width)),
         ),
       );
 
@@ -358,9 +305,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerCard(margin: margin),
-          ),
+          home: Scaffold(body: ShimmerCard(margin: margin)),
         ),
       );
 
@@ -372,11 +317,7 @@ void main() {
   group('ShimmerText', () {
     testWidgets('renders single line by default', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerText())),
       );
 
       expect(find.byType(ShimmerPlaceholder), findsOneWidget);
@@ -387,9 +328,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(lines: lines),
-          ),
+          home: Scaffold(body: ShimmerText(lines: lines)),
         ),
       );
 
@@ -401,9 +340,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(height: height),
-          ),
+          home: Scaffold(body: ShimmerText(height: height)),
         ),
       );
 
@@ -419,9 +356,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(width: width),
-          ),
+          home: Scaffold(body: ShimmerText(width: width)),
         ),
       );
 
@@ -437,16 +372,12 @@ void main() {
     testWidgets('last line is shorter than others', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(lines: 2, width: 100),
-          ),
+          home: Scaffold(body: ShimmerText(lines: 2, width: 100)),
         ),
       );
 
       final placeholders = tester
-          .widgetList<ShimmerPlaceholder>(
-            find.byType(ShimmerPlaceholder),
-          )
+          .widgetList<ShimmerPlaceholder>(find.byType(ShimmerPlaceholder))
           .toList();
 
       expect(placeholders.length, equals(2));
@@ -459,17 +390,12 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerText(lines: 2, spacing: spacing),
-          ),
+          home: Scaffold(body: ShimmerText(lines: 2, spacing: spacing)),
         ),
       );
 
-      final paddings = tester
-          .widgetList<Padding>(
-            find.byType(Padding),
-          )
-          .toList();
+      final paddings =
+          tester.widgetList<Padding>(find.byType(Padding)).toList();
 
       // First line should have bottom padding equal to spacing
       final firstPadding = paddings.first.padding as EdgeInsets;

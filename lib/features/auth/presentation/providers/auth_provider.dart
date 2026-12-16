@@ -45,6 +45,9 @@ class AuthNotifier extends Notifier<AuthState> {
       _authSubscription?.cancel();
     });
 
+    if (authService.currentUser != null) {
+      return const AuthState.loading();
+    }
     return const AuthState.unauthenticated();
   }
 
@@ -67,7 +70,11 @@ class AuthNotifier extends Notifier<AuthState> {
     // Listen to auth state changes
     _authSubscription = authService.authStateChanges.listen((authState) {
       _handleAuthStateChange(
-          authState, authService, databaseService, localStorage);
+        authState,
+        authService,
+        databaseService,
+        localStorage,
+      );
     });
 
     // Check current auth state
@@ -338,9 +345,7 @@ class AuthNotifier extends Notifier<AuthState> {
       if (cacheService.isInitialized) {
         final keysToPreserve = cacheService
             .getAllKeys()
-            .where(
-              (key) => key.startsWith(_dismissedAnnouncementsCachePrefix),
-            )
+            .where((key) => key.startsWith(_dismissedAnnouncementsCachePrefix))
             .toList();
 
         for (final key in keysToPreserve) {
@@ -462,7 +467,9 @@ class AuthNotifier extends Notifier<AuthState> {
 
   /// Persist session to local storage
   Future<void> _persistSession(
-      supabase.Session session, LocalStorageService localStorage) async {
+    supabase.Session session,
+    LocalStorageService localStorage,
+  ) async {
     if (!localStorage.isInitialized) return;
 
     try {
@@ -515,26 +522,26 @@ class AuthNotifier extends Notifier<AuthState> {
 /// final notifier = ref.read(authProvider.notifier);
 /// await notifier.signInWithEmail(email: 'user@example.com', password: 'password');
 /// ```
-final authProvider =
-    NotifierProvider<AuthNotifier, AuthState>(AuthNotifier.new);
+final authProvider = NotifierProvider<AuthNotifier, AuthState>(
+  AuthNotifier.new,
+);
 
-/// Convenience provider for checking if user is authenticated
+/// Convenience provider for checking if user is authenticated (UI + features).
 final isAuthenticatedProvider = Provider<bool>((ref) {
   final authState = ref.watch(authProvider);
+  return authState.status == AuthStatus.authenticated;
+});
 
-  // Honor explicit auth states first so logout cannot be masked by stale
-  // in-memory currentUser during provider transitions.
-  if (authState.status == AuthStatus.unauthenticated) {
-    return false;
-  }
-  if (authState.status == AuthStatus.authenticated) {
-    return true;
-  }
+/// True once initial session/profile hydration has finished (not [AuthStatus.loading]).
+final isAuthHydratedProvider = Provider<bool>((ref) {
+  final authState = ref.watch(authProvider);
+  return authState.status != AuthStatus.loading;
+});
 
-  // For transient loading/error states, fall back to the live Supabase session
-  // to avoid false redirects during startup/profile hydration.
-  final authService = ref.watch(authServiceProvider);
-  return authService.currentUser != null;
+/// Strict auth for GoRouter redirects — never treat loading/session alone as signed-in.
+final isAuthenticatedForRoutingProvider = Provider<bool>((ref) {
+  if (!ref.watch(isAuthHydratedProvider)) return false;
+  return ref.watch(isAuthenticatedProvider);
 });
 
 /// Convenience provider for getting current user

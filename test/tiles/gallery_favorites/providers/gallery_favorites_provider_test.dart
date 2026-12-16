@@ -12,15 +12,19 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
     });
 
@@ -43,13 +47,21 @@ void main() {
         // Skip: Needs ProviderContainer to properly test state changes
       }, skip: 'Needs ProviderContainer setup');
 
-      test('fetches favorites from database when cache is empty', () async {
-        // Skip: Needs ProviderContainer to properly test with mocked services
-      }, skip: 'Needs ProviderContainer setup');
+      test(
+        'fetches favorites from database when cache is empty',
+        () async {
+          // Skip: Needs ProviderContainer to properly test with mocked services
+        },
+        skip: 'Needs ProviderContainer setup',
+      );
 
-      test('loads favorites from cache when available', () async {
-        // Skip: Needs ProviderContainer to properly test with mocked services
-      }, skip: 'Needs ProviderContainer setup');
+      test(
+        'loads favorites from cache when available',
+        () async {
+          // Skip: Needs ProviderContainer to properly test with mocked services
+        },
+        skip: 'Needs ProviderContainer setup',
+      );
 
       test('handles errors gracefully', () async {
         // Skip: Needs ProviderContainer to properly test with mocked services
@@ -59,9 +71,13 @@ void main() {
         // Skip: Needs ProviderContainer to properly test with mocked services
       }, skip: 'Needs ProviderContainer setup');
 
-      test('filters only favorite photos', () async {
-        // Skip: This provider uses squish counts, not isFavorite flag
-      }, skip: 'Provider logic changed - uses squish counts');
+      test(
+        'filters only favorite photos',
+        () async {
+          // Skip: This provider uses squish counts, not isFavorite flag
+        },
+        skip: 'Provider logic changed - uses squish counts',
+      );
 
       test('saves fetched favorites to cache', () async {
         // Skip: Needs ProviderContainer to properly test with mocked services
@@ -79,9 +95,13 @@ void main() {
     });
 
     group('refresh', () {
-      test('refreshes favorites with force refresh', () async {
-        // Skip: Needs ProviderContainer to properly test with mocked services
-      }, skip: 'Needs ProviderContainer setup');
+      test(
+        'refreshes favorites with force refresh',
+        () async {
+          // Skip: Needs ProviderContainer to properly test with mocked services
+        },
+        skip: 'Needs ProviderContainer setup',
+      );
     });
 
     group('Real-time Updates', () {
@@ -89,9 +109,13 @@ void main() {
         // Skip: Needs ProviderContainer to properly test with mocked services
       }, skip: 'Needs ProviderContainer setup');
 
-      test('handles photo unmarked as favorite', () async {
-        // Skip: Needs ProviderContainer to properly test with mocked services
-      }, skip: 'Needs ProviderContainer setup');
+      test(
+        'handles photo unmarked as favorite',
+        () async {
+          // Skip: Needs ProviderContainer to properly test with mocked services
+        },
+        skip: 'Needs ProviderContainer setup',
+      );
     });
 
     group('dispose', () {
@@ -101,9 +125,13 @@ void main() {
     });
 
     group('Sorting', () {
-      test('sorts favorites by date (newest first)', () async {
-        // Skip: Needs ProviderContainer to properly test with mocked services
-      }, skip: 'Needs ProviderContainer setup');
+      test(
+        'sorts favorites by date (newest first)',
+        () async {
+          // Skip: Needs ProviderContainer to properly test with mocked services
+        },
+        skip: 'Needs ProviderContainer setup',
+      );
     });
   });
 }

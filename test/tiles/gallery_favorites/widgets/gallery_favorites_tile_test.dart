@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/photo.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -37,7 +38,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: GalleryFavoritesTile(
         favorites: favorites,
@@ -68,8 +69,9 @@ void main() {
       expect(find.text('Failed to load'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when favorites list is empty',
-        (tester) async {
+    testWidgets('shows empty state when favorites list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.text('No favorites yet'), findsOneWidget);
     });
@@ -79,21 +81,22 @@ void main() {
       expect(find.text('Gallery Favorites'), findsOneWidget);
     });
 
-    testWidgets('shows favorite rows when favorites are provided',
-        (tester) async {
-      final items = [
-        _makeItem(id: 'p1'),
-        _makeItem(id: 'p2'),
-      ];
+    testWidgets('shows favorite rows when favorites are provided', (
+      tester,
+    ) async {
+      final items = [_makeItem(id: 'p1'), _makeItem(id: 'p2')];
       await tester.pumpWidget(_buildWidget(favorites: items));
       expect(find.byKey(const Key('favorite_photo_p1')), findsOneWidget);
       expect(find.byKey(const Key('favorite_photo_p2')), findsOneWidget);
     });
 
-    testWidgets('shows at most 5 favorites', (tester) async {
+    testWidgets('shows at most 3 favorites in tile preview', (tester) async {
       final items = List.generate(7, (i) => _makeItem(id: 'p$i'));
       await tester.pumpWidget(_buildWidget(favorites: items));
-      expect(find.byType(InkWell), findsNWidgets(5));
+      expect(find.byKey(const Key('favorite_photo_p0')), findsOneWidget);
+      expect(find.byKey(const Key('favorite_photo_p1')), findsOneWidget);
+      expect(find.byKey(const Key('favorite_photo_p2')), findsOneWidget);
+      expect(find.byKey(const Key('favorite_photo_p3')), findsNothing);
     });
 
     testWidgets('shows squish badge for each favorite', (tester) async {
@@ -107,20 +110,20 @@ void main() {
       Photo? tapped;
       final item = _makeItem(id: 'p1');
       await tester.pumpWidget(
-        _buildWidget(
-          favorites: [item],
-          onPhotoTap: (p) => tapped = p,
-        ),
+        _buildWidget(favorites: [item], onPhotoTap: (p) => tapped = p),
       );
       await tester.tap(find.byKey(const Key('favorite_photo_p1')));
       expect(tapped, equals(item.photo));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(
-          find.byKey(const Key('gallery_favorites_view_all')), findsOneWidget);
+        find.byKey(const Key('gallery_favorites_view_all')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('view all button calls onViewAll callback', (tester) async {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/registry_item.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -35,7 +36,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: RegistryHighlightsTile(
         items: items,
@@ -82,8 +83,10 @@ void main() {
     });
 
     testWidgets('shows at most 5 items', (tester) async {
-      final items =
-          List.generate(7, (i) => _makeItem(id: 'r$i', name: 'Item $i'));
+      final items = List.generate(
+        7,
+        (i) => _makeItem(id: 'r$i', name: 'Item $i'),
+      );
       await tester.pumpWidget(_buildWidget(items: items));
       int count = 0;
       for (int i = 0; i < 5; i++) {
@@ -118,20 +121,23 @@ void main() {
       final item = _makeItem(id: 'r1', isPurchased: true);
       await tester.pumpWidget(_buildWidget(items: [item]));
       expect(find.byKey(const Key('purchase_status_r1')), findsOneWidget);
-      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
     });
 
     testWidgets('shows unpurchased icon when not purchased', (tester) async {
       final item = _makeItem(id: 'r1', isPurchased: false);
       await tester.pumpWidget(_buildWidget(items: [item]));
-      expect(find.byIcon(Icons.radio_button_unchecked), findsOneWidget);
+      expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsOneWidget);
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
-      expect(find.byKey(const Key('registry_highlights_view_all')),
-          findsOneWidget);
+      expect(
+        find.byKey(const Key('registry_highlights_view_all')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('view all button calls onViewAll callback', (tester) async {

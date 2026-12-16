@@ -16,10 +16,7 @@ void main() {
 
     group('instance', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => SupabaseClientManager.instance,
-          throwsStateError,
-        );
+        expect(() => SupabaseClientManager.instance, throwsStateError);
       });
     });
 
@@ -34,26 +31,25 @@ void main() {
       test('clears client and initialization state', () {
         SupabaseClientManager.reset();
         expect(SupabaseClientManager.isInitialized, false);
-        expect(
-          () => SupabaseClientManager.instance,
-          throwsStateError,
-        );
+        expect(() => SupabaseClientManager.instance, throwsStateError);
       });
     });
 
     group('initializeFromGlobal', () {
-      test('throws StateError when Supabase global instance is not initialized',
-          () {
-        // Supabase.initialize() has never been called in this test environment,
-        // so accessing Supabase.instance.client throws. initializeFromGlobal()
-        // should surface that as a descriptive StateError and must not flip
-        // isInitialized to true.
-        expect(
-          () => SupabaseClientManager.initializeFromGlobal(),
-          throwsStateError,
-        );
-        expect(SupabaseClientManager.isInitialized, false);
-      });
+      test(
+        'throws StateError when Supabase global instance is not initialized',
+        () {
+          // Supabase.initialize() has never been called in this test environment,
+          // so accessing Supabase.instance.client throws. initializeFromGlobal()
+          // should surface that as a descriptive StateError and must not flip
+          // isInitialized to true.
+          expect(
+            () => SupabaseClientManager.initializeFromGlobal(),
+            throwsStateError,
+          );
+          expect(SupabaseClientManager.isInitialized, false);
+        },
+      );
     });
   });
 }

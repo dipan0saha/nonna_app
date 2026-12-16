@@ -40,8 +40,11 @@ class _FakeRegistryNotifier extends RegistryScreenNotifier {
 // Helper factory for RegistryItem
 // ---------------------------------------------------------------------------
 
-RegistryItemWithStatus _makeItem(String id, String name,
-    {bool isPurchased = false}) {
+RegistryItemWithStatus _makeItem(
+  String id,
+  String name, {
+  bool isPurchased = false,
+}) {
   final now = DateTime(2024, 6, 1);
   return RegistryItemWithStatus(
     item: RegistryItem(
@@ -71,10 +74,7 @@ Widget _buildScreen(
       registryScreenProvider.overrideWith(() => _FakeRegistryNotifier(state)),
     ],
     child: MaterialApp(
-      home: RegistryScreen(
-        babyProfileId: babyProfileId,
-        userRole: userRole,
-      ),
+      home: RegistryScreen(babyProfileId: babyProfileId, userRole: userRole),
     ),
   );
 }
@@ -113,25 +113,16 @@ void main() {
 
     testWidgets('shows empty state when no items', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          const RegistryScreenState(),
-          babyProfileId: 'p1',
-        ),
+        _buildScreen(const RegistryScreenState(), babyProfileId: 'p1'),
       );
       await tester.pump();
       expect(find.text('No registry items yet'), findsOneWidget);
     });
 
     testWidgets('renders registry items when loaded', (tester) async {
-      final items = [
-        _makeItem('1', 'Crib'),
-        _makeItem('2', 'Stroller'),
-      ];
+      final items = [_makeItem('1', 'Crib'), _makeItem('2', 'Stroller')];
       await tester.pumpWidget(
-        _buildScreen(
-          RegistryScreenState(items: items),
-          babyProfileId: 'p1',
-        ),
+        _buildScreen(RegistryScreenState(items: items), babyProfileId: 'p1'),
       );
       await tester.pump();
       expect(find.byKey(const Key('registry_item_0')), findsOneWidget);
@@ -140,30 +131,21 @@ void main() {
 
     testWidgets('shows add FAB for owner role', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          const RegistryScreenState(),
-          userRole: UserRole.owner,
-        ),
+        _buildScreen(const RegistryScreenState(), userRole: UserRole.owner),
       );
       expect(find.byKey(const Key('add_registry_item_fab')), findsOneWidget);
     });
 
     testWidgets('hides add FAB for follower role', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          const RegistryScreenState(),
-          userRole: UserRole.follower,
-        ),
+        _buildScreen(const RegistryScreenState(), userRole: UserRole.follower),
       );
       expect(find.byKey(const Key('add_registry_item_fab')), findsNothing);
     });
 
     testWidgets('shows snackbar when owner taps add FAB', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          const RegistryScreenState(),
-          userRole: UserRole.owner,
-        ),
+        _buildScreen(const RegistryScreenState(), userRole: UserRole.owner),
       );
       await tester.tap(find.byKey(const Key('add_registry_item_fab')));
       await tester.pump();

@@ -25,29 +25,30 @@ Widget _buildScreen(GamificationState state) {
     overrides: [
       gamificationProvider.overrideWith(() => _FakeGamificationNotifier(state)),
     ],
-    child: const MaterialApp(
-      home: GamificationScreen(babyProfileId: 'baby-1'),
-    ),
+    child: const MaterialApp(home: GamificationScreen(babyProfileId: 'baby-1')),
   );
 }
 
 void main() {
   group('GamificationScreen', () {
-    testWidgets("renders Scaffold with key 'gamification_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'gamification_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const GamificationState()));
       expect(find.byKey(const Key('gamification_screen')), findsOneWidget);
     });
 
     testWidgets('shows loading indicator when isLoading', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(const GamificationState(isLoading: true)));
+      await tester.pumpWidget(
+        _buildScreen(const GamificationState(isLoading: true)),
+      );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('shows error message when error is set', (tester) async {
       await tester.pumpWidget(
-          _buildScreen(const GamificationState(error: 'Failed to load')));
+        _buildScreen(const GamificationState(error: 'Failed to load')),
+      );
       expect(find.text('Failed to load'), findsOneWidget);
     });
   });

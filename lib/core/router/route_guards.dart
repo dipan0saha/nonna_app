@@ -17,11 +17,10 @@ typedef RedirectFn = String? Function(
 class RouteGuards {
   RouteGuards._();
 
-  static const _legacyAuthRoutes = {
-    '/login',
-    '/signup',
-    '/role-selection',
-  };
+  /// Must match [startupRoute].
+  static const startupRoute = '/startup';
+
+  static const _legacyAuthRoutes = {'/login', '/signup', '/role-selection'};
 
   static bool isPublicRoute(String location) =>
       OnboardingRoutes.isPublicPath(location);
@@ -32,6 +31,19 @@ class RouteGuards {
   static bool isOnboardingRoute(String location) =>
       OnboardingRoutes.isOnboardingPath(location);
 
+  static String _ownerResumeWithoutCoordinatorStep({
+    required OnboardingPath path,
+    String? createdBabyProfileId,
+  }) {
+    if (path != OnboardingPath.owner) {
+      return OnboardingRoutes.ownerCarousel;
+    }
+    if (createdBabyProfileId != null) {
+      return OnboardingRoutes.ownerFirstMoment;
+    }
+    return OnboardingRoutes.ownerCreateBaby;
+  }
+
   /// Core redirect logic shared by [authRedirect] and [redirectForLocation].
   static String? resolveRedirect({
     required bool isAuthenticated,
@@ -40,13 +52,16 @@ class RouteGuards {
     required bool hasActiveCoordinatorStep,
     String? coordinatorResumeRoute,
     bool hasPendingInvite = false,
-    OnboardingPath invitePath = OnboardingPath.follower,
-    bool hasBabyMemberships = false,
+    OnboardingPath onboardingPath = OnboardingPath.owner,
+    String? createdBabyProfileId,
   }) {
     if (!isAuthenticated) {
+      if (location == startupRoute) {
+        return OnboardingRoutes.ownerCarousel;
+      }
       if (isPublicRoute(location)) return null;
       if (hasPendingInvite) {
-        final inviteRoute = invitePath == OnboardingPath.coOwner
+        final inviteRoute = onboardingPath == OnboardingPath.coOwner
             ? OnboardingRoutes.coOwnerInvite
             : OnboardingRoutes.followerInvite;
         if (location != inviteRoute) return inviteRoute;
@@ -59,6 +74,9 @@ class RouteGuards {
     }
 
     if (onboardingCompleted) {
+      if (location == startupRoute) {
+        return '/home';
+      }
       if (isOnboardingRoute(location)) {
         return '/home';
       }
@@ -76,7 +94,7 @@ class RouteGuards {
     }
 
     if (hasPendingInvite) {
-      final inviteRoute = invitePath == OnboardingPath.coOwner
+      final inviteRoute = onboardingPath == OnboardingPath.coOwner
           ? OnboardingRoutes.coOwnerInvite
           : OnboardingRoutes.followerInvite;
       if (location == inviteRoute) {
@@ -95,13 +113,17 @@ class RouteGuards {
       return null;
     }
 
-    if (location == '/home') {
-      if (hasBabyMemberships) return null;
-      return OnboardingRoutes.ownerCarousel;
+    final ownerFallback = _ownerResumeWithoutCoordinatorStep(
+      path: onboardingPath,
+      createdBabyProfileId: createdBabyProfileId,
+    );
+
+    if (location == startupRoute || location == '/home') {
+      return ownerFallback;
     }
 
     if (!isOnboardingRoute(location)) {
-      return OnboardingRoutes.ownerCarousel;
+      return ownerFallback;
     }
 
     return null;
@@ -110,8 +132,15 @@ class RouteGuards {
   /// Returns a redirect function that enforces authentication and onboarding.
   static RedirectFn get authRedirect => (context, state) {
         final container = ProviderScope.containerOf(context);
-        final isAuthenticated = container.read(isAuthenticatedProvider);
         final location = state.matchedLocation;
+        if (!container.read(appStartupReadyProvider)) {
+          if (location != startupRoute) {
+            return startupRoute;
+          }
+          return null;
+        }
+        final isAuthenticated =
+            container.read(isAuthenticatedForRoutingProvider);
         final coordinator = container.read(onboardingCoordinatorProvider);
         final storage = container.read(localStorageServiceProvider);
         final onboardingCompleted =
@@ -124,8 +153,8 @@ class RouteGuards {
           hasActiveCoordinatorStep: coordinator.hasActiveStep,
           coordinatorResumeRoute: coordinator.resumeRoute,
           hasPendingInvite: coordinator.pendingInviteToken != null,
-          invitePath: coordinator.path,
-          hasBabyMemberships: container.read(userHasBabyMembershipsProvider),
+          onboardingPath: coordinator.path,
+          createdBabyProfileId: coordinator.createdBabyProfileId,
         );
       };
 
@@ -137,8 +166,8 @@ class RouteGuards {
     bool hasActiveCoordinatorStep = false,
     String? coordinatorResumeRoute,
     bool hasPendingInvite = false,
-    OnboardingPath invitePath = OnboardingPath.follower,
-    bool hasBabyMemberships = false,
+    OnboardingPath onboardingPath = OnboardingPath.owner,
+    String? createdBabyProfileId,
   }) {
     return resolveRedirect(
       isAuthenticated: isAuthenticated,
@@ -147,17 +176,31 @@ class RouteGuards {
       hasActiveCoordinatorStep: hasActiveCoordinatorStep,
       coordinatorResumeRoute: coordinatorResumeRoute,
       hasPendingInvite: hasPendingInvite,
-      invitePath: invitePath,
-      hasBabyMemberships: hasBabyMemberships,
+      onboardingPath: onboardingPath,
+      createdBabyProfileId: createdBabyProfileId,
     );
+  }
+
+  /// Redirect while startup is not ready (unit tests).
+  static String? redirectForStartupGate({
+    required bool appStartupReady,
+    required String location,
+  }) {
+    if (!appStartupReady && location != startupRoute) {
+      return startupRoute;
+    }
+    return null;
   }
 
   /// Returns a redirect function that sends users to `/login` only when
   /// they try to access one of [protectedPaths] without being authenticated.
-  static RedirectFn requiresAuth(List<String> protectedPaths) =>
+  static RedirectFn requiresAuth(
+    List<String> protectedPaths,
+  ) =>
       (context, state) {
         final container = ProviderScope.containerOf(context);
-        final isAuthenticated = container.read(isAuthenticatedProvider);
+        final isAuthenticated =
+            container.read(isAuthenticatedForRoutingProvider);
         if (!isAuthenticated &&
             protectedPaths.contains(state.matchedLocation)) {
           return '/login';
@@ -172,7 +215,8 @@ class RouteGuards {
   }) =>
       (context, state) {
         final container = ProviderScope.containerOf(context);
-        final isAuthenticated = container.read(isAuthenticatedProvider);
+        final isAuthenticated =
+            container.read(isAuthenticatedForRoutingProvider);
         final role = container.read(roleProvider);
         return redirectForRole(
           isAuthenticated,

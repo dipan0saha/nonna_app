@@ -94,10 +94,7 @@ class _RegistryItemCreationScreenState
         return;
       }
 
-      await dbService.insert(
-        SupabaseTables.registryItems,
-        newItem.toJson(),
-      );
+      await dbService.insert(SupabaseTables.registryItems, newItem.toJson());
 
       if (!mounted) return;
       setState(() => _isSaving = false);
@@ -164,10 +161,7 @@ class _RegistryItemCreationScreenState
                 textInputAction: TextInputAction.next,
               ),
               AppSpacing.verticalGapM,
-              Text(
-                'Priority',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
+              Text('Priority', style: Theme.of(context).textTheme.labelLarge),
               AppSpacing.verticalGapXS,
               Row(
                 children: [

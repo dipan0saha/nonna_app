@@ -63,11 +63,7 @@ class ActivityListState {
   final bool isLoading;
   final String? error;
 
-  const ActivityListState({
-    this.metrics,
-    this.isLoading = false,
-    this.error,
-  });
+  const ActivityListState({this.metrics, this.isLoading = false, this.error});
 
   ActivityListState copyWith({
     EngagementMetrics? metrics,
@@ -117,17 +113,16 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
         final cachedMetrics = await _loadFromCache(babyProfileId, daysBack);
         if (!ref.mounted) return;
         if (cachedMetrics != null) {
-          state = state.copyWith(
-            metrics: cachedMetrics,
-            isLoading: false,
-          );
+          state = state.copyWith(metrics: cachedMetrics, isLoading: false);
 
           // Keep UI snappy with cached values, then refresh in background
           // so metrics don't remain stale at zero until cache TTL expires.
-          unawaited(_refreshFromDatabaseInBackground(
-            babyProfileId: babyProfileId,
-            daysBack: daysBack,
-          ));
+          unawaited(
+            _refreshFromDatabaseInBackground(
+              babyProfileId: babyProfileId,
+              daysBack: daysBack,
+            ),
+          );
           return;
         }
       }
@@ -140,10 +135,7 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
       await _saveToCache(babyProfileId, daysBack, metrics);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        metrics: metrics,
-        isLoading: false,
-      );
+      state = state.copyWith(metrics: metrics, isLoading: false);
 
       debugPrint(
         '✅ Loaded engagement metrics for profile: $babyProfileId (${metrics.totalEngagement} total)',
@@ -152,10 +144,7 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch engagement metrics: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -261,7 +250,8 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
       if (cachedData == null) return null;
 
       return EngagementMetrics.fromJson(
-          Map<String, dynamic>.from(cachedData as Map));
+        Map<String, dynamic>.from(cachedData as Map),
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
       return null;
@@ -280,8 +270,11 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId, daysBack);
       final jsonData = metrics.toJson();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -303,10 +296,7 @@ class ActivityListNotifier extends Notifier<ActivityListState> {
       await _saveToCache(babyProfileId, daysBack, freshMetrics);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        metrics: freshMetrics,
-        isLoading: false,
-      );
+      state = state.copyWith(metrics: freshMetrics, isLoading: false);
       debugPrint(
         '✅ Refreshed engagement metrics in background for profile: $babyProfileId '
         '(${freshMetrics.totalEngagement} total)',

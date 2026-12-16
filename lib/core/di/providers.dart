@@ -19,6 +19,7 @@ import '../services/storage_service.dart';
 import '../services/app_initialization_service.dart';
 import '../services/deep_link_service.dart';
 import '../services/sync_manager.dart';
+import '../../features/auth/presentation/providers/auth_provider.dart';
 import 'network_status_notifier.dart';
 import 'connectivity_wrapper.dart';
 
@@ -259,6 +260,17 @@ final appInitializationProvider = FutureProvider<bool>((ref) async {
   }
 
   return true;
+});
+
+/// True when init, local storage, and auth hydration are done — safe for route guards.
+final appStartupReadyProvider = Provider<bool>((ref) {
+  final init = ref.watch(appInitializationProvider);
+  if (init.isLoading || init.hasError || init.value != true) {
+    return false;
+  }
+  final storage = ref.read(localStorageServiceProvider);
+  if (!storage.isInitialized) return false;
+  return ref.watch(isAuthHydratedProvider);
 });
 
 // ==========================================

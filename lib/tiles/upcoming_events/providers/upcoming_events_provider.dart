@@ -60,8 +60,9 @@ class UpcomingEventsState {
 class UpcomingEventsNotifier extends Notifier<UpcomingEventsState> {
   String? _subscriptionId;
   late final _realtimeService = ref.read(realtimeServiceProvider);
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
+  late final _subscriptionManager = ref.read(
+    realtimeSubscriptionManagerProvider,
+  );
 
   @override
   UpcomingEventsState build() {
@@ -136,10 +137,7 @@ class UpcomingEventsNotifier extends Notifier<UpcomingEventsState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch upcoming events: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -244,8 +242,11 @@ class UpcomingEventsNotifier extends Notifier<UpcomingEventsState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = events.map((event) => event.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -286,7 +287,9 @@ class UpcomingEventsNotifier extends Notifier<UpcomingEventsState> {
 
   /// Handle real-time update
   void _handleRealtimeUpdate(
-      Map<String, dynamic> payload, String babyProfileId) {
+    Map<String, dynamic> payload,
+    String babyProfileId,
+  ) {
     if (!ref.mounted) return;
     try {
       final eventType = payload['eventType'] as String?;

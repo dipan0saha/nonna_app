@@ -9,6 +9,7 @@ import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays recent registry purchases.
 class RecentPurchasesTile extends StatelessWidget {
@@ -33,7 +34,7 @@ class RecentPurchasesTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('recent_purchases_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -71,11 +72,7 @@ class RecentPurchasesTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -120,8 +117,11 @@ class _PurchaseRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: Row(
           children: [
-            Icon(Icons.card_giftcard,
-                size: 20, color: Theme.of(context).colorScheme.primary),
+            Icon(
+              Icons.card_giftcard,
+              size: 20,
+              color: Theme.of(context).colorScheme.primary,
+            ),
             AppSpacing.horizontalGapS,
             Expanded(
               child: Column(

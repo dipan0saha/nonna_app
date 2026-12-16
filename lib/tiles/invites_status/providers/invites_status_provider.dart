@@ -58,8 +58,9 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
 
   String? _subscriptionId;
   late final _realtimeService = ref.read(realtimeServiceProvider);
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
+  late final _subscriptionManager = ref.read(
+    realtimeSubscriptionManagerProvider,
+  );
 
   @override
   InvitesStatusState build() {
@@ -128,10 +129,7 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch invitations: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -158,10 +156,7 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
 
   /// Refresh invitations
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchInvitations(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchInvitations(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   // ==========================================
@@ -177,8 +172,9 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
         .order(SupabaseTables.createdAt, ascending: false);
 
     return (response as List)
-        .map((json) =>
-            Invitation.fromJson(Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) => Invitation.fromJson(Map<String, dynamic>.from(json as Map)),
+        )
         .toList();
   }
 
@@ -194,8 +190,10 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
       if (cachedData == null) return null;
 
       return (cachedData as List)
-          .map((json) =>
-              Invitation.fromJson(Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) =>
+                Invitation.fromJson(Map<String, dynamic>.from(json as Map)),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
@@ -214,8 +212,11 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = invitations.map((inv) => inv.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -277,8 +278,9 @@ class InvitesStatusNotifier extends Notifier<InvitesStatusState> {
       } else if (eventType == 'UPDATE' && newData != null) {
         final updatedInvitation = Invitation.fromJson(newData);
         final updatedInvitations = state.invitations
-            .map((inv) =>
-                inv.id == updatedInvitation.id ? updatedInvitation : inv)
+            .map(
+              (inv) => inv.id == updatedInvitation.id ? updatedInvitation : inv,
+            )
             .toList();
         final pendingCount = updatedInvitations
             .where((inv) => inv.status == InvitationStatus.pending)

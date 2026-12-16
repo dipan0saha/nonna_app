@@ -87,8 +87,9 @@ class SyncOperation {
   factory SyncOperation.fromJson(Map<String, dynamic> json) => SyncOperation(
         id: json['id'] as String,
         key: json['key'] as String,
-        type: SyncOperationType.values
-            .firstWhere((e) => e.name == json['type'] as String),
+        type: SyncOperationType.values.firstWhere(
+          (e) => e.name == json['type'] as String,
+        ),
         timestamp: DateTime.parse(json['timestamp'] as String),
         data: json['data'] as Map<String, dynamic>?,
         retryCount: json['retryCount'] as int? ?? 0,
@@ -343,15 +344,17 @@ class OfflineCacheManager {
           toRemove.add(operation);
         } catch (e) {
           debugPrint('❌ Failed to apply operation ${operation.id}: $e');
-          final updated =
-              operation.copyWith(retryCount: operation.retryCount + 1);
+          final updated = operation.copyWith(
+            retryCount: operation.retryCount + 1,
+          );
           final idx = _syncQueue.indexOf(operation);
           if (idx >= 0) {
             _syncQueue[idx] = updated;
           }
           if (updated.retryCount >= _maxRetries) {
             debugPrint(
-                '⚠️  Operation ${operation.id} exceeded max retries – discarding');
+              '⚠️  Operation ${operation.id} exceeded max retries – discarding',
+            );
             toRemove.add(operation);
           }
         }
@@ -363,7 +366,8 @@ class OfflineCacheManager {
 
       await _persistSyncQueue();
       debugPrint(
-          '✅ Sync queue processed – ${toRemove.length} operations applied');
+        '✅ Sync queue processed – ${toRemove.length} operations applied',
+      );
     } finally {
       _isProcessingQueue = false;
     }
@@ -432,21 +436,20 @@ class OfflineCacheManager {
   }
 
   void _startBackgroundSync() {
-    _syncTimer = Timer.periodic(
-      const Duration(minutes: 5),
-      (_) async {
-        if (_isOnline && _syncQueue.isNotEmpty) {
-          await processQueue();
-        }
-      },
-    );
+    _syncTimer = Timer.periodic(const Duration(minutes: 5), (_) async {
+      if (_isOnline && _syncQueue.isNotEmpty) {
+        await processQueue();
+      }
+    });
   }
 
   Future<void> _enqueueOperation(SyncOperation operation) async {
     _syncQueue.add(operation);
     await _persistSyncQueue();
-    debugPrint('📋 Enqueued ${operation.type.name} for key: ${operation.key} '
-        '(queue size: ${_syncQueue.length})');
+    debugPrint(
+      '📋 Enqueued ${operation.type.name} for key: ${operation.key} '
+      '(queue size: ${_syncQueue.length})',
+    );
   }
 
   Future<void> _applyOperation(SyncOperation operation) async {
@@ -491,10 +494,7 @@ class OfflineCacheManager {
   Future<void> _persistSyncQueue() async {
     try {
       final list = _syncQueue.map((op) => op.toJson()).toList();
-      await _cacheService.put(
-        _syncQueueKey,
-        jsonEncode(list),
-      );
+      await _cacheService.put(_syncQueueKey, jsonEncode(list));
     } catch (e) {
       debugPrint('❌ Error persisting sync queue: $e');
     }

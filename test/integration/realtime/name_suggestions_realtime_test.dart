@@ -29,131 +29,159 @@ void main() {
     });
 
     group('Subscription Lifecycle', () {
-      test('should successfully subscribe to name_suggestions table', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should successfully subscribe to name_suggestions table',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'test-name-suggestions-channel',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'test-name-suggestions-channel',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should filter name suggestions by baby_profile_id', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should filter name suggestions by baby_profile_id',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        const testBabyProfileId = 'test-baby-123';
+          const testBabyProfileId = 'test-baby-123';
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'test-name-suggestions-baby-filter',
-          filter: {
-            'column': 'baby_profile_id',
-            'value': testBabyProfileId,
-          },
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'test-name-suggestions-baby-filter',
+            filter: {'column': 'baby_profile_id', 'value': testBabyProfileId},
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Name Suggestion Operations', () {
-      test('should receive new name suggestion INSERT events', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive new name suggestion INSERT events',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'insert-suggestion-test',
-          event: PostgresChangeEvent.insert,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'insert-suggestion-test',
+            event: PostgresChangeEvent.insert,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should receive name suggestion UPDATE events (like count)',
-          () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive name suggestion UPDATE events (like count)',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'update-suggestion-test',
-          event: PostgresChangeEvent.update,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'update-suggestion-test',
+            event: PostgresChangeEvent.update,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should receive name suggestion DELETE events', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive name suggestion DELETE events',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'delete-suggestion-test',
-          event: PostgresChangeEvent.delete,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'delete-suggestion-test',
+            event: PostgresChangeEvent.delete,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Like Count Real-time Updates', () {
-      test('should track like count changes in real-time', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should track like count changes in real-time',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'like-count-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'like-count-test',
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should handle rapid like/unlike operations', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should handle rapid like/unlike operations',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'rapid-likes-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'rapid-likes-test',
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Performance', () {
-      test('should deliver suggestion updates with low latency', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should deliver suggestion updates with low latency',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stopwatch = Stopwatch()..start();
+          final stopwatch = Stopwatch()..start();
 
-        final stream = realtimeService.subscribe(
-          table: 'name_suggestions',
-          channelName: 'latency-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'name_suggestions',
+            channelName: 'latency-test',
+          );
 
-        stopwatch.stop();
+          stopwatch.stop();
 
-        expect(stream, isNotNull);
-        expect(stopwatch.elapsedMilliseconds, lessThan(2000));
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(stopwatch.elapsedMilliseconds, lessThan(2000));
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
   });
 }

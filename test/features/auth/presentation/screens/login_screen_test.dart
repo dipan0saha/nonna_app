@@ -103,8 +103,9 @@ void main() {
       expect(find.byKey(const Key('go_to_signup_button')), findsOneWidget);
     });
 
-    testWidgets('shows validation errors when submitting empty form',
-        (tester) async {
+    testWidgets('shows validation errors when submitting empty form', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildLoginScreen(const AuthState.unauthenticated()),
       );
@@ -116,8 +117,9 @@ void main() {
       expect(find.text('Password is required'), findsOneWidget);
     });
 
-    testWidgets('shows error message when auth state has error',
-        (tester) async {
+    testWidgets('shows error message when auth state has error', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildLoginScreen(const AuthState.error('Invalid credentials')),
       );
@@ -127,11 +129,10 @@ void main() {
       expect(find.text('Invalid credentials'), findsOneWidget);
     });
 
-    testWidgets('shows loading indicator when auth state is loading',
-        (tester) async {
-      await tester.pumpWidget(
-        _buildLoginScreen(const AuthState.loading()),
-      );
+    testWidgets('shows loading indicator when auth state is loading', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_buildLoginScreen(const AuthState.loading()));
       await tester.pump();
 
       // Multiple buttons show progress indicators when loading
@@ -151,8 +152,9 @@ void main() {
       expect(tapped, isTrue);
     });
 
-    testWidgets('calls onForgotPasswordTap when forgot password tapped',
-        (tester) async {
+    testWidgets('calls onForgotPasswordTap when forgot password tapped', (
+      tester,
+    ) async {
       bool tapped = false;
       await tester.pumpWidget(
         _buildLoginScreen(

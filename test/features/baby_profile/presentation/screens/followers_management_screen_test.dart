@@ -67,33 +67,40 @@ Widget _buildScreen(BabyProfileState state, {VoidCallback? onInviteTap}) {
 
 void main() {
   group('FollowersManagementScreen', () {
-    testWidgets("renders Scaffold with key 'followers_management_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'followers_management_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const BabyProfileState()));
       expect(
-          find.byKey(const Key('followers_management_screen')), findsOneWidget);
+        find.byKey(const Key('followers_management_screen')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows loading indicator when isLoading', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(const BabyProfileState(isLoading: true)));
+      await tester.pumpWidget(
+        _buildScreen(const BabyProfileState(isLoading: true)),
+      );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('shows error message when error is set', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(const BabyProfileState(error: 'Failed')));
+      await tester.pumpWidget(
+        _buildScreen(const BabyProfileState(error: 'Failed')),
+      );
       expect(find.text('Failed'), findsOneWidget);
     });
 
     testWidgets('shows empty state when no followers', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(BabyProfileState(profile: _makeProfile())));
+      await tester.pumpWidget(
+        _buildScreen(BabyProfileState(profile: _makeProfile())),
+      );
       expect(find.byKey(const Key('no_followers_empty_state')), findsOneWidget);
     });
 
-    testWidgets('shows follower list items when followers exist',
-        (tester) async {
+    testWidgets('shows follower list items when followers exist', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(
           BabyProfileState(
@@ -116,8 +123,12 @@ void main() {
 
     testWidgets('calls onInviteTap when invite button pressed', (tester) async {
       var called = false;
-      await tester.pumpWidget(_buildScreen(const BabyProfileState(),
-          onInviteTap: () => called = true));
+      await tester.pumpWidget(
+        _buildScreen(
+          const BabyProfileState(),
+          onInviteTap: () => called = true,
+        ),
+      );
       await tester.tap(find.byKey(const Key('invite_follower_button')));
       await tester.pump();
       expect(called, isTrue);

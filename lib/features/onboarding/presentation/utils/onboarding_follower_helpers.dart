@@ -140,19 +140,18 @@ Future<void> finishFollowerOnboardingAndGoHome({
   }
 
   if (babyId != null) {
-    await ref.read(onboardingAnalyticsProvider).trackInvitationAccepted(
-          babyProfileId: babyId,
-        );
+    await ref
+        .read(onboardingAnalyticsProvider)
+        .trackInvitationAccepted(babyProfileId: babyId);
   }
 
   await ref.read(onboardingCoordinatorProvider.notifier).completeOnboarding();
   ref.invalidate(userBabyProfilesProvider);
 
   if (babyId != null) {
-    await ref.read(homeScreenProvider.notifier).loadTiles(
-          babyProfileId: babyId,
-          role: UserRole.follower,
-        );
+    await ref
+        .read(homeScreenProvider.notifier)
+        .loadTiles(babyProfileId: babyId, role: UserRole.follower);
   }
 
   if (context.mounted) context.go('/home');

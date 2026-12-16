@@ -67,10 +67,7 @@ class AppInitializationService {
     } catch (e, stackTrace) {
       debugPrint('❌ Critical initialization failure (Supabase): $e');
       debugPrint('Stack trace: $stackTrace');
-      return InitializationResult(
-        success: false,
-        criticalError: e.toString(),
-      );
+      return InitializationResult(success: false, criticalError: e.toString());
     }
 
     // ── Optional: Firebase + OneSignal (parallel) ────────────────────
@@ -145,9 +142,7 @@ class AppInitializationService {
       return true;
     };
 
-    debugPrint(
-      '✅ Firebase initialized (Analytics, Crashlytics, Performance)',
-    );
+    debugPrint('✅ Firebase initialized (Analytics, Crashlytics, Performance)');
   }
 
   /// Initialize OneSignal Push Notifications

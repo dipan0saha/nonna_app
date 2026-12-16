@@ -1,6 +1,6 @@
-# Makefile for Local CI/CD
+# Makefile for local development tasks
 
-.PHONY: help doctor deps format analyze test build-android build-ios build-web ci all clean run test-integration test-integration-android test-integration-ios test-integration-auto coverage-report pre-commit lint-fix test-all test-update test-quick
+.PHONY: help doctor deps format analyze test build-android build-ios build-web all clean run coverage-report lint-fix test-all test-update test-quick
 
 # Default target
 help:
@@ -16,19 +16,13 @@ help:
 	@echo "  test-all       - Run all test subcategories and update automated_tests/TEST_COMMANDS.md"
 	@echo "  test-update    - Same as test-all"
 	@echo "  test-quick     - Run quick tests on specific category (example: make test-quick CATEGORY=core)"
-	@echo "  test-integration - Run integration tests (automated with emulator management)"
-	@echo "  test-integration-android - Run integration tests on Android device/emulator"
-	@echo "  test-integration-ios - Run integration tests on iOS simulator"
-	@echo "  test-integration-auto - Auto-manage emulator and run tests (recommended)"
-	@echo "  pre-commit     - Run pre-commit hooks"
 	@echo "  coverage-report - Generate HTML coverage report"
 	@echo "  clean          - Clean build artifacts"
 	@echo "  run            - Run the app in debug mode"
-	@echo "  build-android  - Build Android APK"
+	@echo "  build-android  - Build release APK and copy to Drive (nonna_app.apk)"
 	@echo "  build-ios      - Build iOS simulator"
 	@echo "  build-web      - Build Web app"
-	@echo "  ci             - Run full CI pipeline"
-	@echo "  all            - Run full pipeline + all builds"
+	@echo "  all            - Format, analyze, test, then build all platforms"
 
 # Verify Flutter installation
 doctor:
@@ -58,7 +52,7 @@ upgrade-deps:
 	if [ "$$confirm" = "y" ] || [ "$$confirm" = "Y" ]; then \
 		flutter pub upgrade --major-versions; \
 		echo "✅ Dependencies upgraded to latest major versions"; \
-		echo "🔄 Please run 'make ci' to verify everything still works"; \
+		echo "🔄 Please run 'make analyze' and 'make test' to verify everything still works"; \
 	else \
 		echo "❌ Upgrade cancelled"; \
 	fi
@@ -106,10 +100,11 @@ test-quick:
 		fi \
 	fi
 
-# Build Android APK
+# Build Android APK and ship to Google Drive (nonna_app.apk)
 build-android:
 	flutter build apk --release
-	@echo "✅ Android APK built successfully"
+	@./scripts/copy_release_apk_to_drive.sh
+	@echo "✅ Android release APK built and shipped to Drive"
 
 # Build iOS (simulator)
 build-ios:
@@ -127,42 +122,6 @@ lint-fix:
 	dart fix --apply
 	@echo "✅ Auto-fixable lints applied"
 
-# Run integration tests (automated with emulator management)
-test-integration-auto:
-	@chmod +x run_integration_tests.sh
-	./run_integration_tests.sh
-
-# Run integration tests on Android device/emulator (device must be already running)
-test-integration-android:
-	@DEVICE=$$(adb devices | grep "device$$" | awk '{print $$1}' | head -1); \
-	if [ -z "$$DEVICE" ]; then \
-		echo "❌ No Android device/emulator connected"; \
-		echo "   Start emulator first or connect a device"; \
-		exit 1; \
-	fi; \
-	echo "Running tests on $$DEVICE..."; \
-	flutter test integration_test/app_test.dart -d "$$DEVICE" --verbose
-	@echo "✅ Integration tests completed"
-
-# Run integration tests on iOS simulator
-test-integration-ios:
-	@DEVICE=$$(xcrun simctl list devices available | grep -E "Booted|Ready" | awk '{print $$1}' | head -1); \
-	if [ -z "$$DEVICE" ]; then \
-		echo "⚠️  No iOS simulator found running"; \
-		echo "   Start a simulator first"; \
-		exit 1; \
-	fi; \
-	flutter test integration_test/app_test.dart -d simulator --verbose
-	@echo "✅ Integration tests completed"
-
-# Alias for test-integration-auto (recommended for local development)
-test-integration: test-integration-auto
-
-# Run pre-commit checks
-pre-commit:
-	pre-commit run --all-files
-	@echo "✅ Pre-commit checks passed"
-
 # Generate coverage report
 coverage-report:
 	genhtml coverage/lcov.info -o coverage/html
@@ -178,8 +137,5 @@ clean:
 run:
 	flutter run
 
-# Full CI pipeline
-ci: doctor deps format analyze test pre-commit
-
-# Everything
-all: ci build-android build-ios build-web
+# Everything (local only — no GitHub Actions or git hooks)
+all: format analyze test build-android build-ios build-web

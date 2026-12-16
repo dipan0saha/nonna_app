@@ -9,6 +9,7 @@ import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that shows recent followers (baby profile members added in the
 /// last 30 days).
@@ -37,7 +38,7 @@ class NewFollowersTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('new_followers_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -73,8 +74,9 @@ class NewFollowersTile extends StatelessWidget {
               vertical: 2,
             ),
             decoration: BoxDecoration(
-              color:
-                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
@@ -98,11 +100,7 @@ class NewFollowersTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -120,12 +118,7 @@ class NewFollowersTile extends StatelessWidget {
     final display = followers.take(5).toList();
     return Column(
       children: display
-          .map(
-            (f) => _FollowerRow(
-              follower: f,
-              onTap: onFollowerTap,
-            ),
-          )
+          .map((f) => _FollowerRow(follower: f, onTap: onFollowerTap))
           .toList(),
     );
   }

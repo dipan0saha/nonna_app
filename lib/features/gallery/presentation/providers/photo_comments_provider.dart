@@ -12,10 +12,7 @@ class PhotoCommentWithAuthor {
   final PhotoComment comment;
   final User author;
 
-  const PhotoCommentWithAuthor({
-    required this.comment,
-    required this.author,
-  });
+  const PhotoCommentWithAuthor({required this.comment, required this.author});
 }
 
 /// State for the photo comments provider
@@ -64,7 +61,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
       final currentState = stateFor(photoId);
       state = {
         ...state,
-        photoId: currentState.copyWith(isLoading: true, error: null)
+        photoId: currentState.copyWith(isLoading: true, error: null),
       };
 
       final db = ref.read(databaseServiceProvider);
@@ -109,7 +106,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
           comments: commentsWithAuthors,
           isLoading: false,
           isSubmitting: false,
-        )
+        ),
       };
     } catch (e) {
       debugPrint('Error loading comments: $e');
@@ -120,7 +117,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
           isLoading: false,
           isSubmitting: false,
           error: 'Failed to load comments',
-        )
+        ),
       };
     }
   }
@@ -159,7 +156,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
         photoId: currentState.copyWith(
           isSubmitting: false,
           error: 'Failed to add comment',
-        )
+        ),
       };
       return false;
     }
@@ -192,7 +189,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
         photoId: currentState.copyWith(
           isSubmitting: false,
           error: 'Failed to update comment',
-        )
+        ),
       };
       return false;
     }
@@ -220,7 +217,7 @@ class PhotoCommentsNotifier extends Notifier<Map<String, PhotoCommentsState>> {
         photoId: currentState.copyWith(
           isLoading: false,
           error: 'Failed to delete comment',
-        )
+        ),
       };
       return false;
     }

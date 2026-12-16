@@ -14,6 +14,8 @@ import '../../../../core/models/baby_membership.dart';
 import '../../../../core/models/baby_profile.dart';
 import '../../../../core/models/invitation.dart';
 import '../../../../core/services/database_service.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../utils/membership_relationship_label.dart';
 
 /// Baby Profile Provider for managing baby profile state
 ///
@@ -130,7 +132,10 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
         if (!ref.mounted) return;
         if (cachedProfile != null) {
           final isOwner = await _checkIsOwner(
-              babyProfileId, currentUserId, databaseService);
+            babyProfileId,
+            currentUserId,
+            databaseService,
+          );
           if (!ref.mounted) return;
           state = state.copyWith(
             profile: cachedProfile,
@@ -162,8 +167,11 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
       final profile = BabyProfile.fromJson(response);
 
       // Check if current user is owner
-      final isOwner =
-          await _checkIsOwner(babyProfileId, currentUserId, databaseService);
+      final isOwner = await _checkIsOwner(
+        babyProfileId,
+        currentUserId,
+        databaseService,
+      );
       if (!ref.mounted) return;
 
       // Save to cache
@@ -192,16 +200,16 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to load baby profile: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
   /// Check if user is owner
-  Future<bool> _checkIsOwner(String babyProfileId, String userId,
-      DatabaseService databaseService) async {
+  Future<bool> _checkIsOwner(
+    String babyProfileId,
+    String userId,
+    DatabaseService databaseService,
+  ) async {
     try {
       final response = await databaseService
           .select(SupabaseTables.babyMemberships)
@@ -220,7 +228,9 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 
   /// Load memberships
   Future<void> _loadMemberships(
-      String babyProfileId, DatabaseService databaseService) async {
+    String babyProfileId,
+    DatabaseService databaseService,
+  ) async {
     try {
       final response = await databaseService
           .select(SupabaseTables.babyMemberships)
@@ -276,7 +286,9 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 
   /// Load invitations for the current baby profile.
   Future<void> _loadInvitations(
-      String babyProfileId, DatabaseService databaseService) async {
+    String babyProfileId,
+    DatabaseService databaseService,
+  ) async {
     try {
       final response = await databaseService
           .select(SupabaseTables.invitations)
@@ -301,15 +313,21 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
       debugPrint('⚠️  Only owners can edit baby profile');
       return;
     }
-    state =
-        state.copyWith(isEditMode: true, saveError: null, saveSuccess: false);
+    state = state.copyWith(
+      isEditMode: true,
+      saveError: null,
+      saveSuccess: false,
+    );
     debugPrint('✅ Entered edit mode');
   }
 
   /// Cancel edit mode
   void cancelEdit() {
-    state =
-        state.copyWith(isEditMode: false, saveError: null, saveSuccess: false);
+    state = state.copyWith(
+      isEditMode: false,
+      saveError: null,
+      saveSuccess: false,
+    );
     debugPrint('✅ Cancelled edit mode');
   }
 
@@ -324,8 +342,11 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     String? defaultLastNameSource,
   }) async {
     try {
-      state =
-          state.copyWith(isSaving: true, saveError: null, saveSuccess: false);
+      state = state.copyWith(
+        isSaving: true,
+        saveError: null,
+        saveSuccess: false,
+      );
 
       // Validate
       if (name.trim().isEmpty) {
@@ -349,7 +370,9 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 
       String? createdProfileId;
       final response = await databaseService.insert(
-          SupabaseTables.babyProfiles, profileData);
+        SupabaseTables.babyProfiles,
+        profileData,
+      );
 
       final profile = BabyProfile.fromJson(response.first);
       createdProfileId = profile.id;
@@ -419,21 +442,42 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     double? birthWeightKg,
     double? birthHeightCm,
   }) async {
+    final databaseService = ref.read(databaseServiceProvider);
+
     if (!state.isOwner) {
-      state = state.copyWith(saveError: 'Only owners can update baby profile');
-      return;
+      final userId = ref.read(currentAuthUserProvider)?.id;
+      if (userId == null) {
+        state = state.copyWith(
+          saveError: 'Only owners can update baby profile',
+        );
+        return;
+      }
+      final isOwner = await _checkIsOwner(
+        babyProfileId,
+        userId,
+        databaseService,
+      );
+      if (!ref.mounted) return;
+      if (!isOwner) {
+        state = state.copyWith(
+          saveError: 'Only owners can update baby profile',
+        );
+        return;
+      }
+      state = state.copyWith(isOwner: true);
     }
 
     try {
-      state =
-          state.copyWith(isSaving: true, saveError: null, saveSuccess: false);
+      state = state.copyWith(
+        isSaving: true,
+        saveError: null,
+        saveSuccess: false,
+      );
 
       // Validate
       if (name.trim().isEmpty) {
         throw Exception('Baby name is required');
       }
-
-      final databaseService = ref.read(databaseServiceProvider);
 
       // Update in database
       final updateData = {
@@ -468,9 +512,9 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 
       // Bust the NewBabyWelcome tile's own Hive cache so the tile
       // immediately reflects any field changes (e.g. gender, weight, height).
-      ref.read(newBabyWelcomeProvider.notifier).refresh(
-            babyProfileId: babyProfileId,
-          );
+      ref
+          .read(newBabyWelcomeProvider.notifier)
+          .refresh(babyProfileId: babyProfileId);
 
       state = state.copyWith(
         profile: profile,
@@ -493,9 +537,7 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
   }
 
   /// Delete baby profile (soft delete)
-  Future<bool> deleteProfile({
-    required String babyProfileId,
-  }) async {
+  Future<bool> deleteProfile({required String babyProfileId}) async {
     if (!state.isOwner) {
       debugPrint('⚠️  Only owners can delete baby profile');
       return false;
@@ -621,10 +663,7 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     try {
       final result = await databaseService.rpc(
         'check_baby_membership_by_email',
-        params: {
-          'p_baby_profile_id': babyProfileId,
-          'p_email': email,
-        },
+        params: {'p_baby_profile_id': babyProfileId, 'p_email': email},
       );
       return result == true;
     } catch (e) {
@@ -641,6 +680,8 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     required String invitedByUserId,
     required String email,
     String? inviteeName,
+
+    /// Baby-relative label (Mother, Father, …). Spouse picker aliases are normalized.
     String? relationshipLabel,
     UserRole invitedRole = UserRole.follower,
   }) async {
@@ -656,8 +697,11 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     final normalizedEmail = trimmedEmail.toLowerCase();
     final databaseService = ref.read(databaseServiceProvider);
 
-    final isOwner =
-        await _checkIsOwner(babyProfileId, invitedByUserId, databaseService);
+    final isOwner = await _checkIsOwner(
+      babyProfileId,
+      invitedByUserId,
+      databaseService,
+    );
     if (!isOwner) {
       throw Exception('Only profile owners can invite followers');
     }
@@ -702,7 +746,9 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
       if (inviteeName != null && inviteeName.trim().isNotEmpty)
         'invitee_name': inviteeName.trim(),
       if (relationshipLabel != null && relationshipLabel.trim().isNotEmpty)
-        'relationship_label': relationshipLabel.trim(),
+        'relationship_label': normalizeMembershipRelationshipLabel(
+          relationshipLabel,
+        ),
       'invited_role': invitedRole.toJson(),
       'token_hash': tokenHash,
       'expires_at': now.add(const Duration(days: 7)).toIso8601String(),
@@ -726,8 +772,10 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
             .delete(SupabaseTables.invitations)
             .eq(SupabaseTables.id, invitation.id);
       } catch (rollbackError) {
-        debugPrint('⚠️  Failed to rollback invitation after email error: '
-            '$rollbackError');
+        debugPrint(
+          '⚠️  Failed to rollback invitation after email error: '
+          '$rollbackError',
+        );
       }
       rethrow;
     }
@@ -827,10 +875,7 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 
     try {
       final response = await databaseService
-          .select(
-            SupabaseTables.babyProfiles,
-            columns: SupabaseTables.name,
-          )
+          .select(SupabaseTables.babyProfiles, columns: SupabaseTables.name)
           .eq(SupabaseTables.id, babyProfileId)
           .maybeSingle();
 
@@ -852,8 +897,11 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
     required String currentUserId,
   }) async {
     final databaseService = ref.read(databaseServiceProvider);
-    final isOwner =
-        await _checkIsOwner(babyProfileId, currentUserId, databaseService);
+    final isOwner = await _checkIsOwner(
+      babyProfileId,
+      currentUserId,
+      databaseService,
+    );
     if (!isOwner) {
       debugPrint('⚠️  Only owners can revoke invitations');
       return false;
@@ -944,4 +992,5 @@ class BabyProfileNotifier extends Notifier<BabyProfileState> {
 /// ```
 final babyProfileProvider =
     NotifierProvider.autoDispose<BabyProfileNotifier, BabyProfileState>(
-        BabyProfileNotifier.new);
+  BabyProfileNotifier.new,
+);

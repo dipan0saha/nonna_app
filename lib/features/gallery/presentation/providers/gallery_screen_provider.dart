@@ -130,7 +130,11 @@ class GalleryScreenNotifier extends Notifier<GalleryScreenState> {
       if (!ref.mounted) return;
 
       await _saveToCache(
-          state.selectedBabyProfileId!, state.selectedRole!, screenId, tiles);
+        state.selectedBabyProfileId!,
+        state.selectedRole!,
+        screenId,
+        tiles,
+      );
       if (!ref.mounted) return;
 
       state = state.copyWith(
@@ -144,7 +148,7 @@ class GalleryScreenNotifier extends Notifier<GalleryScreenState> {
         isRefreshingByScreen: {...state.isRefreshingByScreen, screenId: false},
         errorByScreen: {
           ...state.errorByScreen,
-          screenId: 'Failed to refresh gallery: $e'
+          screenId: 'Failed to refresh gallery: $e',
         },
       );
     }
@@ -160,8 +164,12 @@ class GalleryScreenNotifier extends Notifier<GalleryScreenState> {
     }
   }
 
-  Future<void> _saveToCache(String babyProfileId, UserRole role,
-      String screenId, List<TileConfig> tiles) async {
+  Future<void> _saveToCache(
+    String babyProfileId,
+    UserRole role,
+    String screenId,
+    List<TileConfig> tiles,
+  ) async {
     final cacheService = ref.read(cacheServiceProvider);
     if (!cacheService.isInitialized) return;
 

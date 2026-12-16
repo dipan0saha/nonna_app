@@ -48,9 +48,7 @@ class LocalStorageService {
       if (!testMode) {
         _prefs = await SharedPreferences.getInstance();
         _secureStorage = const FlutterSecureStorage(
-          aOptions: AndroidOptions(
-            encryptedSharedPreferences: true,
-          ),
+          aOptions: AndroidOptions(encryptedSharedPreferences: true),
         );
       }
 
@@ -451,7 +449,8 @@ class LocalStorageService {
         return decoded;
       }
       throw FormatException(
-          'Expected Map<String, dynamic>, got ${decoded.runtimeType}');
+        'Expected Map<String, dynamic>, got ${decoded.runtimeType}',
+      );
     } catch (e) {
       debugPrint('❌ Error decoding JSON: $e');
       rethrow;

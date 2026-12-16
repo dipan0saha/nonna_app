@@ -1,10 +1,5 @@
 /// Announcement priority levels
-enum AnnouncementPriority {
-  low,
-  medium,
-  high,
-  critical,
-}
+enum AnnouncementPriority { low, medium, high, critical }
 
 /// System announcement model
 ///

@@ -26,7 +26,7 @@ Full credential names, schema sources, and account catalogs: [reference.md](refe
 |-------|---------|---------|
 | Unit / widget | `make test` or `flutter test test/<path>` | Mocked (`test/mocks/`, `MockFactory`) — see `test/README.md` |
 | Theme / onboarding / a11y | `flutter test test/core/themes/ test/features/onboarding/ test/accessibility/` | Mostly mocked |
-| Integration (device) | `make test-integration-auto` or `scripts/ops_emulator_signoff.sh` | **Live** Supabase from `.env` |
+| Integration (device) | `scripts/ops_emulator_signoff.sh` or `scripts/qa_run_automation_gates.sh` | **Live** Supabase from `.env` |
 | Onboarding E2E sign-off | See “E2E sign-off” below | Live + **service role** dart-defines |
 
 **Formatting:** use `dart format lib test integration_test` (not flutter format-only workflows unless user asks).
@@ -130,7 +130,7 @@ After editing skill files, tell the user in one line what was added (no need to 
 - `docs/96_enhancement_ideas/full_emulator_manual_qa_checklist.md` — full manual emulator QA (use `./scripts/qa_emulator_preflight.sh` + `./scripts/qa_run_automation_gates.sh`)
 - `docs/96_enhancement_ideas/onboarding_manual_ops_checklist.md` — OPS checklist
 - `docs/99_master_reference_docs/Current_System_Gaps.md` — known test/CI gaps
-- `Makefile` — `test`, `test-all`, `test-integration`, `ci`
+- `Makefile` — `test`, `test-all`, `analyze`, `format` (no CI/git hooks in repo)
 
 ## Security rules for agents
 

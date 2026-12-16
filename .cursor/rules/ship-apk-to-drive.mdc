@@ -1,0 +1,32 @@
+---
+description: After app code changes, build release APK and copy to Google Drive (nonna_app.apk).
+alwaysApply: true
+---
+
+# Ship release APK to Google Drive
+
+When you **finish implementing or fixing** `nonna_app` application code (under `lib/`, `android/`, `ios/`, `pubspec.yaml`, assets used by the app, etc.), **always** ship a fresh release APK to Drive before ending the turn.
+
+## Command
+
+From the `nonna_app` repo root:
+
+```bash
+make build-android
+```
+
+This runs `flutter build apk --release` then [`scripts/copy_release_apk_to_drive.sh`](scripts/copy_release_apk_to_drive.sh), overwriting:
+
+`~/Library/CloudStorage/GoogleDrive-dipan.saha@gmail.com/My Drive/Online Library/Apps/Current Work/LaNonna/nonna_app.apk`
+
+Override destination with `NONNA_DRIVE_APK` if needed.
+
+## When to skip
+
+- **Docs-only**, **tests-only**, or **plan/rule-only** edits with no app source changes.
+- User explicitly says not to build or ship in that message.
+- A release build already succeeded **in the same conversation turn** for the same logical change (do not build twice in one turn unless the user asks).
+
+## On failure
+
+Fix the build error if it is caused by your changes, then re-run `make build-android`. If failure is environmental (signing, network), report the error and the Drive path so the user can retry locally.

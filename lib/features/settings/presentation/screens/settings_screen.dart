@@ -37,8 +37,9 @@ class SettingsScreen extends ConsumerWidget {
                 children: [
                   // Preferences Section
                   _SectionHeader(
-                      title: 'Preferences',
-                      color: Theme.of(context).colorScheme.onSurface),
+                    title: 'Preferences',
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                   _SettingsCard(
                     children: [
                       _EnhancedSwitchTile(
@@ -58,8 +59,9 @@ class SettingsScreen extends ConsumerWidget {
 
                   // Support & About Section (New functional visual additions)
                   _SectionHeader(
-                      title: 'About',
-                      color: Theme.of(context).colorScheme.onSurface),
+                    title: 'About',
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                   _SettingsCard(
                     children: [
                       _EnhancedListTile(
@@ -72,9 +74,7 @@ class SettingsScreen extends ConsumerWidget {
                           final uri = Uri(
                             scheme: 'mailto',
                             path: 'support@nonna.app',
-                            queryParameters: {
-                              'subject': 'Nonna App Support',
-                            },
+                            queryParameters: {'subject': 'Nonna App Support'},
                           );
                           if (await canLaunchUrl(uri)) {
                             await launchUrl(uri);
@@ -82,8 +82,10 @@ class SettingsScreen extends ConsumerWidget {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                    content: Text(
-                                        'Could not open email client. Please contact support@nonna.app')),
+                                  content: Text(
+                                    'Could not open email client. Please contact support@nonna.app',
+                                  ),
+                                ),
                               );
                             }
                           }
@@ -147,9 +149,7 @@ class _SettingsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         child: Material(
           color: Colors.transparent,
-          child: Column(
-            children: children,
-          ),
+          child: Column(children: children),
         ),
       ),
     );
@@ -202,7 +202,6 @@ class _EnhancedListTile extends StatelessWidget {
   final bool showTrailing;
 
   const _EnhancedListTile({
-    super.key,
     required this.title,
     this.subtitle,
     required this.icon,
@@ -215,8 +214,10 @@ class _EnhancedListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: AppSpacing.m, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.m,
+        vertical: 4,
+      ),
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
@@ -225,10 +226,7 @@ class _EnhancedListTile extends StatelessWidget {
         ),
         child: Icon(icon, color: iconColor, size: 22),
       ),
-      title: Text(
-        title,
-        style: const TextStyle(fontWeight: FontWeight.w500),
-      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
       subtitle: subtitle != null ? Text(subtitle!) : null,
       trailing: showTrailing
           ? const Icon(Icons.chevron_right_rounded, color: Colors.grey)
@@ -261,8 +259,10 @@ class _EnhancedSwitchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SwitchListTile(
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: AppSpacing.m, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.m,
+        vertical: 4,
+      ),
       value: value,
       onChanged: onChanged,
       secondary: Container(
@@ -273,10 +273,7 @@ class _EnhancedSwitchTile extends StatelessWidget {
         ),
         child: Icon(icon, color: iconColor, size: 22),
       ),
-      title: Text(
-        title,
-        style: const TextStyle(fontWeight: FontWeight.w500),
-      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
       subtitle: Text(subtitle),
     );
   }

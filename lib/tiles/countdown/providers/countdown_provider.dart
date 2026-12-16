@@ -70,8 +70,9 @@ class CountdownNotifier extends Notifier<CountdownState> {
 
   String? _subscriptionId;
   late final _realtimeService = ref.read(realtimeServiceProvider);
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
+  late final _subscriptionManager = ref.read(
+    realtimeSubscriptionManagerProvider,
+  );
 
   @override
   CountdownState build() {
@@ -97,10 +98,7 @@ class CountdownNotifier extends Notifier<CountdownState> {
       state = state.copyWith(isLoading: true, error: null);
 
       if (babyProfileIds.isEmpty) {
-        state = state.copyWith(
-          countdowns: [],
-          isLoading: false,
-        );
+        state = state.copyWith(countdowns: [], isLoading: false);
         return;
       }
 
@@ -125,34 +123,23 @@ class CountdownNotifier extends Notifier<CountdownState> {
       await _saveToCache(babyProfileIds, countdowns);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        countdowns: countdowns,
-        isLoading: false,
-      );
+      state = state.copyWith(countdowns: countdowns, isLoading: false);
 
       // Setup real-time subscription
       await _setupRealtimeSubscription(babyProfileIds);
 
-      debugPrint(
-        '✅ Loaded ${countdowns.length} due date countdowns',
-      );
+      debugPrint('✅ Loaded ${countdowns.length} due date countdowns');
     } catch (e) {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch due date countdowns: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
   /// Refresh countdowns
   Future<void> refresh({required List<String> babyProfileIds}) async {
-    await fetchCountdowns(
-      babyProfileIds: babyProfileIds,
-      forceRefresh: true,
-    );
+    await fetchCountdowns(babyProfileIds: babyProfileIds, forceRefresh: true);
   }
 
   // ==========================================
@@ -170,8 +157,10 @@ class CountdownNotifier extends Notifier<CountdownState> {
         .isFilter(SupabaseTables.deletedAt, null);
 
     final profiles = (response as List)
-        .map((json) =>
-            BabyProfile.fromJson(Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) =>
+              BabyProfile.fromJson(Map<String, dynamic>.from(json as Map)),
+        )
         .where((profile) => profile.actualBirthDate == null)
         .toList();
 
@@ -254,8 +243,9 @@ class CountdownNotifier extends Notifier<CountdownState> {
 
       return (cachedData as List).map((json) {
         final mapJson = json as Map;
-        final profileData =
-            Map<String, dynamic>.from(mapJson['profile'] as Map);
+        final profileData = Map<String, dynamic>.from(
+          mapJson['profile'] as Map,
+        );
         final profile = BabyProfile.fromJson(profileData);
         // Recalculate countdown with current date
         return _calculateCountdown(profile);
@@ -277,12 +267,13 @@ class CountdownNotifier extends Notifier<CountdownState> {
     try {
       final cacheKey = _getCacheKey(babyProfileIds);
       final jsonData = countdowns.map((countdown) {
-        return {
-          'profile': countdown.profile.toJson(),
-        };
+        return {'profile': countdown.profile.toJson()};
       }).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -328,10 +319,7 @@ class CountdownNotifier extends Notifier<CountdownState> {
     if (!ref.mounted) return;
     try {
       // Refresh data on any change to baby profile
-      fetchCountdowns(
-        babyProfileIds: babyProfileIds,
-        forceRefresh: true,
-      );
+      fetchCountdowns(babyProfileIds: babyProfileIds, forceRefresh: true);
 
       debugPrint('✅ Real-time due date update processed');
     } catch (e) {

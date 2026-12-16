@@ -12,12 +12,41 @@ OnboardingBabyNameFieldsMode onboardingBabyNameFieldsMode({
   required BabyStatus status,
   required Gender gender,
 }) {
-  if (status == BabyStatus.expecting) {
+  if (status == BabyStatus.expecting && gender == Gender.unknown) {
     return OnboardingBabyNameFieldsMode.expectingBoth;
   }
-  return gender == Gender.female
-      ? OnboardingBabyNameFieldsMode.bornSingleGirl
-      : OnboardingBabyNameFieldsMode.bornSingleBoy;
+  if (gender == Gender.female) {
+    return OnboardingBabyNameFieldsMode.bornSingleGirl;
+  }
+  if (gender == Gender.male) {
+    return OnboardingBabyNameFieldsMode.bornSingleBoy;
+  }
+  return OnboardingBabyNameFieldsMode.expectingBoth;
+}
+
+DateTime onboardingDateAtMidnight(DateTime date) =>
+    DateTime(date.year, date.month, date.day);
+
+/// True when [date] is after today (local calendar day).
+bool onboardingBirthDateIsInFuture(DateTime date) {
+  final today = onboardingDateAtMidnight(DateTime.now());
+  return onboardingDateAtMidnight(date).isAfter(today);
+}
+
+/// Clears or keeps [date] when switching to already-born (#383).
+DateTime? onboardingSanitizeBornBirthDate(DateTime? date) {
+  if (date == null) return null;
+  if (onboardingBirthDateIsInFuture(date)) return null;
+  return date;
+}
+
+/// Picker initial date for already-born (never after today).
+DateTime onboardingBornDatePickerInitial(DateTime? selected, DateTime now) {
+  final today = onboardingDateAtMidnight(now);
+  if (selected == null) return today;
+  final picked = onboardingDateAtMidnight(selected);
+  if (picked.isAfter(today)) return today;
+  return selected;
 }
 
 bool onboardingShowsUnsureGenderPill(BabyStatus status) =>

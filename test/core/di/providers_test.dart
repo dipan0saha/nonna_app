@@ -48,15 +48,18 @@ void main() {
           authServiceProvider.overrideWithValue(mockAuthService),
           databaseServiceProvider.overrideWithValue(mockDatabaseService),
           cacheServiceProvider.overrideWithValue(mockCacheService),
-          localStorageServiceProvider
-              .overrideWithValue(mockLocalStorageService),
+          localStorageServiceProvider.overrideWithValue(
+            mockLocalStorageService,
+          ),
           storageServiceProvider.overrideWithValue(mockStorageService),
           realtimeServiceProvider.overrideWithValue(mockRealtimeService),
-          notificationServiceProvider
-              .overrideWithValue(mockNotificationService),
+          notificationServiceProvider.overrideWithValue(
+            mockNotificationService,
+          ),
           analyticsServiceProvider.overrideWithValue(mockAnalyticsService),
-          observabilityServiceProvider
-              .overrideWithValue(mockObservabilityService),
+          observabilityServiceProvider.overrideWithValue(
+            mockObservabilityService,
+          ),
         ],
       );
     });
@@ -90,12 +93,14 @@ void main() {
         expect(service, equals(mockCacheService));
       });
 
-      test('localStorageServiceProvider provides LocalStorageService instance',
-          () {
-        final service = container.read(localStorageServiceProvider);
-        expect(service, isA<LocalStorageService>());
-        expect(service, equals(mockLocalStorageService));
-      });
+      test(
+        'localStorageServiceProvider provides LocalStorageService instance',
+        () {
+          final service = container.read(localStorageServiceProvider);
+          expect(service, isA<LocalStorageService>());
+          expect(service, equals(mockLocalStorageService));
+        },
+      );
 
       test('storageServiceProvider provides StorageService instance', () {
         final service = container.read(storageServiceProvider);
@@ -109,12 +114,14 @@ void main() {
         expect(service, equals(mockRealtimeService));
       });
 
-      test('notificationServiceProvider provides NotificationService instance',
-          () {
-        final service = container.read(notificationServiceProvider);
-        expect(service, isA<NotificationService>());
-        expect(service, equals(mockNotificationService));
-      });
+      test(
+        'notificationServiceProvider provides NotificationService instance',
+        () {
+          final service = container.read(notificationServiceProvider);
+          expect(service, isA<NotificationService>());
+          expect(service, equals(mockNotificationService));
+        },
+      );
 
       test('analyticsServiceProvider provides AnalyticsService instance', () {
         final service = container.read(analyticsServiceProvider);
@@ -123,12 +130,13 @@ void main() {
       });
 
       test(
-          'observabilityServiceProvider provides ObservabilityService instance',
-          () {
-        final service = container.read(observabilityServiceProvider);
-        expect(service, isA<ObservabilityService>());
-        expect(service, equals(mockObservabilityService));
-      });
+        'observabilityServiceProvider provides ObservabilityService instance',
+        () {
+          final service = container.read(observabilityServiceProvider);
+          expect(service, isA<ObservabilityService>());
+          expect(service, equals(mockObservabilityService));
+        },
+      );
     });
 
     group('Singleton Behavior', () {

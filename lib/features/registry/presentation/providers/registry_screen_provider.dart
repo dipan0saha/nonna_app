@@ -30,20 +30,10 @@ import '../../../../core/utils/tile_loader.dart';
 /// Dependencies: DatabaseService, CacheService, RealtimeService, RegistryItem model
 
 /// Registry filter options
-enum RegistryFilter {
-  all,
-  highPriority,
-  purchased,
-  unpurchased,
-}
+enum RegistryFilter { all, highPriority, purchased, unpurchased }
 
 /// Registry sort options
-enum RegistrySort {
-  priorityHigh,
-  priorityLow,
-  dateNewest,
-  dateOldest,
-}
+enum RegistrySort { priorityHigh, priorityLow, dateNewest, dateOldest }
 
 /// Registry item with purchase status
 class RegistryItemWithStatus {
@@ -153,12 +143,14 @@ class RegistryScreenState {
         });
         break;
       case RegistrySort.dateNewest:
-        itemsToSort
-            .sort((a, b) => b.item.createdAt.compareTo(a.item.createdAt));
+        itemsToSort.sort(
+          (a, b) => b.item.createdAt.compareTo(a.item.createdAt),
+        );
         break;
       case RegistrySort.dateOldest:
-        itemsToSort
-            .sort((a, b) => a.item.createdAt.compareTo(b.item.createdAt));
+        itemsToSort.sort(
+          (a, b) => a.item.createdAt.compareTo(b.item.createdAt),
+        );
         break;
     }
 
@@ -212,9 +204,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
         forceRefresh: forceRefresh,
       ).then((tiles) {
         if (!ref.mounted) return;
-        state = state.copyWith(
-          tiles: _customizeRegistryTiles(tiles),
-        );
+        state = state.copyWith(tiles: _customizeRegistryTiles(tiles));
       });
 
       // Try to load from cache first
@@ -222,10 +212,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
         final cachedItems = await _loadFromCache(babyProfileId);
         if (!ref.mounted) return;
         if (cachedItems != null && cachedItems.isNotEmpty) {
-          state = state.copyWith(
-            items: cachedItems,
-            isLoading: false,
-          );
+          state = state.copyWith(items: cachedItems, isLoading: false);
 
           await _setupRealtimeSubscriptions(
             babyProfileId,
@@ -246,10 +233,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
       await _saveToCache(babyProfileId, itemsWithStatus);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        items: itemsWithStatus,
-        isLoading: false,
-      );
+      state = state.copyWith(items: itemsWithStatus, isLoading: false);
 
       // Setup real-time subscriptions
       await _setupRealtimeSubscriptions(
@@ -263,10 +247,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to load registry items: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -278,10 +259,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
       await _saveToCache(babyProfileId, itemsWithStatus);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        items: itemsWithStatus,
-        isLoading: false,
-      );
+      state = state.copyWith(items: itemsWithStatus, isLoading: false);
     } catch (e) {
       debugPrint('⚠️  Background registry sync failed: $e');
     }
@@ -374,12 +352,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
         .where((tile) => tile.componentName != 'RegistryHighlightsTile')
         .map((tile) {
       if (tile.componentName == 'RecentPurchasesTile') {
-        return tile.copyWith(
-          params: {
-            ...?tile.params,
-            'maxItems': 3,
-          },
-        );
+        return tile.copyWith(params: {...?tile.params, 'maxItems': 3});
       }
       return tile;
     }).toList();
@@ -466,8 +439,11 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
             .select(SupabaseTables.userProfiles)
             .inFilter('user_id', purchasedUserIds);
 
-        purchaserProfiles.addAll((profilesResponse as List)
-            .map((json) => User.fromJson(json as Map<String, dynamic>)));
+        purchaserProfiles.addAll(
+          (profilesResponse as List).map(
+            (json) => User.fromJson(json as Map<String, dynamic>),
+          ),
+        );
       } catch (e) {
         debugPrint('⚠️ Failed to fetch purchaser profiles: $e');
       }
@@ -528,7 +504,9 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
         // isPurchasedByCurrentUser recomputation.
         final purchasers = purchasersJson != null
             ? purchasersJson
-                .map((u) => User.fromJson(Map<String, dynamic>.from(u as Map)))
+                .map(
+                  (u) => User.fromJson(Map<String, dynamic>.from(u as Map)),
+                )
                 .toList()
             : <User>[];
 
@@ -561,15 +539,17 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = items
-          .map((itemWithStatus) => {
-                'item': itemWithStatus.item.toJson(),
-                'isPurchased': itemWithStatus.isPurchased,
-                'purchaseCount': itemWithStatus.purchaseCount,
-                'purchasers':
-                    itemWithStatus.purchasers.map((u) => u.toJson()).toList(),
-                'isPurchasedByCurrentUser':
-                    itemWithStatus.isPurchasedByCurrentUser,
-              })
+          .map(
+            (itemWithStatus) => {
+              'item': itemWithStatus.item.toJson(),
+              'isPurchased': itemWithStatus.isPurchased,
+              'purchaseCount': itemWithStatus.purchaseCount,
+              'purchasers':
+                  itemWithStatus.purchasers.map((u) => u.toJson()).toList(),
+              'isPurchasedByCurrentUser':
+                  itemWithStatus.isPurchasedByCurrentUser,
+            },
+          )
           .toList();
       await cacheService.put(
         cacheKey,
@@ -620,10 +600,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
         final purchasesStream = realtimeService.subscribe(
           table: SupabaseTables.registryPurchases,
           channelName: purchasesChannelName,
-          filter: {
-            'column': 'registry_item_id',
-            'value': itemIds,
-          },
+          filter: {'column': 'registry_item_id', 'value': itemIds},
         );
 
         _purchasesSubscriptionId = purchasesChannelName;
@@ -640,10 +617,7 @@ class RegistryScreenNotifier extends Notifier<RegistryScreenState> {
   }
 
   /// Handle items update
-  void _handleItemsUpdate(
-    Map<String, dynamic> payload,
-    String babyProfileId,
-  ) {
+  void _handleItemsUpdate(Map<String, dynamic> payload, String babyProfileId) {
     try {
       // Refresh items when registry items change
       refresh();

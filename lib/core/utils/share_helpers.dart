@@ -164,8 +164,11 @@ Sent from Nonna App
   }
 
   /// Format share content for social media
-  static String formatForSocial(String text, String link,
-      {List<String>? hashtags}) {
+  static String formatForSocial(
+    String text,
+    String link, {
+    List<String>? hashtags,
+  }) {
     final hashtagText = hashtags != null && hashtags.isNotEmpty
         ? ' ${hashtags.map((tag) => '#$tag').join(' ')}'
         : '';

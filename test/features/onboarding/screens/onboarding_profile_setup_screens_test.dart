@@ -55,10 +55,7 @@ Widget _wrap(
       ),
       profileProvider.overrideWith(_FakeProfileNotifier.new),
     ],
-    child: MaterialApp(
-      theme: AppTheme.lightTheme,
-      home: child,
-    ),
+    child: MaterialApp(theme: AppTheme.lightTheme, home: child),
   );
 }
 
@@ -84,15 +81,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Check your email'), findsOneWidget);
-      expect(find.byKey(const Key('onboarding_email_verify_resend')),
-          findsOneWidget);
+      expect(
+        find.byKey(const Key('onboarding_email_verify_resend')),
+        findsOneWidget,
+      );
       expect(find.text('Continue'), findsOneWidget);
     });
   });
 
   group('OnboardingCompleteProfileScreen', () {
-    testWidgets('shows name field, photo picker, and terms checkbox',
-        (tester) async {
+    testWidgets('shows name field, photo picker, and terms checkbox', (
+      tester,
+    ) async {
       final user = supabase.User(
         id: 'user-1',
         appMetadata: const {},

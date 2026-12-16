@@ -33,15 +33,19 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
 
       // Create a ProviderContainer with overrides
@@ -78,12 +82,14 @@ void main() {
 
         // Setup mock to delay response
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Start fetching
-        final fetchFuture =
-            notifier.fetchInvitations(babyProfileId: 'profile_1');
+        final fetchFuture = notifier.fetchInvitations(
+          babyProfileId: 'profile_1',
+        );
 
         // Verify loading state
         expect(container.read(invitesStatusProvider).isLoading, isTrue);
@@ -98,13 +104,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 
@@ -124,8 +133,9 @@ void main() {
         final notifier = container.read(invitesStatusProvider.notifier);
 
         // Setup cache to return data
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleInvitation.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleInvitation.toJson()]);
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 
@@ -160,17 +170,21 @@ void main() {
         final notifier = container.read(invitesStatusProvider.notifier);
 
         // Setup mocks
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleInvitation.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleInvitation.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.fetchInvitations(
           babyProfileId: 'profile_1',
@@ -187,26 +201,35 @@ void main() {
         final notifier = container.read(invitesStatusProvider.notifier);
 
         final invite1 = sampleInvitation.copyWith(
-            id: 'invite_1', status: InvitationStatus.pending);
+          id: 'invite_1',
+          status: InvitationStatus.pending,
+        );
         final invite2 = sampleInvitation.copyWith(
-            id: 'invite_2', status: InvitationStatus.accepted);
+          id: 'invite_2',
+          status: InvitationStatus.accepted,
+        );
         final invite3 = sampleInvitation.copyWith(
-            id: 'invite_3', status: InvitationStatus.pending);
+          id: 'invite_3',
+          status: InvitationStatus.pending,
+        );
 
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  invite1.toJson(),
-                  invite2.toJson(),
-                  invite3.toJson(),
-                ]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(mocks.database.select(any)).thenAnswer(
+          (_) => FakePostgrestBuilder([
+            invite1.toJson(),
+            invite2.toJson(),
+            invite3.toJson(),
+          ]),
+        );
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 
@@ -220,17 +243,21 @@ void main() {
       test('refreshes invitations with force refresh', () async {
         final notifier = container.read(invitesStatusProvider.notifier);
 
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleInvitation.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleInvitation.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.refresh(babyProfileId: 'profile_1');
 
@@ -249,13 +276,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 
@@ -271,8 +301,10 @@ void main() {
           pendingCount: currentState.pendingCount + 1,
         );
 
-        expect(container.read(invitesStatusProvider).invitations.length,
-            equals(initialCount + 1));
+        expect(
+          container.read(invitesStatusProvider).invitations.length,
+          equals(initialCount + 1),
+        );
 
         realtimeController.close();
       });
@@ -284,21 +316,25 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 
         expect(container.read(invitesStatusProvider).pendingCount, equals(1));
 
         // Simulate real-time UPDATE to accepted
-        final updatedInvitation =
-            sampleInvitation.copyWith(status: InvitationStatus.accepted);
+        final updatedInvitation = sampleInvitation.copyWith(
+          status: InvitationStatus.accepted,
+        );
         final currentState = container.read(invitesStatusProvider);
         container.read(invitesStatusProvider.notifier).state =
             currentState.copyWith(
@@ -308,8 +344,10 @@ void main() {
           pendingCount: 0,
         );
 
-        expect(container.read(invitesStatusProvider).invitations.first.status,
-            equals(InvitationStatus.accepted));
+        expect(
+          container.read(invitesStatusProvider).invitations.first.status,
+          equals(InvitationStatus.accepted),
+        );
         expect(container.read(invitesStatusProvider).pendingCount, equals(0));
 
         realtimeController.close();
@@ -332,13 +370,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleInvitation.toJson()]));
 
         await notifier.fetchInvitations(babyProfileId: 'profile_1');
 

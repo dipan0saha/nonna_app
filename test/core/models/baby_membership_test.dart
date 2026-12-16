@@ -83,9 +83,7 @@ void main() {
       });
 
       test('returns error for relationship label exceeding 50 characters', () {
-        final invalid = membership.copyWith(
-          relationshipLabel: 'a' * 51,
-        );
+        final invalid = membership.copyWith(relationshipLabel: 'a' * 51);
         expect(
           invalid.validate(),
           'Relationship label must be 50 characters or less',

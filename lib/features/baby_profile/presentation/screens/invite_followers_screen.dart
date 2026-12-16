@@ -67,10 +67,7 @@ class _InviteFollowersScreenState extends ConsumerState<InviteFollowersScreen> {
     try {
       final response = await ref
           .read(databaseServiceProvider)
-          .select(
-            SupabaseTables.babyProfiles,
-            columns: SupabaseTables.name,
-          )
+          .select(SupabaseTables.babyProfiles, columns: SupabaseTables.name)
           .eq(SupabaseTables.id, widget.babyProfileId)
           .maybeSingle();
 

@@ -10,11 +10,8 @@ import 'package:nonna_app/core/models/event.dart';
 ///
 /// **Functional Requirements**: Section 3.6.4 - Additional Feature Screens
 class EventEditScreen extends ConsumerStatefulWidget {
-  const EventEditScreen({
-    super.key,
-    this.event,
-    this.eventId,
-  }) : assert(
+  const EventEditScreen({super.key, this.event, this.eventId})
+      : assert(
           event != null || eventId != null,
           'Either event or eventId must be supplied',
         );
@@ -54,8 +51,9 @@ class _EventEditScreenState extends ConsumerState<EventEditScreen> {
   void _initializeWithEvent(Event event) {
     _resolvedEvent = event;
     _titleController = TextEditingController(text: event.title);
-    _descriptionController =
-        TextEditingController(text: event.description ?? '');
+    _descriptionController = TextEditingController(
+      text: event.description ?? '',
+    );
     _locationController = TextEditingController(text: event.location ?? '');
     _startsAt = event.startsAt;
     _endsAt = event.endsAt;
@@ -208,7 +206,8 @@ class _EventEditScreenState extends ConsumerState<EventEditScreen> {
     }
     if (_resolveError != null) {
       return Scaffold(
-          body: Center(child: Text('Failed to load event: $_resolveError')));
+        body: Center(child: Text('Failed to load event: $_resolveError')),
+      );
     }
     final dateFormat = DateFormat('EEE, MMM d, yyyy \u2013 h:mm a');
 

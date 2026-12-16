@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/baby_profile.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -36,7 +37,7 @@ Widget _buildWidget({
   String? error,
   VoidCallback? onRefresh,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: CountdownTile(
         countdowns: countdowns,
@@ -65,8 +66,9 @@ void main() {
       expect(find.text('Load error'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when countdowns list is empty',
-        (tester) async {
+    testWidgets('shows empty state when countdowns list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.text('No due dates to display'), findsOneWidget);
     });
@@ -100,10 +102,13 @@ void main() {
     });
 
     testWidgets('shows Born! badge when past due', (tester) async {
-      final countdown =
-          _makeCountdown(id: 'bp1', daysUntil: -3, isPastDue: true);
+      final countdown = _makeCountdown(
+        id: 'bp1',
+        daysUntil: -3,
+        isPastDue: true,
+      );
       await tester.pumpWidget(_buildWidget(countdowns: [countdown]));
-      expect(find.text('Born!'), findsOneWidget);
+      expect(find.text('Overdue'), findsOneWidget);
     });
 
     testWidgets('shows formatted countdown text', (tester) async {

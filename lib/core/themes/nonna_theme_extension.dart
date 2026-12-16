@@ -82,7 +82,9 @@ class NonnaThemeExtension extends ThemeExtension<NonnaThemeExtension> {
 
   @override
   NonnaThemeExtension lerp(
-      ThemeExtension<NonnaThemeExtension>? other, double t) {
+    ThemeExtension<NonnaThemeExtension>? other,
+    double t,
+  ) {
     if (other is! NonnaThemeExtension) return this;
     return NonnaThemeExtension(
       sage: Color.lerp(sage, other.sage, t)!,
@@ -93,7 +95,10 @@ class NonnaThemeExtension extends ThemeExtension<NonnaThemeExtension> {
       peachTint: Color.lerp(peachTint, other.peachTint, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       primaryButtonForeground: Color.lerp(
-          primaryButtonForeground, other.primaryButtonForeground, t)!,
+        primaryButtonForeground,
+        other.primaryButtonForeground,
+        t,
+      )!,
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       info: Color.lerp(info, other.info, t)!,

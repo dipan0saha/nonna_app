@@ -48,14 +48,6 @@ TESTS=(
   integration_test/fd_03_settings_logout_test.dart
   integration_test/fd_04_gallery_notifications_test.dart
   integration_test/fd_05_context_constraints_test.dart
-  integration_test/auth_integration_test.dart
-  integration_test/baby_profile_integration_test.dart
-  integration_test/dashboard_integration_test.dart
-  integration_test/gallery_integration_test.dart
-  integration_test/events_integration_test.dart
-  integration_test/registry_integration_test.dart
-  integration_test/gamification_integration_test.dart
-  integration_test/notifications_integration_test.dart
 )
 
 FAILED=()

@@ -137,16 +137,14 @@ void main() {
 
       test('retries on retryable error and succeeds', () async {
         var attempts = 0;
-        final result = await authInterceptor.executeWithRetry<String>(
-          () async {
-            attempts++;
-            if (attempts < 2) {
-              // PostgrestException with 'timeout' in the message IS retryable
-              throw PostgrestException(message: 'Request timeout', code: '500');
-            }
-            return 'success';
-          },
-        );
+        final result = await authInterceptor.executeWithRetry<String>(() async {
+          attempts++;
+          if (attempts < 2) {
+            // PostgrestException with 'timeout' in the message IS retryable
+            throw PostgrestException(message: 'Request timeout', code: '500');
+          }
+          return 'success';
+        });
 
         expect(result, 'success');
         expect(attempts, 2);

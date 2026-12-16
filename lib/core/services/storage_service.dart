@@ -22,10 +22,8 @@ class StorageService {
   final ImagePicker _picker = ImagePicker();
   late final AuthInterceptor _authInterceptor;
 
-  StorageService({
-    SupabaseClient? supabase,
-    AnalyticsService? analytics,
-  })  : _supabase = supabase ?? Supabase.instance.client,
+  StorageService({SupabaseClient? supabase, AnalyticsService? analytics})
+      : _supabase = supabase ?? Supabase.instance.client,
         _analytics = analytics ?? AnalyticsService.instance {
     _authInterceptor = AuthInterceptor(_supabase);
   }
@@ -182,10 +180,7 @@ class StorageService {
       await _supabase.storage.from(bucket).uploadBinary(
             storageKey,
             fileBytes,
-            fileOptions: FileOptions(
-              contentType: contentType,
-              upsert: false,
-            ),
+            fileOptions: FileOptions(contentType: contentType, upsert: false),
           );
 
       // Get public URL
@@ -485,10 +480,7 @@ class StorageService {
             ),
           );
 
-      return {
-        'photo_path': photoPath,
-        'thumbnail_path': thumbnailPath,
-      };
+      return {'photo_path': photoPath, 'thumbnail_path': thumbnailPath};
     } catch (e) {
       debugPrint('Error uploading photo with thumbnail: $e');
       rethrow;
@@ -552,7 +544,8 @@ class StorageService {
     final fileSize = await file.length();
     if (fileSize > PerformanceLimits.maxImageSizeBytes) {
       throw Exception(
-          'File size exceeds ${PerformanceLimits.maxImageSizeBytes ~/ (1024 * 1024)}MB limit');
+        'File size exceeds ${PerformanceLimits.maxImageSizeBytes ~/ (1024 * 1024)}MB limit',
+      );
     }
 
     // Check file extension

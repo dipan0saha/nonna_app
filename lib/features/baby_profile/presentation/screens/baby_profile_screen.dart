@@ -39,7 +39,9 @@ class _BabyProfileScreenState extends ConsumerState<BabyProfileScreen> {
   }
 
   Future<void> _removeFollower(
-      String babyProfileId, String membershipId) async {
+    String babyProfileId,
+    String membershipId,
+  ) async {
     await ref.read(babyProfileProvider.notifier).removeFollower(
           babyProfileId: babyProfileId,
           membershipId: membershipId,
@@ -119,9 +121,9 @@ class _BabyProfileScreenState extends ConsumerState<BabyProfileScreen> {
             AppSpacing.verticalGapL,
             Text(
               'Followers',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             AppSpacing.verticalGapS,
             ...state.followers.map(
@@ -130,7 +132,8 @@ class _BabyProfileScreenState extends ConsumerState<BabyProfileScreen> {
                 onRemove: () {
                   if (m.id == null) {
                     debugPrint(
-                        '⚠️  BabyMembership.id is null for userId=${m.userId}; falling back to userId as membershipId');
+                      '⚠️  BabyMembership.id is null for userId=${m.userId}; falling back to userId as membershipId',
+                    );
                   }
                   _removeFollower(widget.babyProfileId, m.id ?? m.userId);
                 },

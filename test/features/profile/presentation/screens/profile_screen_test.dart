@@ -52,19 +52,13 @@ UserStats _makeStats() => const UserStats(
       commentsAddedCount: 2,
     );
 
-Widget _buildScreen(
-  ProfileState state, {
-  VoidCallback? onEditTap,
-}) {
+Widget _buildScreen(ProfileState state, {VoidCallback? onEditTap}) {
   return ProviderScope(
     overrides: [
       profileProvider.overrideWith(() => _FakeProfileNotifier(state)),
     ],
     child: MaterialApp(
-      home: ProfileScreen(
-        userId: 'user-1',
-        onEditTap: onEditTap,
-      ),
+      home: ProfileScreen(userId: 'user-1', onEditTap: onEditTap),
     ),
   );
 }
@@ -80,10 +74,12 @@ void main() {
       expect(find.byKey(const Key('profile_screen')), findsOneWidget);
     });
 
-    testWidgets('shows loading indicator when isLoading is true',
-        (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(const ProfileState(isLoading: true)));
+    testWidgets('shows loading indicator when isLoading is true', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildScreen(const ProfileState(isLoading: true)),
+      );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
@@ -95,44 +91,35 @@ void main() {
     });
 
     testWidgets('shows displayName when profile is loaded', (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(ProfileState(profile: _makeUser())),
-      );
+      await tester.pumpWidget(_buildScreen(ProfileState(profile: _makeUser())));
       expect(find.text('Test User'), findsWidgets);
     });
 
     testWidgets('shows stats section when stats are available', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          ProfileState(profile: _makeUser(), stats: _makeStats()),
-        ),
+        _buildScreen(ProfileState(profile: _makeUser(), stats: _makeStats())),
       );
       expect(find.text('Events Attended'), findsOneWidget);
     });
 
     testWidgets("shows 'Edit Profile' settings item", (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(ProfileState(profile: _makeUser())),
-      );
+      await tester.pumpWidget(_buildScreen(ProfileState(profile: _makeUser())));
       expect(find.text('Edit Profile'), findsOneWidget);
     });
 
     testWidgets("shows 'Settings' settings item", (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(ProfileState(profile: _makeUser())),
-      );
+      await tester.pumpWidget(_buildScreen(ProfileState(profile: _makeUser())));
       expect(find.text('Settings'), findsOneWidget);
     });
 
     testWidgets("shows 'Logout' settings item", (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(ProfileState(profile: _makeUser())),
-      );
+      await tester.pumpWidget(_buildScreen(ProfileState(profile: _makeUser())));
       expect(find.text('Logout'), findsOneWidget);
     });
 
-    testWidgets("tapping 'Edit Profile' triggers onEditTap callback",
-        (tester) async {
+    testWidgets("tapping 'Edit Profile' triggers onEditTap callback", (
+      tester,
+    ) async {
       bool tapped = false;
       await tester.pumpWidget(
         _buildScreen(

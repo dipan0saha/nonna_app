@@ -10,11 +10,7 @@ class AppException implements Exception {
   final Object? originalException;
   final StackTrace? stackTrace;
 
-  AppException(
-    this.message, {
-    this.originalException,
-    this.stackTrace,
-  });
+  AppException(this.message, {this.originalException, this.stackTrace});
 
   @override
   String toString() => message;

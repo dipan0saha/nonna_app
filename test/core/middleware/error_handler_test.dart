@@ -249,10 +249,7 @@ void main() {
       });
 
       test('classifies not found PostgrestException as notFoundError', () {
-        final error = PostgrestException(
-          message: 'No rows',
-          code: 'PGRST116',
-        );
+        final error = PostgrestException(message: 'No rows', code: 'PGRST116');
         final classification = ErrorHandler.classifyError(error);
 
         expect(classification, ErrorHandler.notFoundError);
@@ -293,10 +290,7 @@ void main() {
     group('reportWithContext', () {
       test('reports error with context', () {
         final error = Exception('Test error');
-        final context = {
-          'user_id': 'user-123',
-          'operation': 'create_event',
-        };
+        final context = {'user_id': 'user-123', 'operation': 'create_event'};
 
         expect(
           () => ErrorHandler.reportWithContext(error, context),

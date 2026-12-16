@@ -50,10 +50,7 @@ void main() {
 
     group('dispose', () {
       test('completes without errors', () async {
-        await expectLater(
-          realtimeService.dispose(),
-          completes,
-        );
+        await expectLater(realtimeService.dispose(), completes);
       });
     });
   });

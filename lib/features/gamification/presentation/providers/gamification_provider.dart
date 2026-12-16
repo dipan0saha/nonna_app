@@ -111,9 +111,9 @@ class GamificationNotifier extends Notifier<GamificationState> {
 
     final componentNames =
         filteredTiles.map((t) => t.componentName).whereType<String>().toSet();
-    final missing = _defaultTiles(role)
-        .where((t) => !componentNames.contains(t.componentName))
-        .toList();
+    final missing = _defaultTiles(
+      role,
+    ).where((t) => !componentNames.contains(t.componentName)).toList();
 
     final merged = [...filteredTiles, ...missing]
       ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));

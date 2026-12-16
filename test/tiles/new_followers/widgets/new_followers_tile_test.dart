@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/enums/user_role.dart';
 import 'package:nonna_app/core/models/baby_membership.dart';
@@ -31,7 +32,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: NewFollowersTile(
         followers: followers,
@@ -63,8 +64,9 @@ void main() {
       expect(find.text('Could not load'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when followers list is empty',
-        (tester) async {
+    testWidgets('shows empty state when followers list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.text('No new followers recently'), findsOneWidget);
     });
@@ -74,8 +76,9 @@ void main() {
       expect(find.text('New Followers'), findsOneWidget);
     });
 
-    testWidgets('shows follower rows when followers are provided',
-        (tester) async {
+    testWidgets('shows follower rows when followers are provided', (
+      tester,
+    ) async {
       final followers = [
         _makeFollower(userId: 'u1'),
         _makeFollower(userId: 'u2'),
@@ -103,11 +106,14 @@ void main() {
       expect(find.byKey(const Key('removed_badge_u1')), findsOneWidget);
     });
 
-    testWidgets('shows active count badge when activeCount > 0',
-        (tester) async {
+    testWidgets('shows active count badge when activeCount > 0', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(activeCount: 3));
       expect(
-          find.byKey(const Key('new_followers_count_badge')), findsOneWidget);
+        find.byKey(const Key('new_followers_count_badge')),
+        findsOneWidget,
+      );
       expect(find.text('3'), findsOneWidget);
     });
 
@@ -117,8 +123,10 @@ void main() {
     });
 
     testWidgets('shows relationship label when present', (tester) async {
-      final follower =
-          _makeFollower(userId: 'u1', relationshipLabel: 'Aunt Mary');
+      final follower = _makeFollower(
+        userId: 'u1',
+        relationshipLabel: 'Aunt Mary',
+      );
       await tester.pumpWidget(_buildWidget(followers: [follower]));
       expect(find.text('Aunt Mary'), findsOneWidget);
     });
@@ -127,17 +135,15 @@ void main() {
       BabyMembership? tapped;
       final follower = _makeFollower(userId: 'u1');
       await tester.pumpWidget(
-        _buildWidget(
-          followers: [follower],
-          onFollowerTap: (f) => tapped = f,
-        ),
+        _buildWidget(followers: [follower], onFollowerTap: (f) => tapped = f),
       );
       await tester.tap(find.byKey(const Key('follower_u1')));
       expect(tapped, equals(follower));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(find.byKey(const Key('new_followers_view_all')), findsOneWidget);
     });

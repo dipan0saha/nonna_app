@@ -12,6 +12,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/recent_photos/models/photo_with_squish_count.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 export 'package:nonna_app/tiles/recent_photos/models/photo_with_squish_count.dart';
 
@@ -40,7 +41,7 @@ class RecentPhotosTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('recent_photos_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -114,12 +115,7 @@ class RecentPhotosTile extends StatelessWidget {
       mainAxisSpacing: AppSpacing.xs,
       crossAxisSpacing: AppSpacing.xs,
       children: displayPhotos
-          .map(
-            (item) => _PhotoItem(
-              item: item,
-              onTap: onPhotoTap,
-            ),
-          )
+          .map((item) => _PhotoItem(item: item, onTap: onPhotoTap))
           .toList(),
     );
   }
@@ -135,7 +131,7 @@ class _PhotoItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final photo = item.photo;
 
-    return InkWell(
+    final tile = InkWell(
       key: Key('photo_item_${photo.id}'),
       onTap: onTap != null ? () => onTap!(photo) : null,
       borderRadius: BorderRadius.circular(AppSpacing.xs),
@@ -150,9 +146,7 @@ class _PhotoItem extends StatelessWidget {
                 fit: BoxFit.cover,
                 placeholder: (context, url) => Container(
                   color: context.nonnaTheme.sageTint,
-                  child: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: const Center(child: CircularProgressIndicator()),
                 ),
                 errorWidget: (context, url, error) => Container(
                   color: context.nonnaTheme.sageTint,
@@ -186,10 +180,7 @@ class _PhotoItem extends StatelessWidget {
               right: AppSpacing.xs / 2,
               child: Container(
                 key: Key('squish_count_${photo.id}'),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: Colors.black54,
                   borderRadius: BorderRadius.circular(AppSpacing.xs),
@@ -207,10 +198,7 @@ class _PhotoItem extends StatelessWidget {
                     const SizedBox(width: 3),
                     Text(
                       '${item.squishCount}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Colors.white,
-                      ),
+                      style: const TextStyle(fontSize: 11, color: Colors.white),
                     ),
                   ],
                 ),
@@ -219,5 +207,8 @@ class _PhotoItem extends StatelessWidget {
         ],
       ),
     );
+
+    if (photo.caption == null) return tile;
+    return Semantics(label: photo.caption, child: tile);
   }
 }

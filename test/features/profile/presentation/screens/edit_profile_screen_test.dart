@@ -44,19 +44,13 @@ User _makeUser({String displayName = 'Alice'}) {
   );
 }
 
-Widget _buildScreen(
-  ProfileState state, {
-  VoidCallback? onCancelled,
-}) {
+Widget _buildScreen(ProfileState state, {VoidCallback? onCancelled}) {
   return ProviderScope(
     overrides: [
       profileProvider.overrideWith(() => _FakeProfileNotifier(state)),
     ],
     child: MaterialApp(
-      home: EditProfileScreen(
-        userId: 'user-1',
-        onCancelled: onCancelled,
-      ),
+      home: EditProfileScreen(userId: 'user-1', onCancelled: onCancelled),
     ),
   );
 }
@@ -67,8 +61,9 @@ Widget _buildScreen(
 
 void main() {
   group('EditProfileScreen', () {
-    testWidgets("renders Scaffold with key 'edit_profile_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'edit_profile_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const ProfileState()));
       expect(find.byKey(const Key('edit_profile_screen')), findsOneWidget);
     });
@@ -76,7 +71,9 @@ void main() {
     testWidgets("shows 'Display Name' text field", (tester) async {
       await tester.pumpWidget(_buildScreen(const ProfileState()));
       expect(
-          find.widgetWithText(TextFormField, 'Display Name'), findsOneWidget);
+        find.widgetWithText(TextFormField, 'Display Name'),
+        findsOneWidget,
+      );
     });
 
     testWidgets("shows 'Enable Biometric Login' switch", (tester) async {
@@ -95,12 +92,11 @@ void main() {
       expect(find.widgetWithText(OutlinedButton, 'Cancel'), findsOneWidget);
     });
 
-    testWidgets('Save button is disabled when isSaving is true',
-        (tester) async {
+    testWidgets('Save button is disabled when isSaving is true', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const ProfileState(isSaving: true)));
-      final button = tester.widget<ElevatedButton>(
-        find.byType(ElevatedButton),
-      );
+      final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
       expect(button.onPressed, isNull);
     });
 
@@ -115,10 +111,7 @@ void main() {
     testWidgets('tapping Cancel calls onCancelled', (tester) async {
       bool cancelled = false;
       await tester.pumpWidget(
-        _buildScreen(
-          const ProfileState(),
-          onCancelled: () => cancelled = true,
-        ),
+        _buildScreen(const ProfileState(), onCancelled: () => cancelled = true),
       );
       await tester.tap(find.widgetWithText(OutlinedButton, 'Cancel'));
       await tester.pump();

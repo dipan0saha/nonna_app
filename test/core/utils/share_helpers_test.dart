@@ -23,8 +23,10 @@ void main() {
       });
 
       test('generateRegistryItemLink creates correct URL', () {
-        final link =
-            ShareHelpers.generateRegistryItemLink('profile123', 'item999');
+        final link = ShareHelpers.generateRegistryItemLink(
+          'profile123',
+          'item999',
+        );
         expect(link, 'https://nonna.app/profile/profile123/registry/item999');
       });
 
@@ -47,8 +49,10 @@ void main() {
 
       test('generateEventShareText creates correct text', () {
         final eventDate = DateTime(2024, 12, 25, 10, 0);
-        final text =
-            ShareHelpers.generateEventShareText('Birthday Party', eventDate);
+        final text = ShareHelpers.generateEventShareText(
+          'Birthday Party',
+          eventDate,
+        );
         expect(text, contains('You\'re invited to Birthday Party'));
         expect(text, contains('2024-12-25'));
         expect(text, contains('🎉'));
@@ -68,10 +72,7 @@ void main() {
       });
 
       test('generatePhotoShareText handles empty caption', () {
-        final text = ShareHelpers.generatePhotoShareText(
-          'Emma',
-          caption: '',
-        );
+        final text = ShareHelpers.generatePhotoShareText('Emma', caption: '');
         expect(text, 'Check out this photo of Emma on Nonna! 📸');
       });
 
@@ -81,10 +82,14 @@ void main() {
       });
 
       test('generateInvitationText creates correct text', () {
-        final text =
-            ShareHelpers.generateInvitationText('Emma', 'Grandma Rose');
-        expect(text,
-            'Grandma Rose has invited you to follow Emma\'s journey on Nonna! 👶');
+        final text = ShareHelpers.generateInvitationText(
+          'Emma',
+          'Grandma Rose',
+        );
+        expect(
+          text,
+          'Grandma Rose has invited you to follow Emma\'s journey on Nonna! 👶',
+        );
       });
 
       test('share text handles names with special characters', () {
@@ -250,8 +255,9 @@ void main() {
 
     group('URL Helpers', () {
       test('parseDeepLink extracts profile ID', () {
-        final params =
-            ShareHelpers.parseDeepLink('https://nonna.app/profile/profile123');
+        final params = ShareHelpers.parseDeepLink(
+          'https://nonna.app/profile/profile123',
+        );
 
         expect(params, isNotNull);
         expect(params!['profileId'], 'profile123');
@@ -280,8 +286,9 @@ void main() {
       });
 
       test('parseDeepLink extracts invitation code', () {
-        final params =
-            ShareHelpers.parseDeepLink('https://nonna.app/invite/ABC123XYZ');
+        final params = ShareHelpers.parseDeepLink(
+          'https://nonna.app/invite/ABC123XYZ',
+        );
 
         expect(params, isNotNull);
         expect(params!['invitationCode'], 'ABC123XYZ');
@@ -342,10 +349,8 @@ void main() {
 
       test('trackInvitationSent does not throw', () {
         expect(
-          () => ShareHelpers.trackInvitationSent(
-            profileId: '123',
-            method: 'sms',
-          ),
+          () =>
+              ShareHelpers.trackInvitationSent(profileId: '123', method: 'sms'),
           returnsNormally,
         );
       });
@@ -362,9 +367,13 @@ void main() {
     group('Edge Cases', () {
       test('handles empty strings', () {
         expect(
-            ShareHelpers.generateProfileLink(''), 'https://nonna.app/profile/');
+          ShareHelpers.generateProfileLink(''),
+          'https://nonna.app/profile/',
+        );
         expect(
-            ShareHelpers.generateProfileShareText(''), contains('\'s profile'));
+          ShareHelpers.generateProfileShareText(''),
+          contains('\'s profile'),
+        );
       });
 
       test('handles very long names', () {
@@ -426,8 +435,10 @@ void main() {
       test('complete event invitation flow', () {
         final eventDate = DateTime(2024, 12, 25);
         final link = ShareHelpers.generateEventLink('baby123', 'event456');
-        final text =
-            ShareHelpers.generateEventShareText('Baby Shower', eventDate);
+        final text = ShareHelpers.generateEventShareText(
+          'Baby Shower',
+          eventDate,
+        );
         final subject = ShareHelpers.generateEventSubject('Baby Shower');
 
         final email = ShareHelpers.formatForEmail(

@@ -31,12 +31,15 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(SupabaseTables.registryItems))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.database.select(SupabaseTables.registryPurchases))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(SupabaseTables.registryItems),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.database.select(SupabaseTables.registryPurchases),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
 
       // Setup dummy values for Mockito null-safety
 
@@ -68,13 +71,15 @@ void main() {
       test('sets loading state while fetching', () async {
         // Setup mock to delay response
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Start fetching
         final notifier = container.read(registryHighlightsProvider.notifier);
-        final fetchFuture =
-            notifier.fetchHighlights(babyProfileId: 'profile_1');
+        final fetchFuture = notifier.fetchHighlights(
+          babyProfileId: 'profile_1',
+        );
 
         // Verify loading state
         expect(container.read(registryHighlightsProvider).isLoading, isTrue);
@@ -85,10 +90,12 @@ void main() {
       test('fetches items from database when cache is empty', () async {
         // Setup mocks
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
-        when(mocks.database.select(SupabaseTables.registryPurchases))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryPurchases),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');
@@ -125,8 +132,9 @@ void main() {
       test('handles errors gracefully', () async {
         // Setup mock to throw error
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenThrow(Exception('Database error'));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenThrow(Exception('Database error'));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');
@@ -146,10 +154,12 @@ void main() {
           'purchases': [],
         };
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
-        when(mocks.database.select(SupabaseTables.registryPurchases))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryPurchases),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(
@@ -158,23 +168,27 @@ void main() {
         );
 
         // Verify database was called despite cache
-        verify(mocks.database.select(SupabaseTables.registryItems))
-            .called(greaterThanOrEqualTo(1));
+        verify(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).called(greaterThanOrEqualTo(1));
       });
 
       test('saves fetched items to cache', () async {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
-        when(mocks.database.select(SupabaseTables.registryPurchases))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryPurchases),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');
 
         // Verify cache put was called
-        verify(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
       });
 
       test('sorts items by priority (highest first)', () async {
@@ -183,14 +197,16 @@ void main() {
         final item3 = sampleItem.copyWith(id: 'item_3', priority: 1);
 
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  item2.toJson(),
-                  item1.toJson(),
-                  item3.toJson(),
-                ]));
-        when(mocks.database.select(SupabaseTables.registryPurchases))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(mocks.database.select(SupabaseTables.registryItems)).thenAnswer(
+          (_) => FakePostgrestBuilder([
+            item2.toJson(),
+            item1.toJson(),
+            item3.toJson(),
+          ]),
+        );
+        when(
+          mocks.database.select(SupabaseTables.registryPurchases),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');
@@ -211,25 +227,29 @@ void main() {
           'purchases': [],
         };
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
-        when(mocks.database.select(SupabaseTables.registryPurchases))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryPurchases),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.refresh(babyProfileId: 'profile_1');
 
         // Verify database was called (bypassing cache)
-        verify(mocks.database.select(SupabaseTables.registryItems))
-            .called(greaterThanOrEqualTo(1));
+        verify(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).called(greaterThanOrEqualTo(1));
       });
     });
 
     group('Purchase Status', () {
       test('tracks purchase status correctly', () async {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');
@@ -241,8 +261,9 @@ void main() {
 
       test('filters unpurchased items only', () async {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.registryItems))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.registryItems),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleItem.toJson()]));
 
         final notifier = container.read(registryHighlightsProvider.notifier);
         await notifier.fetchHighlights(babyProfileId: 'profile_1');

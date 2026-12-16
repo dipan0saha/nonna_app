@@ -56,9 +56,9 @@ class _FollowersManagementScreenState
     if (!mounted) return;
 
     if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invitation revoked')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Invitation revoked')));
     }
   }
 
@@ -147,25 +147,25 @@ class _FollowersManagementScreenState
         if (pendingInvitations.isNotEmpty) ...[
           Text(
             'Pending Invitations',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           AppSpacing.verticalGapS,
           ...pendingInvitations.map(
             (invitation) => ListTile(
               key: Key('pending_invitation_${invitation.id}'),
               contentPadding: EdgeInsets.zero,
-              leading: const CircleAvatar(
-                child: Icon(Icons.mail_outline),
-              ),
+              leading: const CircleAvatar(child: Icon(Icons.mail_outline)),
               title: Text(invitation.inviteeEmail),
               subtitle: Text(
                 'Sent ${invitation.createdAt.toLocal().toString().split('.').first}',
               ),
               trailing: IconButton(
-                icon: Icon(Icons.cancel_outlined,
-                    color: Theme.of(context).colorScheme.error),
+                icon: Icon(
+                  Icons.cancel_outlined,
+                  color: Theme.of(context).colorScheme.error,
+                ),
                 tooltip: 'Revoke invitation',
                 onPressed: () => _revokeInvitation(invitation.id),
               ),
@@ -176,9 +176,9 @@ class _FollowersManagementScreenState
         if (followers.isNotEmpty) ...[
           Text(
             'Followers',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           AppSpacing.verticalGapS,
           ...followers.asMap().entries.map((entry) {
@@ -190,7 +190,8 @@ class _FollowersManagementScreenState
               onRemove: () {
                 if (membership.id == null) {
                   debugPrint(
-                      '⚠️  BabyMembership.id is null for userId=${membership.userId}; falling back to userId as membershipId');
+                    '⚠️  BabyMembership.id is null for userId=${membership.userId}; falling back to userId as membershipId',
+                  );
                 }
                 _removeFollower(membership.id ?? membership.userId);
               },

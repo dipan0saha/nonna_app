@@ -52,24 +52,20 @@ class _FakeOwnerNotifier extends AuthNotifier {
       );
 }
 
-Widget _buildScreen(
-  Event event, {
-  AuthNotifier Function()? authOverride,
-}) {
+Widget _buildScreen(Event event, {AuthNotifier Function()? authOverride}) {
   return ProviderScope(
     overrides: [
       authProvider.overrideWith(authOverride ?? _FakeUnauthNotifier.new),
     ],
-    child: MaterialApp(
-      home: EventDetailScreen(event: event),
-    ),
+    child: MaterialApp(home: EventDetailScreen(event: event)),
   );
 }
 
 void main() {
   group('EventDetailScreen', () {
-    testWidgets("renders Scaffold with key 'event_detail_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'event_detail_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(_makeEvent()));
       await tester.pump();
       expect(find.byKey(const Key('event_detail_screen')), findsOneWidget);
@@ -83,15 +79,17 @@ void main() {
     });
 
     testWidgets('shows description when provided', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(_makeEvent(description: 'Bring gifts!')));
+      await tester.pumpWidget(
+        _buildScreen(_makeEvent(description: 'Bring gifts!')),
+      );
       await tester.pump();
       expect(find.byKey(const Key('event_description_text')), findsOneWidget);
     });
 
     testWidgets('shows location row when location is set', (tester) async {
-      await tester
-          .pumpWidget(_buildScreen(_makeEvent(location: 'Central Park')));
+      await tester.pumpWidget(
+        _buildScreen(_makeEvent(location: 'Central Park')),
+      );
       await tester.pump();
       expect(find.byKey(const Key('event_location_row')), findsOneWidget);
     });

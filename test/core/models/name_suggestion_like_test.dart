@@ -68,9 +68,7 @@ void main() {
 
     group('copyWith', () {
       test('creates a copy with updated fields', () {
-        final copy = like.copyWith(
-          userId: 'user-456',
-        );
+        final copy = like.copyWith(userId: 'user-456');
 
         expect(copy.id, like.id);
         expect(copy.userId, 'user-456');

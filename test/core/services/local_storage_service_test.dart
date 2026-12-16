@@ -19,10 +19,7 @@ void main() {
 
     group('isOnboardingCompleted', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.isOnboardingCompleted,
-          throwsStateError,
-        );
+        expect(() => localStorage.isOnboardingCompleted, throwsStateError);
       });
     });
 
@@ -37,10 +34,7 @@ void main() {
 
     group('themeMode', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.themeMode,
-          throwsStateError,
-        );
+        expect(() => localStorage.themeMode, throwsStateError);
       });
     });
 
@@ -55,10 +49,7 @@ void main() {
 
     group('languageCode', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.languageCode,
-          throwsStateError,
-        );
+        expect(() => localStorage.languageCode, throwsStateError);
       });
     });
 
@@ -73,10 +64,7 @@ void main() {
 
     group('isAnalyticsEnabled', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.isAnalyticsEnabled,
-          throwsStateError,
-        );
+        expect(() => localStorage.isAnalyticsEnabled, throwsStateError);
       });
     });
 
@@ -91,10 +79,7 @@ void main() {
 
     group('isNotificationsEnabled', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.isNotificationsEnabled,
-          throwsStateError,
-        );
+        expect(() => localStorage.isNotificationsEnabled, throwsStateError);
       });
     });
 
@@ -109,10 +94,7 @@ void main() {
 
     group('selectedBabyProfileId', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.selectedBabyProfileId,
-          throwsStateError,
-        );
+        expect(() => localStorage.selectedBabyProfileId, throwsStateError);
       });
     });
 
@@ -127,10 +109,7 @@ void main() {
 
     group('isBiometricEnabled', () {
       test('throws StateError when not initialized', () {
-        expect(
-          () => localStorage.isBiometricEnabled,
-          throwsStateError,
-        );
+        expect(() => localStorage.isBiometricEnabled, throwsStateError);
       });
     });
 
@@ -152,7 +131,9 @@ void main() {
         await service.setString(OnboardingStorageKeys.path, 'owner');
         await service.setString(OnboardingStorageKeys.step, 'signup');
         await service.setString(
-            OnboardingStorageKeys.pendingInviteToken, 'tok');
+          OnboardingStorageKeys.pendingInviteToken,
+          'tok',
+        );
         await service.setBool(OnboardingStorageKeys.usedOAuth, true);
         await service.setOnboardingCompleted(false);
         await service.setString('theme_mode', 'dark');

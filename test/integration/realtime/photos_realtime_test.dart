@@ -29,21 +29,27 @@ void main() {
     });
 
     group('Subscription Lifecycle', () {
-      test('should successfully subscribe to photos table', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should successfully subscribe to photos table',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'test-photos-channel',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'test-photos-channel',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-        expect(realtimeService.activeChannelNames,
-            contains('test-photos-channel'));
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+          expect(
+            realtimeService.activeChannelNames,
+            contains('test-photos-channel'),
+          );
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should filter photos by baby_profile_id', () async {
         addTearDown(() async {
@@ -55,59 +61,63 @@ void main() {
         final stream = realtimeService.subscribe(
           table: 'photos',
           channelName: 'test-photos-baby-filter',
-          filter: {
-            'column': 'baby_profile_id',
-            'value': testBabyProfileId,
-          },
+          filter: {'column': 'baby_profile_id', 'value': testBabyProfileId},
         );
 
         expect(stream, isNotNull);
         expect(realtimeService.activeChannelsCount, 1);
       }, timeout: Timeout(testTimeout));
 
-      test('should handle multiple simultaneous subscriptions', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should handle multiple simultaneous subscriptions',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream1 = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'photos-channel-1',
-        );
+          final stream1 = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'photos-channel-1',
+          );
 
-        final stream2 = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'photos-channel-2',
-        );
+          final stream2 = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'photos-channel-2',
+          );
 
-        expect(stream1, isNotNull);
-        expect(stream2, isNotNull);
-        expect(realtimeService.activeChannelsCount, 2);
-      }, timeout: Timeout(testTimeout));
+          expect(stream1, isNotNull);
+          expect(stream2, isNotNull);
+          expect(realtimeService.activeChannelsCount, 2);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should return existing stream for duplicate channel names',
-          () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should return existing stream for duplicate channel names',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream1 = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'duplicate-channel',
-        );
+          final stream1 = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'duplicate-channel',
+          );
 
-        final stream2 = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'duplicate-channel',
-        );
+          final stream2 = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'duplicate-channel',
+          );
 
-        // When subscribing with duplicate channel names, the service should reuse
-        // the same underlying channel (not create multiple channels).
-        // Verify: both streams exist and only one channel is created.
-        expect(stream1, isNotNull);
-        expect(stream2, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-      }, timeout: Timeout(testTimeout));
+          // When subscribing with duplicate channel names, the service should reuse
+          // the same underlying channel (not create multiple channels).
+          // Verify: both streams exist and only one channel is created.
+          expect(stream1, isNotNull);
+          expect(stream2, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should unsubscribe from channel', () async {
         addTearDown(() async {
@@ -228,92 +238,106 @@ void main() {
     });
 
     group('Reconnection Scenarios', () {
-      test('should maintain subscription after reconnection', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should maintain subscription after reconnection',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'reconnect-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'reconnect-test',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
 
-        // Note: In real integration tests, this would simulate a disconnection
-        // and verify that the subscription is restored
-      }, timeout: Timeout(testTimeout));
+          // Note: In real integration tests, this would simulate a disconnection
+          // and verify that the subscription is restored
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Performance Benchmarks', () {
-      test('subscription should complete within acceptable latency', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'subscription should complete within acceptable latency',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stopwatch = Stopwatch()..start();
+          final stopwatch = Stopwatch()..start();
 
-        final stream = realtimeService.subscribe(
-          table: 'photos',
-          channelName: 'latency-test',
-        );
-
-        stopwatch.stop();
-
-        expect(stream, isNotNull);
-        // Subscription setup should be fast (< 2 seconds as per requirements)
-        expect(stopwatch.elapsedMilliseconds, lessThan(2000));
-      }, timeout: Timeout(testTimeout));
-
-      test('should handle multiple concurrent subscriptions efficiently',
-          () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
-
-        final stopwatch = Stopwatch()..start();
-
-        // Create 10 concurrent subscriptions
-        final streams = <Stream<dynamic>>[];
-        for (int i = 0; i < 10; i++) {
-          streams.add(
-            realtimeService.subscribe(
-              table: 'photos',
-              channelName: 'concurrent-test-$i',
-            ),
+          final stream = realtimeService.subscribe(
+            table: 'photos',
+            channelName: 'latency-test',
           );
-        }
 
-        stopwatch.stop();
+          stopwatch.stop();
 
-        expect(streams.length, 10);
-        expect(realtimeService.activeChannelsCount, 10);
-        // All subscriptions should be set up reasonably fast
-        expect(stopwatch.elapsedMilliseconds, lessThan(5000));
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          // Subscription setup should be fast (< 2 seconds as per requirements)
+          expect(stopwatch.elapsedMilliseconds, lessThan(2000));
+        },
+        timeout: Timeout(testTimeout),
+      );
+
+      test(
+        'should handle multiple concurrent subscriptions efficiently',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
+
+          final stopwatch = Stopwatch()..start();
+
+          // Create 10 concurrent subscriptions
+          final streams = <Stream<dynamic>>[];
+          for (int i = 0; i < 10; i++) {
+            streams.add(
+              realtimeService.subscribe(
+                table: 'photos',
+                channelName: 'concurrent-test-$i',
+              ),
+            );
+          }
+
+          stopwatch.stop();
+
+          expect(streams.length, 10);
+          expect(realtimeService.activeChannelsCount, 10);
+          // All subscriptions should be set up reasonably fast
+          expect(stopwatch.elapsedMilliseconds, lessThan(5000));
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Memory Management', () {
-      test('should not leak memory after multiple subscribe/unsubscribe cycles',
-          () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should not leak memory after multiple subscribe/unsubscribe cycles',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        // Subscribe and unsubscribe multiple times
-        for (int i = 0; i < 5; i++) {
-          realtimeService.subscribe(
-            table: 'photos',
-            channelName: 'memory-test-$i',
-          );
+          // Subscribe and unsubscribe multiple times
+          for (int i = 0; i < 5; i++) {
+            realtimeService.subscribe(
+              table: 'photos',
+              channelName: 'memory-test-$i',
+            );
 
-          await realtimeService.unsubscribe('memory-test-$i');
-        }
+            await realtimeService.unsubscribe('memory-test-$i');
+          }
 
-        expect(realtimeService.activeChannelsCount, 0);
-        expect(realtimeService.activeChannelNames, isEmpty);
-      }, timeout: Timeout(testTimeout));
+          expect(realtimeService.activeChannelsCount, 0);
+          expect(realtimeService.activeChannelNames, isEmpty);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should clean up all resources on dispose', () async {
         addTearDown(() async {

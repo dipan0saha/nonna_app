@@ -101,21 +101,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     if (babyProfileId != null && userRole != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(homeScreenProvider.notifier).loadTiles(
-              babyProfileId: babyProfileId,
-              role: userRole,
-            );
+        ref
+            .read(homeScreenProvider.notifier)
+            .loadTiles(babyProfileId: babyProfileId, role: userRole);
       });
     } else if (babyProfileId != null && userRole == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final resolvedRole = await ref
-            .read(currentUserRoleForBabyProfileProvider(babyProfileId).future);
+        final resolvedRole = await ref.read(
+          currentUserRoleForBabyProfileProvider(babyProfileId).future,
+        );
         if (!mounted) return;
 
-        ref.read(homeScreenProvider.notifier).loadTiles(
-              babyProfileId: babyProfileId,
-              role: resolvedRole,
-            );
+        ref
+            .read(homeScreenProvider.notifier)
+            .loadTiles(babyProfileId: babyProfileId, role: resolvedRole);
       });
     } else if (babyProfileId == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -146,8 +145,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final fallbackProfileId = profiles.first.id;
     ref.read(selectedBabyProfileProvider.notifier).select(fallbackProfileId);
 
-    final resolvedRole = await ref
-        .read(currentUserRoleForBabyProfileProvider(fallbackProfileId).future);
+    final resolvedRole = await ref.read(
+      currentUserRoleForBabyProfileProvider(fallbackProfileId).future,
+    );
     if (!mounted) return;
 
     await ref.read(homeScreenProvider.notifier).switchBabyProfile(
@@ -225,14 +225,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<AsyncValue<List<BabyProfileSummary>>>(
-      userBabyProfilesProvider,
-      (previous, next) {
-        next.whenData((profiles) {
-          unawaited(_syncSelectedProfileIfNeeded(profiles));
-        });
-      },
-    );
+    ref.listen<AsyncValue<List<BabyProfileSummary>>>(userBabyProfilesProvider, (
+      previous,
+      next,
+    ) {
+      next.whenData((profiles) {
+        unawaited(_syncSelectedProfileIfNeeded(profiles));
+      });
+    });
 
     final state = ref.watch(homeScreenProvider);
     final babyProfileId = state.selectedBabyProfileId ??
@@ -271,9 +271,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               onRoleChanged: _onToggleRole,
             ),
           // Main content
-          Expanded(
-            child: _buildBody(state),
-          ),
+          Expanded(child: _buildBody(state)),
         ],
       ),
     );
@@ -396,10 +394,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
 /// Role toggle widget for dual-role users
 class _RoleToggle extends StatelessWidget {
-  const _RoleToggle({
-    required this.selectedRole,
-    required this.onRoleChanged,
-  });
+  const _RoleToggle({required this.selectedRole, required this.onRoleChanged});
 
   final UserRole selectedRole;
   final ValueChanged<UserRole> onRoleChanged;
@@ -459,9 +454,7 @@ class _RoleChip extends StatelessWidget {
       selected: isSelected,
       onSelected: (_) => onTap(),
       selectedColor: context.nonnaTheme.sageDark,
-      labelStyle: TextStyle(
-        color: isSelected ? Colors.white : null,
-      ),
+      labelStyle: TextStyle(color: isSelected ? Colors.white : null),
     );
   }
 }

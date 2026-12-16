@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:nonna_app/core/themes/app_metrics.dart';
-
-/// Minimum touch target per a11y (#52).
-const double _kMinTouchTarget = 44;
-
 class OnboardingPrimaryButton extends StatelessWidget {
   const OnboardingPrimaryButton({
     super.key,
@@ -29,16 +24,9 @@ class OnboardingPrimaryButton extends StatelessWidget {
       enabled: !isLoading && onPressed != null,
       child: SizedBox(
         width: double.infinity,
-        height: _kMinTouchTarget,
         child: ElevatedButton(
           key: buttonKey,
           onPressed: isLoading ? null : onPressed,
-          style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppMetrics.buttonVerticalPadding,
-            ),
-            minimumSize: const Size.fromHeight(_kMinTouchTarget),
-          ),
           child: isLoading
               ? SizedBox(
                   width: 22,
@@ -81,16 +69,9 @@ class OnboardingOutlineButton extends StatelessWidget {
       enabled: !isLoading && onPressed != null,
       child: SizedBox(
         width: double.infinity,
-        height: _kMinTouchTarget,
         child: OutlinedButton(
           key: buttonKey,
           onPressed: isLoading ? null : onPressed,
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppMetrics.buttonVerticalPadding,
-            ),
-            minimumSize: const Size.fromHeight(_kMinTouchTarget),
-          ),
           child: isLoading
               ? const SizedBox(
                   width: 22,
@@ -129,12 +110,14 @@ class OnboardingGoogleButton extends StatelessWidget {
       label: 'Continue with Google',
       onPressed: onPressed,
       isLoading: isLoading,
-      leading: const Text('G',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF4285F4),
-          )),
+      leading: const Text(
+        'G',
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: Color(0xFF4285F4),
+        ),
+      ),
     );
   }
 }
@@ -155,12 +138,14 @@ class OnboardingFacebookButton extends StatelessWidget {
       label: 'Continue with Facebook',
       onPressed: onPressed,
       isLoading: isLoading,
-      leading: const Text('f',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF1877F2),
-          )),
+      leading: const Text(
+        'f',
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: Color(0xFF1877F2),
+        ),
+      ),
     );
   }
 }

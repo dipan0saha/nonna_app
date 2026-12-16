@@ -10,6 +10,7 @@ import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dar
 import 'package:nonna_app/tiles/name_suggestions/providers/name_suggestions_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 class NameSuggestionsSmartTile extends ConsumerStatefulWidget {
   const NameSuggestionsSmartTile({super.key, this.babyProfileId});
@@ -82,10 +83,9 @@ class _NameSuggestionsSmartTileState
     final userId = _userId;
     if (userId.isEmpty) return;
 
-    await ref.read(nameSuggestionsProvider.notifier).likeSuggestion(
-          suggestionId: suggestionId,
-          userId: userId,
-        );
+    await ref
+        .read(nameSuggestionsProvider.notifier)
+        .likeSuggestion(suggestionId: suggestionId, userId: userId);
   }
 
   @override
@@ -100,7 +100,7 @@ class _NameSuggestionsSmartTileState
     final userId = _userId;
     final theme = Theme.of(context);
 
-    return Card(
+    return TileCard(
       key: const Key('name_suggestions_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -150,9 +150,7 @@ class _NameSuggestionsSmartTileState
               Center(
                 child: Text(
                   state.error!,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               )
             else if (state.suggestions.isEmpty)
@@ -215,8 +213,10 @@ class _AddNameForm extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide.none,
               ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -225,14 +225,18 @@ class _AddNameForm extends StatelessWidget {
             spacing: 4,
             runSpacing: 4,
             children: [
-              const Text('Gender: ',
-                  style: TextStyle(fontWeight: FontWeight.w500)),
+              const Text(
+                'Gender: ',
+                style: TextStyle(fontWeight: FontWeight.w500),
+              ),
               ...Gender.values.map(
                 (g) => ChoiceChip(
                   key: Key('gender_chip_${g.name}'),
                   avatar: Icon(g.icon, size: 16, color: g.color),
-                  label:
-                      Text(g.displayName, style: const TextStyle(fontSize: 12)),
+                  label: Text(
+                    g.displayName,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                   selected: selectedGender == g,
                   onSelected: (_) => onGenderChanged(g),
                   selectedColor: g.color.withValues(alpha: 0.25),
@@ -301,8 +305,11 @@ class _SuggestionsList extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           leading: CircleAvatar(
             backgroundColor: suggestion.gender.color.withValues(alpha: 0.15),
-            child: Icon(suggestion.gender.icon,
-                color: suggestion.gender.color, size: 20),
+            child: Icon(
+              suggestion.gender.icon,
+              color: suggestion.gender.color,
+              size: 20,
+            ),
           ),
           title: Text(
             suggestion.suggestedName,
@@ -310,10 +317,7 @@ class _SuggestionsList extends StatelessWidget {
           ),
           subtitle: Text(
             suggestion.gender.displayName,
-            style: TextStyle(
-              color: suggestion.gender.color,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: suggestion.gender.color, fontSize: 12),
           ),
           trailing: _VoteButton(
             count: likeCount,

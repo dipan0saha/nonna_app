@@ -9,11 +9,8 @@ import 'package:nonna_app/core/models/registry_item.dart';
 
 /// Screen for editing an existing registry item.
 class RegistryItemEditScreen extends ConsumerStatefulWidget {
-  const RegistryItemEditScreen({
-    super.key,
-    this.item,
-    this.itemId,
-  }) : assert(
+  const RegistryItemEditScreen({super.key, this.item, this.itemId})
+      : assert(
           item != null || itemId != null,
           'Either item or itemId must be supplied',
         );
@@ -54,8 +51,9 @@ class _RegistryItemEditScreenState
   void _initializeWithItem(RegistryItem item) {
     _resolvedItem = item;
     _nameController = TextEditingController(text: item.name);
-    _descriptionController =
-        TextEditingController(text: item.description ?? '');
+    _descriptionController = TextEditingController(
+      text: item.description ?? '',
+    );
     _linkController = TextEditingController(text: item.linkUrl ?? '');
     _priority = item.priority;
   }
@@ -122,8 +120,11 @@ class _RegistryItemEditScreenState
     }
   }
 
-  InputDecoration _fieldDecoration(BuildContext context, String label,
-      {Widget? prefixIcon}) {
+  InputDecoration _fieldDecoration(
+    BuildContext context,
+    String label, {
+    Widget? prefixIcon,
+  }) {
     return InputDecoration(
       labelText: label,
       labelStyle: TextStyle(
@@ -141,11 +142,14 @@ class _RegistryItemEditScreenState
     }
     if (_resolveError != null) {
       return Scaffold(
-          body: Center(
-              child: Text('Failed to load registry item: $_resolveError')));
+        body: Center(
+          child: Text('Failed to load registry item: $_resolveError'),
+        ),
+      );
     }
-    final fieldStyle =
-        TextStyle(color: Theme.of(context).colorScheme.onSurface);
+    final fieldStyle = TextStyle(
+      color: Theme.of(context).colorScheme.onSurface,
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Edit Registry Item')),
@@ -186,10 +190,7 @@ class _RegistryItemEditScreenState
                 textInputAction: TextInputAction.done,
               ),
               AppSpacing.verticalGapM,
-              Text(
-                'Priority',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
+              Text('Priority', style: Theme.of(context).textTheme.labelLarge),
               AppSpacing.verticalGapXS,
               Row(
                 children: [

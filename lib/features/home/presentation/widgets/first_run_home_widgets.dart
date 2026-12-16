@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:nonna_app/core/themes/app_metrics.dart';
 import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
+import 'package:nonna_app/core/widgets/nonna_surface.dart';
 
 /// Expecting-home hero card with countdown (#40).
 class FirstRunHeroCard extends StatelessWidget {
@@ -21,18 +23,11 @@ class FirstRunHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final nonna = context.nonnaTheme;
-    final cs = theme.colorScheme;
 
-    return Container(
+    return NonnaSurface(
+      variant: NonnaSurfaceVariant.content,
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [nonna.sageTint, cs.surface],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: cs.outline),
-      ),
+      padding: AppMetrics.surfacePaddingInsets,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -53,9 +48,7 @@ class FirstRunHeroCard extends StatelessWidget {
             ),
             Text(
               'Days to due date',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: nonna.muted,
-              ),
+              style: theme.textTheme.bodySmall?.copyWith(color: nonna.muted),
             ),
           ],
           const SizedBox(height: 12),
@@ -91,18 +84,10 @@ class FirstRunWelcomeBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nonna = context.nonnaTheme;
-
-    return Container(
+    return NonnaSurface(
+      variant: NonnaSurfaceVariant.prominent,
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: nonna.peachTint.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: nonna.peachDark.withValues(alpha: 0.4),
-        ),
-      ),
       child: Row(
         children: [
           const Text('🎉', style: TextStyle(fontSize: 28)),
@@ -110,9 +95,9 @@ class FirstRunWelcomeBanner extends StatelessWidget {
           Expanded(
             child: Text(
               'Baby $babyName is here!',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -181,13 +166,9 @@ class FirstRunEmptyInsightCard extends StatelessWidget {
     final theme = Theme.of(context);
     final nonna = context.nonnaTheme;
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    return NonnaSurface(
+      variant: NonnaSurfaceVariant.content,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: theme.colorScheme.outline),
-        borderRadius: BorderRadius.circular(14),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

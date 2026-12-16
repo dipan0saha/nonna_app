@@ -41,20 +41,24 @@ void main() {
       // This prevents "Cannot call when within a stub response" errors
       when(mockCache.isInitialized).thenReturn(true);
       when(mockCache.get(any)).thenAnswer((_) async => null);
-      when(mockCache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
+      when(
+        mockCache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
 
       // Setup database mock with default empty response
       // Using thenAnswer (not thenReturn) for FakePostgrestBuilder
-      when(mockDatabase.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mockDatabase.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
 
       // Setup realtime service to return empty stream by default
-      when(mockRealtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mockRealtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
 
       // Setup realtime unsubscribe to do nothing by default
       when(mockRealtime.unsubscribe(any)).thenAnswer((_) async {});
@@ -92,8 +96,9 @@ void main() {
     group('Data Fetching', () {
       test('fetchFollowers handles database errors', () async {
         // Arrange: Mock database error
-        when(mockDatabase.select('baby_memberships'))
-            .thenThrow(Exception('Database connection failed'));
+        when(
+          mockDatabase.select('baby_memberships'),
+        ).thenThrow(Exception('Database connection failed'));
 
         // Act
         final notifier = container.read(newFollowersProvider.notifier);
@@ -110,8 +115,9 @@ void main() {
 
       test('sets loading state while fetching', () async {
         // Setup mock for database (cache already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Start fetching
         final fetchFuture = container
@@ -135,8 +141,9 @@ void main() {
           removedAt: null,
         );
 
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
         await container
             .read(newFollowersProvider.notifier)
@@ -144,8 +151,10 @@ void main() {
 
         // Verify state updated
         expect(container.read(newFollowersProvider).followers, hasLength(1));
-        expect(container.read(newFollowersProvider).followers.first.userId,
-            equals('user_1'));
+        expect(
+          container.read(newFollowersProvider).followers.first.userId,
+          equals('user_1'),
+        );
         expect(container.read(newFollowersProvider).isLoading, isFalse);
         expect(container.read(newFollowersProvider).error, isNull);
       });
@@ -161,10 +170,12 @@ void main() {
         );
 
         // Setup cache hit (different from setUp default) - realtime already configured
-        when(mockCache.get(any))
-            .thenAnswer((_) async => [sampleFollower.toJson()]);
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockCache.get(any),
+        ).thenAnswer((_) async => [sampleFollower.toJson()]);
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
         await container.read(newFollowersProvider.notifier).fetchFollowers(
               babyProfileId: testBabyProfileId,
@@ -186,17 +197,20 @@ void main() {
         );
 
         // Database and realtime already configured in setUp
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([recentFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([recentFollower.toJson()]));
 
-        await container.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: testBabyProfileId,
-            );
+        await container
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: testBabyProfileId);
 
         // Should only have recent followers
         expect(container.read(newFollowersProvider).followers, hasLength(1));
-        expect(container.read(newFollowersProvider).followers.first.userId,
-            equals('user_1'));
+        expect(
+          container.read(newFollowersProvider).followers.first.userId,
+          equals('user_1'),
+        );
       });
 
       test('saves fetched followers to cache', () async {
@@ -210,16 +224,18 @@ void main() {
         );
 
         // Setup database response (cache and realtime already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
         await container
             .read(newFollowersProvider.notifier)
             .fetchFollowers(babyProfileId: testBabyProfileId);
 
         // Verify cache put was called
-        verify(mockCache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mockCache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
       });
 
       test('limits to recent followers only', () async {
@@ -242,13 +258,15 @@ void main() {
               FakePostgrestBuilder(followers.map((f) => f.toJson()).toList()),
         );
 
-        await container.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: testBabyProfileId,
-            );
+        await container
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: testBabyProfileId);
 
         // Should limit results
-        expect(container.read(newFollowersProvider).followers.length,
-            lessThanOrEqualTo(30));
+        expect(
+          container.read(newFollowersProvider).followers.length,
+          lessThanOrEqualTo(30),
+        );
       });
     });
 
@@ -265,9 +283,11 @@ void main() {
         ];
         final cachedJson = cachedFollowers.map((f) => f.toJson()).toList();
 
-        when(mockCache.get<List<Map<String, dynamic>>>(
-                'new_followers_$testBabyProfileId'))
-            .thenAnswer((_) async => cachedJson);
+        when(
+          mockCache.get<List<Map<String, dynamic>>>(
+            'new_followers_$testBabyProfileId',
+          ),
+        ).thenAnswer((_) async => cachedJson);
 
         // Act
         final notifier = container.read(newFollowersProvider.notifier);
@@ -293,14 +313,16 @@ void main() {
         );
 
         // Setup cache hit (different from setUp default)
-        when(mockCache.get(any))
-            .thenAnswer((_) async => [sampleFollower.toJson()]);
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockCache.get(any),
+        ).thenAnswer((_) async => [sampleFollower.toJson()]);
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
-        await container.read(newFollowersProvider.notifier).refresh(
-              babyProfileId: testBabyProfileId,
-            );
+        await container
+            .read(newFollowersProvider.notifier)
+            .refresh(babyProfileId: testBabyProfileId);
 
         // Verify database was called (bypassing cache)
         verify(mockDatabase.select(any)).called(greaterThanOrEqualTo(1));
@@ -325,8 +347,9 @@ void main() {
         );
 
         final notifier = container.read(newFollowersProvider.notifier);
-        notifier.state = notifier.state
-            .copyWith(followers: [activeFollower, removedFollower]);
+        notifier.state = notifier.state.copyWith(
+          followers: [activeFollower, removedFollower],
+        );
 
         // Act
         final activeFollowers = notifier.getActiveFollowers();
@@ -353,8 +376,9 @@ void main() {
         );
 
         final notifier = container.read(newFollowersProvider.notifier);
-        notifier.state = notifier.state
-            .copyWith(followers: [activeFollower, removedFollower]);
+        notifier.state = notifier.state.copyWith(
+          followers: [activeFollower, removedFollower],
+        );
 
         // Act
         final removedFollowers = notifier.getRemovedFollowers();
@@ -378,8 +402,9 @@ void main() {
         );
 
         // Setup database response (cache and realtime already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
         await container
             .read(newFollowersProvider.notifier)
@@ -405,8 +430,9 @@ void main() {
         );
 
         // Setup database response (cache and realtime already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
         await container
             .read(newFollowersProvider.notifier)
@@ -431,12 +457,13 @@ void main() {
         );
 
         // Setup database response (cache and realtime already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
-        await container.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: testBabyProfileId,
-            );
+        await container
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: testBabyProfileId);
 
         expect(container.read(newFollowersProvider).followers, isNotEmpty);
       });
@@ -452,12 +479,13 @@ void main() {
         );
 
         // Setup database response (cache and realtime already configured in setUp)
-        when(mockDatabase.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
+        when(
+          mockDatabase.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleFollower.toJson()]));
 
-        await container.read(newFollowersProvider.notifier).fetchFollowers(
-              babyProfileId: testBabyProfileId,
-            );
+        await container
+            .read(newFollowersProvider.notifier)
+            .fetchFollowers(babyProfileId: testBabyProfileId);
 
         expect(container.read(newFollowersProvider).followers, isNotEmpty);
       });
@@ -492,23 +520,31 @@ void main() {
 
         // Setup database response (cache and realtime already configured in setUp)
         // Database returns data sorted by created_at DESC (newest first)
-        when(mockDatabase.select(any)).thenAnswer((_) => FakePostgrestBuilder([
-              follower3.toJson(), // newest (1 day old)
-              follower2.toJson(), // 2 days old
-              follower1.toJson(), // oldest (3 days old)
-            ]));
+        when(mockDatabase.select(any)).thenAnswer(
+          (_) => FakePostgrestBuilder([
+            follower3.toJson(), // newest (1 day old)
+            follower2.toJson(), // 2 days old
+            follower1.toJson(), // oldest (3 days old)
+          ]),
+        );
 
         await container
             .read(newFollowersProvider.notifier)
             .fetchFollowers(babyProfileId: testBabyProfileId);
 
         // Most recent should be first
-        expect(container.read(newFollowersProvider).followers[0].userId,
-            equals('user_3'));
-        expect(container.read(newFollowersProvider).followers[1].userId,
-            equals('user_2'));
-        expect(container.read(newFollowersProvider).followers[2].userId,
-            equals('user_1'));
+        expect(
+          container.read(newFollowersProvider).followers[0].userId,
+          equals('user_3'),
+        );
+        expect(
+          container.read(newFollowersProvider).followers[1].userId,
+          equals('user_2'),
+        );
+        expect(
+          container.read(newFollowersProvider).followers[2].userId,
+          equals('user_1'),
+        );
       });
     });
 

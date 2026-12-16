@@ -70,11 +70,7 @@ class _Initials extends StatelessWidget {
 
 /// Displays a single user stat (e.g. "Events Attended", "3").
 class ProfileStatCard extends StatelessWidget {
-  const ProfileStatCard({
-    super.key,
-    required this.label,
-    required this.value,
-  });
+  const ProfileStatCard({super.key, required this.label, required this.value});
 
   final String label;
   final String value;

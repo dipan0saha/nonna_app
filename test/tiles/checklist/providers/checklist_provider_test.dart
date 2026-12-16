@@ -19,9 +19,7 @@ void main() {
       when(mockCacheService.put(any, any)).thenAnswer((_) async {});
 
       container = ProviderContainer(
-        overrides: [
-          cacheServiceProvider.overrideWithValue(mockCacheService),
-        ],
+        overrides: [cacheServiceProvider.overrideWithValue(mockCacheService)],
       );
     });
 
@@ -33,14 +31,19 @@ void main() {
     group('Initial State', () {
       test('initial state has empty items and zero progress', () {
         expect(container.read(checklistProvider.notifier).state.items, isEmpty);
-        expect(container.read(checklistProvider.notifier).state.isLoading,
-            isFalse);
-        expect(container.read(checklistProvider.notifier).state.error, isNull);
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(0));
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            equals(0.0));
+          container.read(checklistProvider.notifier).state.isLoading,
+          isFalse,
+        );
+        expect(container.read(checklistProvider.notifier).state.error, isNull);
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(0),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          equals(0.0),
+        );
       });
     });
 
@@ -59,7 +62,9 @@ void main() {
 
         // Verify loading state
         expect(
-            container.read(checklistProvider.notifier).state.isLoading, isTrue);
+          container.read(checklistProvider.notifier).state.isLoading,
+          isTrue,
+        );
 
         await loadFuture;
       });
@@ -74,15 +79,22 @@ void main() {
 
         // Verify state updated with default items
         expect(
-            container.read(checklistProvider.notifier).state.items, isNotEmpty);
-        expect(container.read(checklistProvider.notifier).state.isLoading,
-            isFalse);
-        expect(container.read(checklistProvider.notifier).state.error, isNull);
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(0));
+          container.read(checklistProvider.notifier).state.items,
+          isNotEmpty,
+        );
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            equals(0.0));
+          container.read(checklistProvider.notifier).state.isLoading,
+          isFalse,
+        );
+        expect(container.read(checklistProvider.notifier).state.error, isNull);
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(0),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          equals(0.0),
+        );
       });
 
       test('loads checklist from cache when available', () async {
@@ -110,13 +122,18 @@ void main() {
             .loadChecklist(babyProfileId: 'profile_1');
 
         // Verify state updated from cache
-        expect(container.read(checklistProvider.notifier).state.items,
-            hasLength(2));
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(1));
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            equals(50.0));
+          container.read(checklistProvider.notifier).state.items,
+          hasLength(2),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(1),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          equals(50.0),
+        );
       });
 
       test('handles errors gracefully', () async {
@@ -128,10 +145,14 @@ void main() {
             .loadChecklist(babyProfileId: 'profile_1');
 
         // Verify error state - should fall back to default items
-        expect(container.read(checklistProvider.notifier).state.isLoading,
-            isFalse);
-        expect(container.read(checklistProvider.notifier).state.items,
-            isNotEmpty); // Default items loaded
+        expect(
+          container.read(checklistProvider.notifier).state.isLoading,
+          isFalse,
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.items,
+          isNotEmpty,
+        ); // Default items loaded
       });
 
       test('calculates progress percentage correctly', () async {
@@ -152,11 +173,14 @@ void main() {
             .read(checklistProvider.notifier)
             .loadChecklist(babyProfileId: 'profile_1');
 
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(3));
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            equals(50.0));
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(3),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          equals(50.0),
+        );
       });
     });
 
@@ -173,14 +197,15 @@ void main() {
         final itemId =
             container.read(checklistProvider.notifier).state.items.first.id;
 
-        await container.read(checklistProvider.notifier).toggleItem(
-              itemId: itemId,
-              babyProfileId: 'profile_1',
-            );
+        await container
+            .read(checklistProvider.notifier)
+            .toggleItem(itemId: itemId, babyProfileId: 'profile_1');
 
         // Verify state updated
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(initialCompletedCount + 1));
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(initialCompletedCount + 1),
+        );
         expect(
           container
               .read(checklistProvider.notifier)
@@ -209,17 +234,20 @@ void main() {
             .read(checklistProvider.notifier)
             .loadChecklist(babyProfileId: 'profile_1');
 
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(1));
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(1),
+        );
 
-        await container.read(checklistProvider.notifier).toggleItem(
-              itemId: 'setup_profile',
-              babyProfileId: 'profile_1',
-            );
+        await container
+            .read(checklistProvider.notifier)
+            .toggleItem(itemId: 'setup_profile', babyProfileId: 'profile_1');
 
         // Verify state updated
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(0));
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(0),
+        );
         expect(
           container
               .read(checklistProvider.notifier)
@@ -240,10 +268,9 @@ void main() {
         final itemId =
             container.read(checklistProvider.notifier).state.items.first.id;
 
-        await container.read(checklistProvider.notifier).toggleItem(
-              itemId: itemId,
-              babyProfileId: 'profile_1',
-            );
+        await container
+            .read(checklistProvider.notifier)
+            .toggleItem(itemId: itemId, babyProfileId: 'profile_1');
 
         // Verify cache was updated
         verify(mockCacheService.put(any, any)).called(greaterThanOrEqualTo(1));
@@ -260,14 +287,14 @@ void main() {
         final itemId =
             container.read(checklistProvider.notifier).state.items.first.id;
 
-        await container.read(checklistProvider.notifier).toggleItem(
-              itemId: itemId,
-              babyProfileId: 'profile_1',
-            );
+        await container
+            .read(checklistProvider.notifier)
+            .toggleItem(itemId: itemId, babyProfileId: 'profile_1');
 
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            greaterThan(initialProgress));
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          greaterThan(initialProgress),
+        );
       });
     });
 
@@ -289,19 +316,24 @@ void main() {
             .read(checklistProvider.notifier)
             .loadChecklist(babyProfileId: 'profile_1');
 
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            greaterThan(0));
+        expect(
+          container.read(checklistProvider.notifier).state.completedCount,
+          greaterThan(0),
+        );
 
         await container
             .read(checklistProvider.notifier)
             .resetChecklist(babyProfileId: 'profile_1');
 
         // Verify state reset
-        expect(container.read(checklistProvider.notifier).state.completedCount,
-            equals(0));
         expect(
-            container.read(checklistProvider.notifier).state.progressPercentage,
-            equals(0.0));
+          container.read(checklistProvider.notifier).state.completedCount,
+          equals(0),
+        );
+        expect(
+          container.read(checklistProvider.notifier).state.progressPercentage,
+          equals(0.0),
+        );
         for (final item
             in container.read(checklistProvider.notifier).state.items) {
           expect(item.isCompleted, isFalse);
@@ -414,8 +446,10 @@ void main() {
             .loadChecklist(babyProfileId: 'profile_1');
 
         // Should have standard onboarding items
-        expect(container.read(checklistProvider.notifier).state.items.length,
-            greaterThanOrEqualTo(5));
+        expect(
+          container.read(checklistProvider.notifier).state.items.length,
+          greaterThanOrEqualTo(5),
+        );
         expect(
           container
               .read(checklistProvider.notifier)
@@ -449,11 +483,13 @@ void main() {
             i++) {
           expect(
             container.read(checklistProvider.notifier).state.items[i].order,
-            lessThanOrEqualTo(container
-                .read(checklistProvider.notifier)
-                .state
-                .items[i + 1]
-                .order),
+            lessThanOrEqualTo(
+              container
+                  .read(checklistProvider.notifier)
+                  .state
+                  .items[i + 1]
+                  .order,
+            ),
           );
         }
       });

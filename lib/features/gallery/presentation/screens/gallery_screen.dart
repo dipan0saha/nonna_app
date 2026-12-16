@@ -125,18 +125,15 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
         );
       }
 
-      await databaseService.insert(
-        SupabaseTables.photos,
-        {
-          'baby_profile_id': babyProfileId,
-          'uploaded_by_user_id': userId,
-          'storage_path': storagePath,
-          'thumbnail_path': thumbnailPath,
-          'caption': caption,
-          'created_at': DateTime.now().toIso8601String(),
-          'updated_at': DateTime.now().toIso8601String(),
-        },
-      );
+      await databaseService.insert(SupabaseTables.photos, {
+        'baby_profile_id': babyProfileId,
+        'uploaded_by_user_id': userId,
+        'storage_path': storagePath,
+        'thumbnail_path': thumbnailPath,
+        'caption': caption,
+        'created_at': DateTime.now().toIso8601String(),
+        'updated_at': DateTime.now().toIso8601String(),
+      });
 
       await ref
           .read(recentPhotosProvider.notifier)
@@ -153,9 +150,9 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to upload photo: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to upload photo: $e')));
     }
   }
 
@@ -210,7 +207,9 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
         widget.babyProfileId ?? ref.watch(selectedBabyProfileProvider);
     final resolvedRole = currentBabyProfileId != null
         ? ref
-            .watch(currentUserRoleForBabyProfileProvider(currentBabyProfileId))
+            .watch(
+              currentUserRoleForBabyProfileProvider(currentBabyProfileId),
+            )
             .asData
             ?.value
         : null;

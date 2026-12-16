@@ -23,6 +23,8 @@ void main() {
         overrides: [
           localStorageServiceProvider.overrideWithValue(storage),
           isAuthenticatedProvider.overrideWithValue(false),
+          isAuthHydratedProvider.overrideWithValue(true),
+          isAuthenticatedForRoutingProvider.overrideWithValue(false),
         ],
       );
     });
@@ -88,22 +90,40 @@ void main() {
       expect(reloaded.usedOAuth, isTrue);
     });
 
-    test('completeOnboarding clears coordinator keys and marks completed',
-        () async {
+    test(
+      'completeOnboarding clears coordinator keys and marks completed',
+      () async {
+        final notifier = container.read(onboardingCoordinatorProvider.notifier);
+        await notifier.goToStep(OnboardingStep.createBaby);
+        await notifier.setPendingInviteToken('token-123');
+
+        await notifier.completeOnboarding();
+
+        expect(storage.isOnboardingCompleted, isTrue);
+        expect(storage.getString(OnboardingStorageKeys.step), isNull);
+        expect(
+          storage.getString(OnboardingStorageKeys.pendingInviteToken),
+          isNull,
+        );
+        expect(
+          container.read(onboardingCoordinatorProvider).hasActiveStep,
+          isFalse,
+        );
+      },
+    );
+
+    test('setAwaitingEmailVerification persists flag', () async {
       final notifier = container.read(onboardingCoordinatorProvider.notifier);
-      await notifier.goToStep(OnboardingStep.createBaby);
-      await notifier.setPendingInviteToken('token-123');
-
-      await notifier.completeOnboarding();
-
-      expect(storage.isOnboardingCompleted, isTrue);
-      expect(storage.getString(OnboardingStorageKeys.step), isNull);
+      await notifier.setAwaitingEmailVerification(true);
       expect(
-        storage.getString(OnboardingStorageKeys.pendingInviteToken),
+        storage.getBool(OnboardingStorageKeys.awaitingEmailVerification),
+        isTrue,
+      );
+      await notifier.setAwaitingEmailVerification(false);
+      expect(
+        storage.getBool(OnboardingStorageKeys.awaitingEmailVerification),
         isNull,
       );
-      expect(
-          container.read(onboardingCoordinatorProvider).hasActiveStep, isFalse);
     });
 
     test('dismissPendingInvite resets to owner carousel', () async {

@@ -145,7 +145,8 @@ class RealtimeService {
         callback: (payload) {
           final normalizedPayload = _normalizePayload(payload);
           debugPrint(
-              '📨 Received realtime event for $table: ${normalizedPayload['eventType']}');
+            '📨 Received realtime event for $table: ${normalizedPayload['eventType']}',
+          );
           controller.add(normalizedPayload);
         },
       );
@@ -275,26 +276,9 @@ class RealtimeService {
     );
   }
 
-  /// Subscribe to activity events for a baby profile
-  Stream<dynamic> subscribeToActivityEvents(String babyProfileId) {
-    return subscribe(
-      table: SupabaseTables.activityEvents,
-      channelName: 'activity_events_$babyProfileId',
-      filter: {'column': 'baby_profile_id', 'value': babyProfileId},
-    );
-  }
-
   // ==========================================
   // Connection Management
   // ==========================================
-
-  /// Handle disconnection
-  // ignore: unused_element
-  void _handleDisconnection() {
-    // Reconnection is handled automatically by Supabase
-    // We just log the event here
-    debugPrint('🔄 Handling realtime disconnection...');
-  }
 
   /// Manually reconnect
   Future<void> reconnect() async {

@@ -2,19 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-/// Relationship options for batch invite rows (Phase 1e).
-const kOnboardingRelationshipOptions = [
-  'Wife',
-  'Husband',
-  'Grandma',
-  'Grandpa',
-  'Aunt',
-  'Uncle',
-  'Godmother',
-  'Godfather',
-  'Family Friend',
-];
+import 'package:nonna_app/features/onboarding/presentation/models/invite_relationship_option.dart';
 
 class OnboardingInviteRow extends StatelessWidget {
   const OnboardingInviteRow({
@@ -29,8 +17,8 @@ class OnboardingInviteRow extends StatelessWidget {
 
   final TextEditingController nameController;
   final TextEditingController emailController;
-  final String relationship;
-  final ValueChanged<String> onRelationshipChanged;
+  final InviteRelationshipOption relationship;
+  final ValueChanged<InviteRelationshipOption> onRelationshipChanged;
   final bool showOwnerBadge;
   final VoidCallback? onRemove;
 
@@ -43,11 +31,11 @@ class OnboardingInviteRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: showOwnerBadge
-              ? context.nonnaTheme.peachDark
+              ? context.nonnaTheme.sageDark
               : Theme.of(context).colorScheme.outline,
         ),
         color: showOwnerBadge
-            ? context.nonnaTheme.peachTint.withValues(alpha: 0.35)
+            ? context.nonnaTheme.sageTint.withValues(alpha: 0.35)
             : Theme.of(context).colorScheme.surface,
       ),
       child: Column(
@@ -66,10 +54,12 @@ class OnboardingInviteRow extends StatelessWidget {
               ),
               if (showOwnerBadge)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color: context.nonnaTheme.peachTint,
+                    color: context.nonnaTheme.sageTint,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
@@ -77,7 +67,7 @@ class OnboardingInviteRow extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: context.nonnaTheme.peachDark,
+                      color: context.nonnaTheme.sageDark,
                     ),
                   ),
                 ),
@@ -102,15 +92,22 @@ class OnboardingInviteRow extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
-            value: relationship,
+            value: relationship.pickerLabel,
             decoration: const InputDecoration(hintText: 'Relationship'),
-            items: kOnboardingRelationshipOptions
+            items: kInviteRelationshipOptions
                 .map(
-                  (r) => DropdownMenuItem(value: r, child: Text(r)),
+                  (r) => DropdownMenuItem(
+                    value: r.pickerLabel,
+                    child: Text(r.pickerLabel),
+                  ),
                 )
                 .toList(),
             onChanged: (value) {
-              if (value != null) onRelationshipChanged(value);
+              if (value == null) return;
+              final option = InviteRelationshipOption.tryParsePickerLabel(
+                value,
+              );
+              if (option != null) onRelationshipChanged(option);
             },
           ),
           const SizedBox(height: 8),

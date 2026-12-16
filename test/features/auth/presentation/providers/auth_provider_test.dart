@@ -15,22 +15,19 @@ import '../../../../mocks/mock_services.mocks.dart';
 
 class MockOfflineCacheManager extends Mock implements OfflineCacheManager {
   @override
-  bool get isInitialized => (super.noSuchMethod(
-        Invocation.getter(#isInitialized),
-        returnValue: false,
-      ) as bool);
+  bool get isInitialized =>
+      (super.noSuchMethod(Invocation.getter(#isInitialized), returnValue: false)
+          as bool);
 
   @override
-  bool get isOnline => (super.noSuchMethod(
-        Invocation.getter(#isOnline),
-        returnValue: true,
-      ) as bool);
+  bool get isOnline =>
+      (super.noSuchMethod(Invocation.getter(#isOnline), returnValue: true)
+          as bool);
 
   @override
-  int get pendingSyncCount => (super.noSuchMethod(
-        Invocation.getter(#pendingSyncCount),
-        returnValue: 0,
-      ) as int);
+  int get pendingSyncCount =>
+      (super.noSuchMethod(Invocation.getter(#pendingSyncCount), returnValue: 0)
+          as int);
 
   @override
   Future<void> clearQueue() => (super.noSuchMethod(
@@ -67,10 +64,17 @@ class MockOfflineCacheManager extends Mock implements OfflineCacheManager {
       ) as Future<bool>);
 
   @override
-  Future<void> cacheData(String key, Map<String, dynamic> data,
-          {int? ttlMinutes}) =>
+  Future<void> cacheData(
+    String key,
+    Map<String, dynamic> data, {
+    int? ttlMinutes,
+  }) =>
       (super.noSuchMethod(
-        Invocation.method(#cacheData, [key, data], {#ttlMinutes: ttlMinutes}),
+        Invocation.method(
+          #cacheData,
+          [key, data],
+          {#ttlMinutes: ttlMinutes},
+        ),
         returnValue: Future<void>.value(),
         returnValueForMissingStub: Future<void>.value(),
       ) as Future<void>);
@@ -149,8 +153,9 @@ void main() {
       authStateController = StreamController<supabase.AuthState>.broadcast();
 
       // Setup ALL default mock behaviors BEFORE creating the container
-      when(mockAuthService.authStateChanges)
-          .thenAnswer((_) => authStateController.stream);
+      when(
+        mockAuthService.authStateChanges,
+      ).thenAnswer((_) => authStateController.stream);
       when(mockAuthService.currentUser).thenReturn(null);
       when(mockLocalStorage.isInitialized).thenReturn(true);
       when(mockLocalStorage.getBool(any)).thenReturn(null);
@@ -175,8 +180,9 @@ void main() {
           databaseServiceProvider.overrideWithValue(mockDatabaseService),
           localStorageServiceProvider.overrideWithValue(mockLocalStorage),
           cacheServiceProvider.overrideWithValue(mockCacheService),
-          offlineCacheManagerProvider
-              .overrideWithValue(mockOfflineCacheManager),
+          offlineCacheManagerProvider.overrideWithValue(
+            mockOfflineCacheManager,
+          ),
         ],
       );
 
@@ -199,8 +205,9 @@ void main() {
       test('loads user profile when current user exists', () async {
         when(mockAuthService.currentUser).thenReturn(mockUser);
         when(mockAuthService.currentSession).thenReturn(mockSession);
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Recreate notifier with user present
         container.dispose();
@@ -210,8 +217,9 @@ void main() {
             databaseServiceProvider.overrideWithValue(mockDatabaseService),
             localStorageServiceProvider.overrideWithValue(mockLocalStorage),
             cacheServiceProvider.overrideWithValue(mockCacheService),
-            offlineCacheManagerProvider
-                .overrideWithValue(mockOfflineCacheManager),
+            offlineCacheManagerProvider.overrideWithValue(
+              mockOfflineCacheManager,
+            ),
           ],
         );
         notifier = container.read(authProvider.notifier);
@@ -224,16 +232,19 @@ void main() {
 
     group('signInWithEmail', () {
       test('sets loading state while signing in', () async {
-        when(mockAuthService.signInWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenAnswer((_) async {
+        when(
+          mockAuthService.signInWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenAnswer((_) async {
           await Future.delayed(const Duration(milliseconds: 100));
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final future = notifier.signInWithEmail(
           email: 'test@example.com',
@@ -247,15 +258,18 @@ void main() {
       });
 
       test('successfully signs in with email and password', () async {
-        when(mockAuthService.signInWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenAnswer((_) async {
+        when(
+          mockAuthService.signInWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenAnswer((_) async {
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.signInWithEmail(
           email: 'test@example.com',
@@ -268,10 +282,12 @@ void main() {
       });
 
       test('handles sign in error', () async {
-        when(mockAuthService.signInWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenThrow(Exception('Invalid credentials'));
+        when(
+          mockAuthService.signInWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenThrow(Exception('Invalid credentials'));
 
         await notifier.signInWithEmail(
           email: 'test@example.com',
@@ -283,10 +299,12 @@ void main() {
       });
 
       test('handles null user response', () async {
-        when(mockAuthService.signInWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenAnswer((_) async {
+        when(
+          mockAuthService.signInWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenAnswer((_) async {
           return supabase.AuthResponse();
         });
 
@@ -302,16 +320,19 @@ void main() {
 
     group('signUpWithEmail', () {
       test('successfully signs up with email', () async {
-        when(mockAuthService.signUpWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-          displayName: anyNamed('displayName'),
-        )).thenAnswer((_) async {
+        when(
+          mockAuthService.signUpWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+            displayName: anyNamed('displayName'),
+          ),
+        ).thenAnswer((_) async {
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.signUpWithEmail(
           email: 'test@example.com',
@@ -324,11 +345,13 @@ void main() {
       });
 
       test('handles sign up error', () async {
-        when(mockAuthService.signUpWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-          displayName: anyNamed('displayName'),
-        )).thenThrow(Exception('Email already exists'));
+        when(
+          mockAuthService.signUpWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+            displayName: anyNamed('displayName'),
+          ),
+        ).thenThrow(Exception('Email already exists'));
 
         await notifier.signUpWithEmail(
           email: 'test@example.com',
@@ -347,8 +370,9 @@ void main() {
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.signInWithGoogle();
 
@@ -357,8 +381,9 @@ void main() {
       });
 
       test('handles Google sign in error', () async {
-        when(mockAuthService.signInWithGoogle())
-            .thenThrow(Exception('Google auth failed'));
+        when(
+          mockAuthService.signInWithGoogle(),
+        ).thenThrow(Exception('Google auth failed'));
 
         await notifier.signInWithGoogle();
 
@@ -373,8 +398,9 @@ void main() {
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.signInWithFacebook();
 
@@ -383,8 +409,9 @@ void main() {
       });
 
       test('handles Facebook sign in error', () async {
-        when(mockAuthService.signInWithFacebook())
-            .thenThrow(Exception('Facebook auth failed'));
+        when(
+          mockAuthService.signInWithFacebook(),
+        ).thenThrow(Exception('Facebook auth failed'));
 
         await notifier.signInWithFacebook();
 
@@ -428,8 +455,9 @@ void main() {
       });
 
       test('handles password reset error', () async {
-        when(mockAuthService.resetPassword(any))
-            .thenThrow(Exception('Email not found'));
+        when(
+          mockAuthService.resetPassword(any),
+        ).thenThrow(Exception('Email not found'));
 
         expect(
           () => notifier.resetPassword('test@example.com'),
@@ -455,8 +483,9 @@ void main() {
       });
 
       test('disableBiometric removes from local storage', () async {
-        when(mockLocalStorage.remove('biometric_enabled'))
-            .thenAnswer((_) async => {});
+        when(
+          mockLocalStorage.remove('biometric_enabled'),
+        ).thenAnswer((_) async => {});
 
         await notifier.disableBiometric();
 
@@ -466,15 +495,18 @@ void main() {
 
     group('Session Management', () {
       test('persists session to local storage on successful auth', () async {
-        when(mockAuthService.signInWithEmail(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenAnswer((_) async {
+        when(
+          mockAuthService.signInWithEmail(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenAnswer((_) async {
           return supabase.AuthResponse(session: mockSession, user: mockUser);
         });
 
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.signInWithEmail(
           email: 'test@example.com',
@@ -486,8 +518,9 @@ void main() {
 
       test('refreshSession updates session state', () async {
         when(mockAuthService.currentSession).thenReturn(mockSession);
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         await notifier.refreshSession();
 
@@ -505,14 +538,12 @@ void main() {
 
     group('Auth State Changes', () {
       test('handles auth state changes from stream', () async {
-        when(mockDatabaseService.select(any, columns: anyNamed('columns')))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mockDatabaseService.select(any, columns: anyNamed('columns')),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         authStateController.add(
-          supabase.AuthState(
-            supabase.AuthChangeEvent.signedIn,
-            mockSession,
-          ),
+          supabase.AuthState(supabase.AuthChangeEvent.signedIn, mockSession),
         );
 
         await Future.delayed(const Duration(milliseconds: 100));
@@ -522,10 +553,7 @@ void main() {
 
       test('handles sign out from auth state stream', () async {
         authStateController.add(
-          supabase.AuthState(
-            supabase.AuthChangeEvent.signedOut,
-            null,
-          ),
+          supabase.AuthState(supabase.AuthChangeEvent.signedOut, null),
         );
 
         await Future.delayed(const Duration(milliseconds: 100));

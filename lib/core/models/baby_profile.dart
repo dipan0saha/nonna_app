@@ -113,8 +113,9 @@ class BabyProfile {
     }
     if (actualBirthDate != null &&
         expectedBirthDate != null &&
-        actualBirthDate!
-            .isBefore(expectedBirthDate!.subtract(const Duration(days: 90)))) {
+        actualBirthDate!.isBefore(
+          expectedBirthDate!.subtract(const Duration(days: 90)),
+        )) {
       return 'Actual birth date cannot be more than 90 days before expected date';
     }
     if (actualBirthDate != null && actualBirthDate!.isAfter(DateTime.now())) {

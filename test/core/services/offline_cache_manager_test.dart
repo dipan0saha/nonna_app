@@ -15,8 +15,9 @@ void main() {
     MockCacheService buildCache() {
       final mock = MockCacheService();
       when(mock.get<String>(any)).thenAnswer((_) async => null);
-      when(mock.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
+      when(
+        mock.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
       when(mock.delete(any)).thenAnswer((_) async {});
       return mock;
     }
@@ -51,18 +52,12 @@ void main() {
 
       test('throws StateError on checkConnectivity before initialization', () {
         manager = OfflineCacheManager(cacheService: mockCache);
-        expect(
-          () async => await manager.checkConnectivity(),
-          throwsStateError,
-        );
+        expect(() async => await manager.checkConnectivity(), throwsStateError);
       });
 
       test('throws StateError on processQueue before initialization', () {
         manager = OfflineCacheManager(cacheService: mockCache);
-        expect(
-          () async => await manager.processQueue(),
-          throwsStateError,
-        );
+        expect(() async => await manager.processQueue(), throwsStateError);
       });
 
       test('isInitialized is true after initialize()', () async {
@@ -90,25 +85,29 @@ void main() {
     // -------------------------------------------------------------------------
 
     group('Connectivity', () {
-      test('checkConnectivity returns true when checker returns true',
-          () async {
-        manager = OfflineCacheManager(
-          cacheService: mockCache,
-          connectivityChecker: () async => true,
-        );
-        await manager.initialize();
-        expect(await manager.checkConnectivity(), isTrue);
-      });
+      test(
+        'checkConnectivity returns true when checker returns true',
+        () async {
+          manager = OfflineCacheManager(
+            cacheService: mockCache,
+            connectivityChecker: () async => true,
+          );
+          await manager.initialize();
+          expect(await manager.checkConnectivity(), isTrue);
+        },
+      );
 
-      test('checkConnectivity returns false when checker returns false',
-          () async {
-        manager = OfflineCacheManager(
-          cacheService: mockCache,
-          connectivityChecker: () async => false,
-        );
-        await manager.initialize();
-        expect(await manager.checkConnectivity(), isFalse);
-      });
+      test(
+        'checkConnectivity returns false when checker returns false',
+        () async {
+          manager = OfflineCacheManager(
+            cacheService: mockCache,
+            connectivityChecker: () async => false,
+          );
+          await manager.initialize();
+          expect(await manager.checkConnectivity(), isFalse);
+        },
+      );
 
       test('updateConnectivity toggles isOnline', () async {
         manager = OfflineCacheManager(cacheService: mockCache);
@@ -183,8 +182,9 @@ void main() {
       });
 
       test('getData returns decoded map', () async {
-        when(mockCache.get<String>('data_key'))
-            .thenAnswer((_) async => jsonEncode({'answer': 42}));
+        when(
+          mockCache.get<String>('data_key'),
+        ).thenAnswer((_) async => jsonEncode({'answer': 42}));
         final result = await manager.getData<Map<String, dynamic>>('data_key');
         expect(result, isNotNull);
         expect(result!['answer'], equals(42));
@@ -234,9 +234,9 @@ void main() {
       test('cacheData writes to local cache even when offline', () async {
         // Offline writes are cached locally for immediate reads
         await manager.cacheData('offline_key', {'x': 42});
-        verify(mockCache.put('offline_key', any,
-                ttlMinutes: anyNamed('ttlMinutes')))
-            .called(1);
+        verify(
+          mockCache.put('offline_key', any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(1);
       });
     });
 

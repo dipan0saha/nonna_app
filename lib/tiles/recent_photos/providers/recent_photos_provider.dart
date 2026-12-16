@@ -67,8 +67,9 @@ class RecentPhotosNotifier extends Notifier<RecentPhotosState> {
 
   late final _realtimeService = ref.read(realtimeServiceProvider);
   String? _subscriptionId;
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
+  late final _subscriptionManager = ref.read(
+    realtimeSubscriptionManagerProvider,
+  );
 
   @override
   RecentPhotosState build() {
@@ -151,10 +152,7 @@ class RecentPhotosNotifier extends Notifier<RecentPhotosState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch recent photos: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -195,10 +193,7 @@ class RecentPhotosNotifier extends Notifier<RecentPhotosState> {
 
   /// Refresh photos
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchPhotos(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchPhotos(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   // ==========================================
@@ -256,8 +251,11 @@ class RecentPhotosNotifier extends Notifier<RecentPhotosState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = photos.map((photo) => photo.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -298,7 +296,9 @@ class RecentPhotosNotifier extends Notifier<RecentPhotosState> {
 
   /// Handle real-time update
   void _handleRealtimeUpdate(
-      Map<String, dynamic> payload, String babyProfileId) {
+    Map<String, dynamic> payload,
+    String babyProfileId,
+  ) {
     if (!ref.mounted) return;
     try {
       final eventType = payload['eventType'] as String?;

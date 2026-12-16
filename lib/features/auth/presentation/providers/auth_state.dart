@@ -15,12 +15,7 @@ import '../../../../core/models/user.dart' as app_user;
 ///
 /// Dependencies: None (pure state model)
 
-enum AuthStatus {
-  authenticated,
-  unauthenticated,
-  loading,
-  error,
-}
+enum AuthStatus { authenticated, unauthenticated, loading, error }
 
 /// Auth state model
 class AuthState {

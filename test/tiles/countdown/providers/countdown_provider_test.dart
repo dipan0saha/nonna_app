@@ -30,15 +30,19 @@ void main() {
       // Setup all default mock behaviors BEFORE creating container
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
 
       container = ProviderContainer(
@@ -70,8 +74,9 @@ void main() {
       test('sets loading state while fetching', () async {
         // Setup mock to delay response
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(countdownProvider.notifier);
 
@@ -91,13 +96,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(babyProfileIds: ['profile_1']);
@@ -169,13 +177,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
 
         // Clear interactions before the operation we're testing
         clearInteractions(mocks.database);
@@ -200,20 +211,25 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([futureProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([futureProfile.toJson()]));
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(babyProfileIds: ['profile_1']);
 
         final state = container.read(countdownProvider);
         expect(
-            state.countdowns.first.daysUntilDueDate, greaterThanOrEqualTo(44));
+          state.countdowns.first.daysUntilDueDate,
+          greaterThanOrEqualTo(44),
+        );
         expect(state.countdowns.first.isPastDue, isFalse);
 
         realtimeController.close();
@@ -227,13 +243,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([pastProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([pastProfile.toJson()]));
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(babyProfileIds: ['profile_1']);
@@ -245,22 +264,25 @@ void main() {
       });
 
       test('handles multiple babies', () async {
-        final profile2 =
-            sampleProfile.copyWith(id: 'profile_2', name: 'Baby Jack');
+        final profile2 = sampleProfile.copyWith(
+          id: 'profile_2',
+          name: 'Baby Jack',
+        );
 
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  sampleProfile.toJson(),
-                  profile2.toJson(),
-                ]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(mocks.database.select(any)).thenAnswer(
+          (_) =>
+              FakePostgrestBuilder([sampleProfile.toJson(), profile2.toJson()]),
+        );
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(
@@ -285,13 +307,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
 
         // Clear interactions before the operation we're testing
         clearInteractions(mocks.database);
@@ -312,13 +337,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(babyProfileIds: ['profile_1']);
@@ -339,13 +367,14 @@ void main() {
               daysUntilDueDate: 60,
               isPastDue: false,
               formattedCountdown: '60 days',
-            )
+            ),
           ],
         );
 
         expect(
-            container.read(countdownProvider).countdowns.first.daysUntilDueDate,
-            greaterThan(initialDays));
+          container.read(countdownProvider).countdowns.first.daysUntilDueDate,
+          greaterThan(initialDays),
+        );
 
         realtimeController.close();
       });
@@ -366,13 +395,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleProfile.toJson()]));
 
         final notifier = container.read(countdownProvider.notifier);
         await notifier.fetchCountdowns(babyProfileIds: ['profile_1']);

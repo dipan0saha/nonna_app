@@ -9,9 +9,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ErrorView(message: errorMessage),
-          ),
+          home: Scaffold(body: ErrorView(message: errorMessage)),
         ),
       );
 
@@ -21,9 +19,7 @@ void main() {
     testWidgets('displays default title when not specified', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ErrorView(message: 'Error message'),
-          ),
+          home: Scaffold(body: ErrorView(message: 'Error message')),
         ),
       );
 
@@ -36,10 +32,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ErrorView(
-              message: 'Error message',
-              title: customTitle,
-            ),
+            body: ErrorView(message: 'Error message', title: customTitle),
           ),
         ),
       );
@@ -50,9 +43,7 @@ void main() {
     testWidgets('displays error icon by default', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ErrorView(message: 'Error message'),
-          ),
+          home: Scaffold(body: ErrorView(message: 'Error message')),
         ),
       );
 
@@ -65,10 +56,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ErrorView(
-              message: 'Error message',
-              icon: customIcon,
-            ),
+            body: ErrorView(message: 'Error message', icon: customIcon),
           ),
         ),
       );
@@ -100,9 +88,7 @@ void main() {
     testWidgets('hides retry button when onRetry is null', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ErrorView(message: 'Error message'),
-          ),
+          home: Scaffold(body: ErrorView(message: 'Error message')),
         ),
       );
 
@@ -112,9 +98,7 @@ void main() {
     testWidgets('is centered on screen', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ErrorView(message: 'Error message'),
-          ),
+          home: Scaffold(body: ErrorView(message: 'Error message')),
         ),
       );
 
@@ -134,15 +118,11 @@ void main() {
           theme: ThemeData(
             colorScheme: const ColorScheme.light(error: errorColor),
           ),
-          home: const Scaffold(
-            body: ErrorView(message: 'Error message'),
-          ),
+          home: const Scaffold(body: ErrorView(message: 'Error message')),
         ),
       );
 
-      final icon = tester.widget<Icon>(
-        find.byIcon(Icons.error_outline),
-      );
+      final icon = tester.widget<Icon>(find.byIcon(Icons.error_outline));
 
       expect(icon.color, equals(errorColor));
     });
@@ -176,9 +156,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: InlineErrorView(message: errorMessage),
-          ),
+          home: Scaffold(body: InlineErrorView(message: errorMessage)),
         ),
       );
 
@@ -188,9 +166,7 @@ void main() {
     testWidgets('displays error icon', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: InlineErrorView(message: 'Error'),
-          ),
+          home: Scaffold(body: InlineErrorView(message: 'Error')),
         ),
       );
 
@@ -221,9 +197,7 @@ void main() {
     testWidgets('hides retry button when onRetry is null', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: InlineErrorView(message: 'Error'),
-          ),
+          home: Scaffold(body: InlineErrorView(message: 'Error')),
         ),
       );
 
@@ -234,15 +208,11 @@ void main() {
     testWidgets('displays in a container with border', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: InlineErrorView(message: 'Error'),
-          ),
+          home: Scaffold(body: InlineErrorView(message: 'Error')),
         ),
       );
 
-      final container = tester.widget<Container>(
-        find.byType(Container).first,
-      );
+      final container = tester.widget<Container>(find.byType(Container).first);
 
       expect(container.decoration, isA<BoxDecoration>());
       final decoration = container.decoration as BoxDecoration;
@@ -253,9 +223,7 @@ void main() {
     testWidgets('uses Row layout', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: InlineErrorView(message: 'Error'),
-          ),
+          home: Scaffold(body: InlineErrorView(message: 'Error')),
         ),
       );
 
@@ -268,10 +236,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: InlineErrorView(
-              message: 'Error',
-              onRetry: () => callCount++,
-            ),
+            body: InlineErrorView(message: 'Error', onRetry: () => callCount++),
           ),
         ),
       );

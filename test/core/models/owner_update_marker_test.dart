@@ -100,10 +100,7 @@ void main() {
 
       test('returns error for reason exceeding 500 characters', () {
         final invalid = marker.copyWith(reason: 'a' * 501);
-        expect(
-          invalid.validate(),
-          'Reason must be 500 characters or less',
-        );
+        expect(invalid.validate(), 'Reason must be 500 characters or less');
       });
 
       test('accepts reason with exactly 500 characters', () {
@@ -139,10 +136,12 @@ void main() {
         expect(marker.needsRefresh(lastFetched), false);
       });
 
-      test('returns false when tiles were updated at the same time as fetch',
-          () {
-        expect(marker.needsRefresh(tilesLastUpdated), false);
-      });
+      test(
+        'returns false when tiles were updated at the same time as fetch',
+        () {
+          expect(marker.needsRefresh(tilesLastUpdated), false);
+        },
+      );
     });
 
     group('copyWith', () {

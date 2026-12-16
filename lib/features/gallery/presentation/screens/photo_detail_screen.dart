@@ -17,11 +17,8 @@ import 'package:nonna_app/core/models/user.dart';
 import 'package:nonna_app/flutter_gen/gen_l10n/app_localizations.dart';
 
 class PhotoDetailScreen extends ConsumerStatefulWidget {
-  const PhotoDetailScreen({
-    super.key,
-    this.photo,
-    this.photoId,
-  }) : assert(
+  const PhotoDetailScreen({super.key, this.photo, this.photoId})
+      : assert(
           photo != null || photoId != null,
           'Either photo or photoId must be supplied',
         );
@@ -69,10 +66,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final userId = ref.read(authProvider).user?.id;
-      ref.read(photoDetailProvider.notifier).initialize(
-            photo: photo,
-            userId: userId,
-          );
+      ref
+          .read(photoDetailProvider.notifier)
+          .initialize(photo: photo, userId: userId);
       ref.read(photoCommentsProvider.notifier).loadComments(photo.id);
     });
   }
@@ -153,8 +149,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                         separatorBuilder: (_, __) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final User user = users[index];
-                          final hasRasterAvatar =
-                              _isRasterAvatarUrl(user.avatarUrl);
+                          final hasRasterAvatar = _isRasterAvatarUrl(
+                            user.avatarUrl,
+                          );
                           final initial = user.displayName.isNotEmpty
                               ? user.displayName[0].toUpperCase()
                               : '?';
@@ -180,22 +177,23 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Failed to load squishes. Please try again.')),
+          content: Text('Failed to load squishes. Please try again.'),
+        ),
       );
     }
   }
 
   Future<void> _toggleSquish() async {
     final userId = ref.read(authProvider).user?.id;
-    final success = await ref.read(photoDetailProvider.notifier).toggleSquish(
-          photo: _resolvedPhoto!,
-          userId: userId,
-        );
+    final success = await ref
+        .read(photoDetailProvider.notifier)
+        .toggleSquish(photo: _resolvedPhoto!, userId: userId);
     if (!success) {
       final error = ref.read(photoDetailProvider).error;
       if (error != null && mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error)));
         ref.read(photoDetailProvider.notifier).clearError();
       }
     }
@@ -208,15 +206,15 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
       return;
     }
 
-    final updated = await ref.read(photoDetailProvider.notifier).updateCaption(
-          photo: _resolvedPhoto!,
-          caption: newCaption,
-        );
+    final updated = await ref
+        .read(photoDetailProvider.notifier)
+        .updateCaption(photo: _resolvedPhoto!, caption: newCaption);
     if (!updated) {
       final error = ref.read(photoDetailProvider).error;
       if (error != null && mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error)));
         ref.read(photoDetailProvider.notifier).clearError();
       }
       return;
@@ -229,8 +227,10 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(
-                AppLocalizations.of(context).gallery_captionUpdatedSuccess)),
+          content: Text(
+            AppLocalizations.of(context).gallery_captionUpdatedSuccess,
+          ),
+        ),
       );
     }
   }
@@ -250,7 +250,8 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
     }
     if (_resolveError != null) {
       return Scaffold(
-          body: Center(child: Text('Failed to load photo: $_resolveError')));
+        body: Center(child: Text('Failed to load photo: $_resolveError')),
+      );
     }
     final l10n = AppLocalizations.of(context);
     final detailState = ref.watch(photoDetailProvider);
@@ -274,7 +275,8 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                   builder: (context) => AlertDialog(
                     title: const Text('Delete Photo'),
                     content: const Text(
-                        'Are you sure you want to delete this photo?'),
+                      'Are you sure you want to delete this photo?',
+                    ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),
@@ -282,9 +284,12 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context, true),
-                        child: Text(l10n.common_delete,
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.error)),
+                        child: Text(
+                          l10n.common_delete,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -294,7 +299,7 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                   final success = await ref
                       .read(photoDetailProvider.notifier)
                       .deletePhoto(photo: _resolvedPhoto!);
-                  if (success && mounted) {
+                  if (success && context.mounted) {
                     Navigator.of(context).pop();
                   }
                 }
@@ -319,9 +324,7 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                 future: _imageUrlFuture,
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
+                    return const Center(child: CircularProgressIndicator());
                   }
 
                   return InteractiveViewer(
@@ -330,12 +333,14 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                     child: CachedNetworkImage(
                       imageUrl: snapshot.data!,
                       fit: BoxFit.contain,
-                      placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(),
-                      ),
+                      placeholder: (context, url) =>
+                          const Center(child: CircularProgressIndicator()),
                       errorWidget: (context, url, error) => const Center(
-                        child: Icon(Icons.broken_image,
-                            color: Colors.white54, size: 50),
+                        child: Icon(
+                          Icons.broken_image,
+                          color: Colors.white54,
+                          size: 50,
+                        ),
                       ),
                     ),
                   );
@@ -379,8 +384,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                         suffixIcon: detailState.isSavingCaption
                             ? const Padding(
                                 padding: EdgeInsets.all(12.0),
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : null,
                       ),
@@ -439,8 +445,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                   // Uploaded date
                   Text(
                     l10n.gallery_uploadedDate(
-                      DateFormat('MMM d, yyyy')
-                          .format(_resolvedPhoto!.createdAt),
+                      DateFormat(
+                        'MMM d, yyyy',
+                      ).format(_resolvedPhoto!.createdAt),
                     ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -478,8 +485,8 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                           width: 16,
                           height: 16,
                           child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      ]
+                        ),
+                      ],
                     ],
                   ),
                   AppSpacing.verticalGapL,
@@ -552,8 +559,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                         Row(
                           children: [
                             Text(
-                              DateFormat('MMM d, h:mm a')
-                                  .format(comment.createdAt),
+                              DateFormat(
+                                'MMM d, h:mm a',
+                              ).format(comment.createdAt),
                               style: Theme.of(context).textTheme.labelSmall,
                             ),
                             if (isAuthor) ...[
@@ -571,8 +579,10 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
                             ],
                             if (canDelete) ...[
                               IconButton(
-                                icon:
-                                    const Icon(Icons.delete_outline, size: 14),
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  size: 14,
+                                ),
                                 onPressed: () => _deleteComment(comment.id),
                                 visualDensity: VisualDensity.compact,
                               ),
@@ -644,9 +654,9 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
 
     final userId = ref.read(authProvider).user?.id;
     if (userId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.gallery_loginToComment)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.gallery_loginToComment)));
       return;
     }
 
@@ -654,13 +664,17 @@ class _PhotoDetailScreenState extends ConsumerState<PhotoDetailScreen> {
 
     if (_isEditingComment && _editingCommentId != null) {
       final updated = await notifier.updateComment(
-          photoId: _resolvedPhoto!.id,
-          commentId: _editingCommentId!,
-          body: body);
+        photoId: _resolvedPhoto!.id,
+        commentId: _editingCommentId!,
+        body: body,
+      );
       if (!updated) return;
     } else {
       final added = await notifier.addComment(
-          photoId: _resolvedPhoto!.id, userId: userId, body: body);
+        photoId: _resolvedPhoto!.id,
+        userId: userId,
+        body: body,
+      );
       if (!added) return;
 
       _refreshParentProviders();

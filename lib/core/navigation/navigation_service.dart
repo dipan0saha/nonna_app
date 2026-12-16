@@ -68,5 +68,6 @@ class NavigationService {
 }
 
 /// Riverpod provider for [NavigationService].
-final navigationServiceProvider =
-    Provider<NavigationService>((_) => const NavigationService._());
+final navigationServiceProvider = Provider<NavigationService>(
+  (_) => const NavigationService._(),
+);

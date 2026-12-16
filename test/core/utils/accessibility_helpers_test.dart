@@ -79,12 +79,12 @@ void main() {
         );
 
         final constrainedBox = tester
-            .widgetList<ConstrainedBox>(
-              find.byType(ConstrainedBox),
-            )
-            .firstWhere((box) =>
-                box.constraints.minWidth == 44.0 &&
-                box.constraints.minHeight == 44.0);
+            .widgetList<ConstrainedBox>(find.byType(ConstrainedBox))
+            .firstWhere(
+              (box) =>
+                  box.constraints.minWidth == 44.0 &&
+                  box.constraints.minHeight == 44.0,
+            );
 
         expect(constrainedBox.constraints.minWidth, 44.0);
         expect(constrainedBox.constraints.minHeight, 44.0);
@@ -176,24 +176,21 @@ void main() {
       testWidgets('loadingIndicator has appropriate label', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
-            home: AccessibilityHelpers.loadingIndicator(
-              label: 'Loading data',
-            ),
+            home: AccessibilityHelpers.loadingIndicator(label: 'Loading data'),
           ),
         );
 
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
-        final semantics =
-            tester.getSemantics(find.byType(CircularProgressIndicator));
+        final semantics = tester.getSemantics(
+          find.byType(CircularProgressIndicator),
+        );
         expect(semantics.label, 'Loading data');
       });
 
       testWidgets('errorMessage has error prefix', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
-            home: AccessibilityHelpers.errorMessage(
-              message: 'Invalid input',
-            ),
+            home: AccessibilityHelpers.errorMessage(message: 'Invalid input'),
           ),
         );
 
@@ -221,12 +218,7 @@ void main() {
           MaterialApp(
             home: AccessibilityHelpers.group(
               label: 'User settings',
-              child: const Column(
-                children: [
-                  Text('Name'),
-                  Text('Email'),
-                ],
-              ),
+              child: const Column(children: [Text('Name'), Text('Email')]),
             ),
           ),
         );
@@ -235,15 +227,14 @@ void main() {
         expect(semantics.label, 'User settings');
       });
 
-      testWidgets('hideFromSemantics excludes decorative elements',
-          (tester) async {
+      testWidgets('hideFromSemantics excludes decorative elements', (
+        tester,
+      ) async {
         const testIcon = Icon(Icons.star);
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: AccessibilityHelpers.hideFromSemantics(
-                testIcon,
-              ),
+              body: AccessibilityHelpers.hideFromSemantics(testIcon),
             ),
           ),
         );
@@ -278,8 +269,9 @@ void main() {
           MaterialApp(
             home: Builder(
               builder: (context) {
-                final enabled =
-                    AccessibilityHelpers.isScreenReaderEnabled(context);
+                final enabled = AccessibilityHelpers.isScreenReaderEnabled(
+                  context,
+                );
                 expect(enabled, isA<bool>());
                 return const SizedBox();
               },
@@ -307,8 +299,9 @@ void main() {
           MaterialApp(
             home: Builder(
               builder: (context) {
-                final disabled =
-                    AccessibilityHelpers.shouldDisableAnimations(context);
+                final disabled = AccessibilityHelpers.shouldDisableAnimations(
+                  context,
+                );
                 expect(disabled, isA<bool>());
                 return const SizedBox();
               },
@@ -317,14 +310,16 @@ void main() {
         );
       });
 
-      testWidgets('getAccessibilityTextScale returns scale factor',
-          (tester) async {
+      testWidgets('getAccessibilityTextScale returns scale factor', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             home: Builder(
               builder: (context) {
-                final scale =
-                    AccessibilityHelpers.getAccessibilityTextScale(context);
+                final scale = AccessibilityHelpers.getAccessibilityTextScale(
+                  context,
+                );
                 expect(scale, greaterThan(0));
                 return const SizedBox();
               },
@@ -388,8 +383,9 @@ void main() {
           ),
         );
 
-        final semantics =
-            tester.getSemantics(find.byType(LinearProgressIndicator));
+        final semantics = tester.getSemantics(
+          find.byType(LinearProgressIndicator),
+        );
         expect(semantics.value, contains('75'));
       });
     });

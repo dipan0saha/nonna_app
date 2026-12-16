@@ -104,11 +104,13 @@ void main() {
     });
 
     group('copyWith', () {
-      test('creates a copy with all fields unchanged when no params provided',
-          () {
-        final copy = userStats.copyWith();
-        expect(copy, userStats);
-      });
+      test(
+        'creates a copy with all fields unchanged when no params provided',
+        () {
+          final copy = userStats.copyWith();
+          expect(copy, userStats);
+        },
+      );
 
       test('updates eventsAttendedCount only', () {
         final copy = userStats.copyWith(eventsAttendedCount: 10);

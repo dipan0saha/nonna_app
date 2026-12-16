@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/photo.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -38,15 +39,17 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
-      body: RecentPhotosTile(
-        photos: photos,
-        isLoading: isLoading,
-        error: error,
-        onPhotoTap: onPhotoTap,
-        onRefresh: onRefresh,
-        onViewAll: onViewAll,
+      body: SingleChildScrollView(
+        child: RecentPhotosTile(
+          photos: photos,
+          isLoading: isLoading,
+          error: error,
+          onPhotoTap: onPhotoTap,
+          onRefresh: onRefresh,
+          onViewAll: onViewAll,
+        ),
       ),
     ),
   );
@@ -101,17 +104,15 @@ void main() {
       Photo? tappedPhoto;
       final item = _makeItem();
       await tester.pumpWidget(
-        _buildWidget(
-          photos: [item],
-          onPhotoTap: (p) => tappedPhoto = p,
-        ),
+        _buildWidget(photos: [item], onPhotoTap: (p) => tappedPhoto = p),
       );
       await tester.tap(find.byKey(const Key('photo_item_p1')));
       expect(tappedPhoto, equals(item.photo));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(find.byKey(const Key('recent_photos_view_all')), findsOneWidget);
     });
@@ -131,7 +132,10 @@ void main() {
     testWidgets('shows caption when photo has one', (tester) async {
       final item = _makeItem(caption: 'First smile');
       await tester.pumpWidget(_buildWidget(photos: [item]));
-      expect(find.text('First smile'), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byKey(const Key('photo_item_p1'))).label,
+        'First smile',
+      );
     });
 
     testWidgets('error retry calls onRefresh', (tester) async {
@@ -143,16 +147,18 @@ void main() {
       expect(called, isTrue);
     });
 
-    testWidgets('shows squish count overlay when squishCount > 0',
-        (tester) async {
+    testWidgets('shows squish count overlay when squishCount > 0', (
+      tester,
+    ) async {
       final item = _makeItem(id: 'p1', squishCount: 5);
       await tester.pumpWidget(_buildWidget(photos: [item]));
       expect(find.byKey(const Key('squish_count_p1')), findsOneWidget);
       expect(find.text('5'), findsOneWidget);
     });
 
-    testWidgets('hides squish count overlay when squishCount is 0',
-        (tester) async {
+    testWidgets('hides squish count overlay when squishCount is 0', (
+      tester,
+    ) async {
       final item = _makeItem(id: 'p1', squishCount: 0);
       await tester.pumpWidget(_buildWidget(photos: [item]));
       expect(find.byKey(const Key('squish_count_p1')), findsNothing);

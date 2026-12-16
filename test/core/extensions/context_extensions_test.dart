@@ -5,15 +5,10 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 void main() {
   group('ContextExtensions', () {
     // Helper to create a widget with context
-    Widget buildTestWidget({
-      required Widget child,
-      ThemeData? theme,
-    }) {
+    Widget buildTestWidget({required Widget child, ThemeData? theme}) {
       return MaterialApp(
         theme: theme ?? ThemeData.light(),
-        home: Scaffold(
-          body: child,
-        ),
+        home: Scaffold(body: child),
       );
     }
 
@@ -420,8 +415,9 @@ void main() {
         expect(capturedPadding, isNotNull);
       });
 
-      testWidgets('isKeyboardVisible returns false when no keyboard',
-          (tester) async {
+      testWidgets('isKeyboardVisible returns false when no keyboard', (
+        tester,
+      ) async {
         late bool isVisible;
 
         await tester.pumpWidget(
@@ -438,8 +434,9 @@ void main() {
         expect(isVisible, false);
       });
 
-      testWidgets('isKeyboardVisible returns true with keyboard',
-          (tester) async {
+      testWidgets('isKeyboardVisible returns true with keyboard', (
+        tester,
+      ) async {
         // Pump widget first
         await tester.pumpWidget(
           buildTestWidget(
@@ -514,9 +511,7 @@ void main() {
                 return ElevatedButton(
                   onPressed: () {
                     context.push(
-                      MaterialPageRoute(
-                        builder: (_) => const Text('New Page'),
-                      ),
+                      MaterialPageRoute(builder: (_) => const Text('New Page')),
                     );
                   },
                   child: const Text('Push'),
@@ -535,9 +530,7 @@ void main() {
       testWidgets('pushNamed navigates to named route', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
-            routes: {
-              '/test': (context) => const Text('Test Route'),
-            },
+            routes: {'/test': (context) => const Text('Test Route')},
             home: Builder(
               builder: (context) {
                 return ElevatedButton(
@@ -635,8 +628,9 @@ void main() {
         expect(find.text('Error message'), findsOneWidget);
       });
 
-      testWidgets('showSuccessSnackBar displays success snackbar',
-          (tester) async {
+      testWidgets('showSuccessSnackBar displays success snackbar', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           buildTestWidget(
             child: Builder(
@@ -735,9 +729,8 @@ void main() {
                 return ElevatedButton(
                   onPressed: () {
                     context.showDialogCustom(
-                      builder: (_) => const AlertDialog(
-                        title: Text('Test Dialog'),
-                      ),
+                      builder: (_) =>
+                          const AlertDialog(title: Text('Test Dialog')),
                     );
                   },
                   child: const Text('Show Dialog'),
@@ -851,8 +844,9 @@ void main() {
         addTearDown(tester.view.reset);
       });
 
-      testWidgets('responsive returns correct value for mobile',
-          (tester) async {
+      testWidgets('responsive returns correct value for mobile', (
+        tester,
+      ) async {
         late String result;
 
         tester.view.physicalSize = const Size(400, 800);
@@ -878,8 +872,9 @@ void main() {
         addTearDown(tester.view.reset);
       });
 
-      testWidgets('responsive returns correct value for tablet',
-          (tester) async {
+      testWidgets('responsive returns correct value for tablet', (
+        tester,
+      ) async {
         late String result;
 
         tester.view.physicalSize = const Size(700, 1000);
@@ -905,8 +900,9 @@ void main() {
         addTearDown(tester.view.reset);
       });
 
-      testWidgets('responsive returns correct value for desktop',
-          (tester) async {
+      testWidgets('responsive returns correct value for desktop', (
+        tester,
+      ) async {
         late String result;
 
         tester.view.physicalSize = const Size(1200, 800);
@@ -932,8 +928,9 @@ void main() {
         addTearDown(tester.view.reset);
       });
 
-      testWidgets('responsive falls back to mobile when tablet not specified',
-          (tester) async {
+      testWidgets('responsive falls back to mobile when tablet not specified', (
+        tester,
+      ) async {
         late String result;
 
         tester.view.physicalSize = const Size(700, 1000);
@@ -983,7 +980,7 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
-            locale: const Locale('es', 'ES'),
+            locale: const Locale('en', 'US'),
             home: Builder(
               builder: (context) {
                 languageCode = context.languageCode;
@@ -993,7 +990,6 @@ void main() {
           ),
         );
 
-        // In tests without proper localization delegates, defaults to 'en'
         expect(languageCode, 'en');
       });
     });

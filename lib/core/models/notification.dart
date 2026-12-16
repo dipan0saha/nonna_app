@@ -54,7 +54,8 @@ class Notification {
     final parsedPayload = json['payload'] != null
         ? (json['payload'] is String
             ? Map<String, dynamic>.from(
-                jsonDecode(json['payload'] as String) as Map)
+                jsonDecode(json['payload'] as String) as Map,
+              )
             : Map<String, dynamic>.from(json['payload'] as Map))
         : null;
 

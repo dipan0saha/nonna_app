@@ -18,15 +18,21 @@ void main() {
               items: const [
                 BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
                 BottomNavigationBarItem(
-                    icon: Icon(Icons.settings), label: 'Settings'),
+                  icon: Icon(Icons.settings),
+                  label: 'Settings',
+                ),
               ],
             ),
             navigationRail: NavigationRail(
               destinations: const [
                 NavigationRailDestination(
-                    icon: Icon(Icons.home), label: Text('Home')),
+                  icon: Icon(Icons.home),
+                  label: Text('Home'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.settings), label: Text('Settings')),
+                  icon: Icon(Icons.settings),
+                  label: Text('Settings'),
+                ),
               ],
               selectedIndex: 0,
             ),
@@ -51,15 +57,21 @@ void main() {
               items: const [
                 BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
                 BottomNavigationBarItem(
-                    icon: Icon(Icons.settings), label: 'Settings'),
+                  icon: Icon(Icons.settings),
+                  label: 'Settings',
+                ),
               ],
             ),
             navigationRail: NavigationRail(
               destinations: const [
                 NavigationRailDestination(
-                    icon: Icon(Icons.home), label: Text('Home')),
+                  icon: Icon(Icons.home),
+                  label: Text('Home'),
+                ),
                 NavigationRailDestination(
-                    icon: Icon(Icons.settings), label: Text('Settings')),
+                  icon: Icon(Icons.settings),
+                  label: Text('Settings'),
+                ),
               ],
               selectedIndex: 0,
             ),
@@ -77,34 +89,31 @@ void main() {
       addTearDown(tester.view.reset);
 
       await tester.pumpWidget(
-        const MaterialApp(
-          home: ResponsiveScaffold(
-            body: Text('Hello World'),
-          ),
-        ),
+        const MaterialApp(home: ResponsiveScaffold(body: Text('Hello World'))),
       );
 
       expect(find.text('Hello World'), findsOneWidget);
     });
 
     testWidgets(
-        'no navigation rail provided — falls back to bottom nav on tablet',
-        (tester) async {
-      tester.view.physicalSize = const Size(800, 1200);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
+      'no navigation rail provided — falls back to bottom nav on tablet',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: ResponsiveScaffold(
-            body: Text('Content'),
-            // navigationRail intentionally omitted
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: ResponsiveScaffold(
+              body: Text('Content'),
+              // navigationRail intentionally omitted
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.byType(NavigationRail), findsNothing);
-      expect(find.text('Content'), findsOneWidget);
-    });
+        expect(find.byType(NavigationRail), findsNothing);
+        expect(find.text('Content'), findsOneWidget);
+      },
+    );
   });
 }

@@ -23,8 +23,9 @@ Widget _buildScreen({
 
 void main() {
   group('EventCreationScreen', () {
-    testWidgets("renders Scaffold with key 'event_creation_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'event_creation_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen());
       expect(find.byKey(const Key('event_creation_screen')), findsOneWidget);
     });
@@ -34,8 +35,9 @@ void main() {
       expect(find.text('New Event'), findsOneWidget);
     });
 
-    testWidgets('renders title, description, and location fields',
-        (tester) async {
+    testWidgets('renders title, description, and location fields', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen());
       expect(find.byKey(const Key('event_title_field')), findsOneWidget);
       expect(find.byKey(const Key('event_description_field')), findsOneWidget);
@@ -58,13 +60,12 @@ void main() {
     testWidgets('calls onCreated after saving valid event', (tester) async {
       var called = false;
       await tester.pumpWidget(
-        _buildScreen(
-          onCreated: () => called = true,
-          onSaveEvent: (_) async {},
-        ),
+        _buildScreen(onCreated: () => called = true, onSaveEvent: (_) async {}),
       );
       await tester.enterText(
-          find.byKey(const Key('event_title_field')), 'Birthday Party');
+        find.byKey(const Key('event_title_field')),
+        'Birthday Party',
+      );
       await tester.tap(find.byKey(const Key('save_event_button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));

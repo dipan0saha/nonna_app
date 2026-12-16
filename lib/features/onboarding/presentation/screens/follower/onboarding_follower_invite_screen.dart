@@ -33,10 +33,8 @@ class _OnboardingFollowerInviteScreenState
     super.initState();
     scheduleInvitePreviewLoad(
       WidgetsBinding.instance,
-      () => ensureInvitePreviewLoaded(
-        ref,
-        fallbackPath: OnboardingPath.follower,
-      ),
+      () =>
+          ensureInvitePreviewLoaded(ref, fallbackPath: OnboardingPath.follower),
     );
   }
 
@@ -106,8 +104,9 @@ class _OnboardingFollowerInviteScreenState
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(18),
-                border:
-                    Border.all(color: Theme.of(context).colorScheme.outline),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outline,
+                ),
               ),
               child: Column(
                 children: [
@@ -150,10 +149,8 @@ class _OnboardingFollowerInviteScreenState
             OnboardingPrimaryButton(
               buttonKey: OnboardingIntegrationKeys.followerInviteAccept,
               label: 'Accept Invitation',
-              onPressed: () => navigateFromFollowerInviteAccept(
-                ref: ref,
-                context: context,
-              ),
+              onPressed: () =>
+                  navigateFromFollowerInviteAccept(ref: ref, context: context),
             ),
             OnboardingBottomLink(
               prefix: '',

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nonna_app/core/models/event.dart';
 import 'package:nonna_app/core/models/photo.dart';
 import 'package:nonna_app/core/models/registry_item.dart';
+import 'package:nonna_app/core/di/providers.dart';
 import 'package:nonna_app/core/navigation/navigation_service.dart';
 import 'package:nonna_app/core/services/deep_link_service.dart';
 import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dart';
@@ -34,7 +35,6 @@ import 'package:nonna_app/features/registry/presentation/screens/registry_item_d
 import 'package:nonna_app/features/registry/presentation/screens/registry_item_creation_screen.dart';
 import 'package:nonna_app/features/registry/presentation/screens/registry_item_edit_screen.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
-import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
 import 'package:nonna_app/features/onboarding/presentation/screens/owner/owner_carousel_screen.dart';
 import 'package:nonna_app/features/onboarding/presentation/screens/owner/onboarding_create_baby_screen.dart';
 import 'package:nonna_app/features/onboarding/presentation/screens/owner/onboarding_first_moment_screen.dart';
@@ -54,10 +54,12 @@ import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_auth
 
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart';
 
+import 'app_startup_screen.dart';
 import 'route_guards.dart';
 
 /// Route name constants.
 abstract class AppRoutes {
+  static const startup = '/startup';
   static const home = '/home';
   static const login = '/login';
   static const signup = '/signup';
@@ -124,10 +126,12 @@ abstract class AppRoutes {
 // ---------------------------------------------------------------------------
 final _shellHomeKey = GlobalKey<NavigatorState>(debugLabel: 'shellHome');
 final _shellGalleryKey = GlobalKey<NavigatorState>(debugLabel: 'shellGallery');
-final _shellCalendarKey =
-    GlobalKey<NavigatorState>(debugLabel: 'shellCalendar');
-final _shellRegistryKey =
-    GlobalKey<NavigatorState>(debugLabel: 'shellRegistry');
+final _shellCalendarKey = GlobalKey<NavigatorState>(
+  debugLabel: 'shellCalendar',
+);
+final _shellRegistryKey = GlobalKey<NavigatorState>(
+  debugLabel: 'shellRegistry',
+);
 final _shellFunKey = GlobalKey<NavigatorState>(debugLabel: 'shellFun');
 
 /// ChangeNotifier used as [GoRouter.refreshListenable].
@@ -159,9 +163,11 @@ List<RouteBase> get _routes => [
       // -----------------------------------------------------------------------
       // Root redirect
       // -----------------------------------------------------------------------
+      GoRoute(path: '/', redirect: (_, __) => AppRoutes.home),
+
       GoRoute(
-        path: '/',
-        redirect: (_, __) => AppRoutes.home,
+        path: AppRoutes.startup,
+        builder: (context, state) => const AppStartupScreen(),
       ),
 
       // -----------------------------------------------------------------------
@@ -169,15 +175,13 @@ List<RouteBase> get _routes => [
       // -----------------------------------------------------------------------
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => LoginScreen(
-          onSignUpTap: () => context.go(AppRoutes.signup),
-        ),
+        builder: (context, state) =>
+            LoginScreen(onSignUpTap: () => context.go(AppRoutes.signup)),
       ),
       GoRoute(
         path: AppRoutes.signup,
-        builder: (context, state) => SignupScreen(
-          onLoginTap: () => context.go(AppRoutes.login),
-        ),
+        builder: (context, state) =>
+            SignupScreen(onLoginTap: () => context.go(AppRoutes.login)),
       ),
       GoRoute(
         path: AppRoutes.roleSelection,
@@ -195,46 +199,38 @@ List<RouteBase> get _routes => [
       GoRoute(
         path: AppRoutes.onboardingSignup,
         builder: (context, state) => _onboardingPage(
-          OnboardingSignupScreen(
-            path: onboardingPathFromRoute(state.uri),
-          ),
+          OnboardingSignupScreen(path: onboardingPathFromRoute(state.uri)),
         ),
       ),
       GoRoute(
         path: AppRoutes.onboardingLogin,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingLoginScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingLoginScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingEmailVerify,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingEmailVerifyScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingEmailVerifyScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingCompleteProfile,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingCompleteProfileScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingCompleteProfileScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingOwnerCreateBaby,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingCreateBabyScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingCreateBabyScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingOwnerFirstMoment,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingFirstMomentScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingFirstMomentScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingOwnerInvite,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingBatchInviteScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingBatchInviteScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingFollowerInvite,
@@ -248,27 +244,23 @@ List<RouteBase> get _routes => [
       ),
       GoRoute(
         path: AppRoutes.onboardingConfirmRelationship,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingRelationshipScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingRelationshipScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingFollowerCarousel,
-        builder: (context, state) => _onboardingPage(
-          const FollowerCarouselScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const FollowerCarouselScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingWrongEmail,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingWrongEmailScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingWrongEmailScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboardingCoOwnerWelcome,
-        builder: (context, state) => _onboardingPage(
-          const OnboardingCoOwnerWelcomeScreen(),
-        ),
+        builder: (context, state) =>
+            _onboardingPage(const OnboardingCoOwnerWelcomeScreen()),
       ),
 
       // -----------------------------------------------------------------------
@@ -301,20 +293,19 @@ List<RouteBase> get _routes => [
           currentUserId: _extraString(state, 'currentUserId'),
           onEditTap: () {
             context.push(
-              AppRoutes.babyProfileEdit
-                  .replaceFirst(':id', _extraString(state, 'babyProfileId')),
-              extra: {
-                'currentUserId': _extraString(state, 'currentUserId'),
-              },
+              AppRoutes.babyProfileEdit.replaceFirst(
+                ':id',
+                _extraString(state, 'babyProfileId'),
+              ),
+              extra: {'currentUserId': _extraString(state, 'currentUserId')},
             );
           },
         ),
         routes: [
           GoRoute(
             path: 'create',
-            builder: (context, state) => CreateBabyProfileScreen(
-              userId: _extraString(state, 'userId'),
-            ),
+            builder: (context, state) =>
+                CreateBabyProfileScreen(userId: _extraString(state, 'userId')),
           ),
           GoRoute(
             path: ':id/edit',
@@ -537,8 +528,7 @@ List<RouteBase> get _routes => [
 ///   auth state changes.
 final appRouter = GoRouter(
   navigatorKey: NavigationService.navigatorKey,
-  initialLocation:
-      DeepLinkService.initialRoute ?? AppRoutes.onboardingOwnerCarousel,
+  initialLocation: DeepLinkService.initialRoute ?? AppRoutes.startup,
   refreshListenable: routerRefreshNotifier,
   redirect: RouteGuards.authRedirect,
   routes: _routes,
@@ -554,13 +544,13 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen<bool>(isAuthenticatedProvider, (_, __) {
     routerRefreshNotifier.notify();
   });
+  ref.listen<bool>(appStartupReadyProvider, (_, __) {
+    routerRefreshNotifier.notify();
+  });
   ref.listen(onboardingCoordinatorProvider, (_, __) {
     routerRefreshNotifier.notify();
   });
   ref.listen(isOnboardingCompletedProvider, (_, __) {
-    routerRefreshNotifier.notify();
-  });
-  ref.listen(userHasBabyMembershipsProvider, (_, __) {
     routerRefreshNotifier.notify();
   });
   return appRouter;

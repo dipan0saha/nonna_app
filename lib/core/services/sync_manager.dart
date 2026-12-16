@@ -266,7 +266,8 @@ class SyncManager {
     // so a new failure sequence starts from the base delay again.
     final delay = _baseRetryDelay * (1 << _retryCount); // 2s, 4s, 8s …
     debugPrint(
-        '🔁 Scheduling retry ${_retryCount + 1}/$_maxRetries in ${delay.inSeconds}s');
+      '🔁 Scheduling retry ${_retryCount + 1}/$_maxRetries in ${delay.inSeconds}s',
+    );
 
     _retryTimer?.cancel();
     _retryTimer = Timer(delay, () async {
@@ -324,14 +325,12 @@ class SyncManager {
     });
 
     debugPrint(
-        '🔄 Background sync started (interval: ${syncInterval.inMinutes}min)');
+      '🔄 Background sync started (interval: ${syncInterval.inMinutes}min)',
+    );
   }
 
   void _handleSyncFailure(String message) {
-    _lastError = SyncError(
-      message: message,
-      timestamp: DateTime.now(),
-    );
+    _lastError = SyncError(message: message, timestamp: DateTime.now());
     _setSyncStatus(SyncStatus.error);
     debugPrint('❌ Sync failed: $message');
     retrySync();

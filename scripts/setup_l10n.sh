@@ -5,7 +5,7 @@
 
 set -e
 
-echo "🌍 Nonna App - Localization Setup"
+echo "🌍 Nonna App - Localization Setup (English-only)"
 echo "=================================="
 echo ""
 

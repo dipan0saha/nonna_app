@@ -90,16 +90,12 @@ Widget _buildScreen(
 void main() {
   group('CalendarScreen', () {
     testWidgets('renders app bar with title Calendar', (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(CalendarScreenState()),
-      );
+      await tester.pumpWidget(_buildScreen(CalendarScreenState()));
       expect(find.text('Calendar'), findsOneWidget);
     });
 
     testWidgets('renders CalendarWidget', (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(CalendarScreenState()),
-      );
+      await tester.pumpWidget(_buildScreen(CalendarScreenState()));
       expect(find.byType(CalendarWidget), findsOneWidget);
     });
 
@@ -125,8 +121,9 @@ void main() {
       expect(find.text('Load failed'), findsOneWidget);
     });
 
-    testWidgets('hides selected-date label when no events for selected date',
-        (tester) async {
+    testWidgets('hides selected-date label when no events for selected date', (
+      tester,
+    ) async {
       final selectedDate = DateTime(2024, 6, 15);
       final formattedDate = DateFormat('EEEE, MMMM d').format(selectedDate);
 
@@ -143,28 +140,20 @@ void main() {
 
     testWidgets('shows FAB for owner role', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          CalendarScreenState(),
-          userRole: UserRole.owner,
-        ),
+        _buildScreen(CalendarScreenState(), userRole: UserRole.owner),
       );
       expect(find.byKey(const Key('add_event_fab')), findsOneWidget);
     });
 
     testWidgets('does not show FAB for follower role', (tester) async {
       await tester.pumpWidget(
-        _buildScreen(
-          CalendarScreenState(),
-          userRole: UserRole.follower,
-        ),
+        _buildScreen(CalendarScreenState(), userRole: UserRole.follower),
       );
       expect(find.byKey(const Key('add_event_fab')), findsNothing);
     });
 
     testWidgets('does not show FAB when userRole is null', (tester) async {
-      await tester.pumpWidget(
-        _buildScreen(CalendarScreenState()),
-      );
+      await tester.pumpWidget(_buildScreen(CalendarScreenState()));
       expect(find.byKey(const Key('add_event_fab')), findsNothing);
     });
 
@@ -180,25 +169,18 @@ void main() {
           dateKey: [event],
         },
       );
-      await tester.pumpWidget(
-        _buildScreen(
-          state,
-          userRole: UserRole.owner,
-        ),
-      );
+      await tester.pumpWidget(_buildScreen(state, userRole: UserRole.owner));
       await tester.pump();
       expect(find.text('Birthday Party'), findsOneWidget);
       expect(find.byKey(const Key('selected_date_label')), findsOneWidget);
       expect(find.text(formattedDate), findsOneWidget);
     });
 
-    testWidgets('does not render snackbar guard path for follower',
-        (tester) async {
+    testWidgets('does not render snackbar guard path for follower', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        _buildScreen(
-          CalendarScreenState(),
-          userRole: UserRole.follower,
-        ),
+        _buildScreen(CalendarScreenState(), userRole: UserRole.follower),
       );
       await tester.pump();
       expect(find.text('Only owners can add events.'), findsNothing);

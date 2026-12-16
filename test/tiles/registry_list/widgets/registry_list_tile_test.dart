@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:nonna_app/core/enums/user_role.dart';
@@ -98,9 +99,7 @@ Widget _buildWidget(
     routes: [
       GoRoute(
         path: '/',
-        builder: (_, __) => const Scaffold(
-          body: RegistryListSmartTile(),
-        ),
+        builder: (_, __) => const Scaffold(body: RegistryListSmartTile()),
       ),
       GoRoute(
         path: '/registry/item',
@@ -111,11 +110,12 @@ Widget _buildWidget(
 
   return ProviderScope(
     overrides: [
-      registryScreenProvider
-          .overrideWith(() => _FakeRegistryScreenNotifier(registryState)),
+      registryScreenProvider.overrideWith(
+        () => _FakeRegistryScreenNotifier(registryState),
+      ),
       homeScreenProvider.overrideWith(() => _FakeHomeScreenNotifier(homeState)),
     ],
-    child: MaterialApp.router(routerConfig: router),
+    child: localizedMaterialAppRouter(routerConfig: router),
   );
 }
 
@@ -126,21 +126,24 @@ Widget _buildWidget(
 void main() {
   group('RegistryListSmartTile', () {
     testWidgets('shows ShimmerListTile widgets when isLoading', (tester) async {
-      await tester
-          .pumpWidget(_buildWidget(const RegistryScreenState(isLoading: true)));
+      await tester.pumpWidget(
+        _buildWidget(const RegistryScreenState(isLoading: true)),
+      );
       await tester.pump();
       expect(find.byType(ShimmerListTile), findsWidgets);
     });
 
     testWidgets('no root key present during loading state', (tester) async {
-      await tester
-          .pumpWidget(_buildWidget(const RegistryScreenState(isLoading: true)));
+      await tester.pumpWidget(
+        _buildWidget(const RegistryScreenState(isLoading: true)),
+      );
       await tester.pump();
       expect(find.byKey(const Key('registry_list_smart_tile')), findsNothing);
     });
 
-    testWidgets('renders with correct widget key when not loading',
-        (tester) async {
+    testWidgets('renders with correct widget key when not loading', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const RegistryScreenState()));
       await tester.pump();
       expect(find.byKey(const Key('registry_list_smart_tile')), findsOneWidget);
@@ -153,21 +156,28 @@ void main() {
       expect(find.text('Available Items'), findsOneWidget);
     });
 
-    testWidgets('shows Purchased Items section when purchased items exist',
-        (tester) async {
-      final purchased =
-          _makeItemWithStatus(id: 'ri_1', name: 'Crib', isPurchased: true);
-      await tester
-          .pumpWidget(_buildWidget(RegistryScreenState(items: [purchased])));
+    testWidgets('shows Purchased Items section when purchased items exist', (
+      tester,
+    ) async {
+      final purchased = _makeItemWithStatus(
+        id: 'ri_1',
+        name: 'Crib',
+        isPurchased: true,
+      );
+      await tester.pumpWidget(
+        _buildWidget(RegistryScreenState(items: [purchased])),
+      );
       await tester.pump();
       expect(find.text('Purchased Items'), findsOneWidget);
     });
 
-    testWidgets('does not show Purchased Items section when none purchased',
-        (tester) async {
+    testWidgets('does not show Purchased Items section when none purchased', (
+      tester,
+    ) async {
       final available = _makeItemWithStatus(id: 'ri_1', name: 'Stroller');
-      await tester
-          .pumpWidget(_buildWidget(RegistryScreenState(items: [available])));
+      await tester.pumpWidget(
+        _buildWidget(RegistryScreenState(items: [available])),
+      );
       await tester.pump();
       expect(find.text('Purchased Items'), findsNothing);
     });
@@ -179,42 +189,50 @@ void main() {
       expect(find.text('Baby Monitor'), findsOneWidget);
     });
 
-    testWidgets('shows lock icon for item purchased by someone else',
-        (tester) async {
+    testWidgets('shows lock icon for item purchased by someone else', (
+      tester,
+    ) async {
       final purchased = _makeItemWithStatus(
-          id: 'ri_1',
-          name: 'Crib',
-          isPurchased: true,
-          isPurchasedByCurrentUser: false);
-      await tester
-          .pumpWidget(_buildWidget(RegistryScreenState(items: [purchased])));
+        id: 'ri_1',
+        name: 'Crib',
+        isPurchased: true,
+        isPurchasedByCurrentUser: false,
+      );
+      await tester.pumpWidget(
+        _buildWidget(RegistryScreenState(items: [purchased])),
+      );
       await tester.pump();
       expect(find.byIcon(Icons.lock), findsOneWidget);
     });
 
-    testWidgets('shows undo icon for item purchased by current user',
-        (tester) async {
+    testWidgets('shows undo icon for item purchased by current user', (
+      tester,
+    ) async {
       final purchased = _makeItemWithStatus(
-          id: 'ri_1',
-          name: 'Crib',
-          isPurchased: true,
-          isPurchasedByCurrentUser: true);
-      await tester
-          .pumpWidget(_buildWidget(RegistryScreenState(items: [purchased])));
+        id: 'ri_1',
+        name: 'Crib',
+        isPurchased: true,
+        isPurchasedByCurrentUser: true,
+      );
+      await tester.pumpWidget(
+        _buildWidget(RegistryScreenState(items: [purchased])),
+      );
       await tester.pump();
       expect(find.byIcon(Icons.undo), findsOneWidget);
     });
 
-    testWidgets('shows check_circle_outline icon for available item',
-        (tester) async {
+    testWidgets('shows check_circle_outline icon for available item', (
+      tester,
+    ) async {
       final item = _makeItemWithStatus(id: 'ri_1', name: 'Stroller');
       await tester.pumpWidget(_buildWidget(RegistryScreenState(items: [item])));
       await tester.pump();
       expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
     });
 
-    testWidgets('shows empty state widget when items list is empty',
-        (tester) async {
+    testWidgets('shows empty state widget when items list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const RegistryScreenState()));
       await tester.pump();
       expect(find.text('No registry items found'), findsOneWidget);

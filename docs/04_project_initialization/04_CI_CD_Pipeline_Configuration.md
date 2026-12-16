@@ -1,11 +1,13 @@
 # CI/CD Pipeline Configuration
 
+> **Removed September 2026:** GitHub Actions workflows (`.github/workflows/*.yml`), `.pre-commit-config.yaml`, and Makefile `ci` / `pre-commit` / `test-integration*` targets were deleted. Use local `make test`, `scripts/ops_emulator_signoff.sh`, and `scripts/qa_run_automation_gates.sh` for manual QA. The content below is **historical** only.
+
 ## Document Information
 
 **Document Version**: 1.0
 **Last Updated**: January 25, 2026
 **Author**: Technical Lead
-**Status**: Implemented
+**Status**: **Retired** (pipelines removed from repo)
 **Section**: 2.2 - Project Initialization
 
 ## Executive Summary

@@ -57,7 +57,7 @@ Widget _buildScreen(
               displayName: 'John Doe',
               createdAt: DateTime.now(),
               updatedAt: DateTime.now(),
-            )
+            ),
           ]
         : [],
     isPurchasedByCurrentUser: false,
@@ -65,18 +65,18 @@ Widget _buildScreen(
 
   return ProviderScope(
     overrides: [
-      homeScreenProvider.overrideWith(() => _MockHomeScreenNotifier(
-            isOwner ? UserRole.owner : UserRole.follower,
-          )),
-      registryScreenProvider.overrideWith(() => _MockRegistryScreenNotifier(
-            RegistryScreenState(items: [itemWithStatus]),
-          )),
-    ],
-    child: MaterialApp(
-      home: RegistryItemDetailScreen(
-        item: item,
+      homeScreenProvider.overrideWith(
+        () => _MockHomeScreenNotifier(
+          isOwner ? UserRole.owner : UserRole.follower,
+        ),
       ),
-    ),
+      registryScreenProvider.overrideWith(
+        () => _MockRegistryScreenNotifier(
+          RegistryScreenState(items: [itemWithStatus]),
+        ),
+      ),
+    ],
+    child: MaterialApp(home: RegistryItemDetailScreen(item: item)),
   );
 }
 
@@ -116,28 +116,32 @@ void main() {
       expect(find.text('Description:'), findsOneWidget);
     });
 
-    testWidgets('shows purchased status when item is purchased',
-        (tester) async {
+    testWidgets('shows purchased status when item is purchased', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(_makeItem(), isPurchased: true));
       expect(find.text('Purchased'), findsOneWidget);
     });
 
-    testWidgets('shows not purchased status when item is not purchased',
-        (tester) async {
+    testWidgets('shows not purchased status when item is not purchased', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(_makeItem(), isPurchased: false));
       expect(find.text('Not yet purchased'), findsOneWidget);
     });
 
-    testWidgets('shows purchase button for non-owner when not purchased',
-        (tester) async {
+    testWidgets('shows purchase button for non-owner when not purchased', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(_makeItem(), isOwner: false, isPurchased: false),
       );
       expect(find.byKey(const Key('purchase_button')), findsOneWidget);
     });
 
-    testWidgets('shows purchase button for owner when not purchased',
-        (tester) async {
+    testWidgets('shows purchase button for owner when not purchased', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(_makeItem(), isOwner: true, isPurchased: false),
       );

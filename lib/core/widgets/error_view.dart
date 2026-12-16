@@ -100,11 +100,7 @@ class ErrorView extends StatelessWidget {
 /// would be redundant and confusing.
 class InlineErrorView extends ConsumerWidget {
   /// Creates an inline error view.
-  const InlineErrorView({
-    super.key,
-    required this.message,
-    this.onRetry,
-  });
+  const InlineErrorView({super.key, required this.message, this.onRetry});
 
   /// The error message to display
   final String message;
@@ -123,17 +119,11 @@ class InlineErrorView extends ConsumerWidget {
       decoration: BoxDecoration(
         color: context.errorColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppSpacing.xs),
-        border: Border.all(
-          color: context.errorColor.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: context.errorColor.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.error_outline,
-            color: context.errorColor,
-            size: 20,
-          ),
+          Icon(Icons.error_outline, color: context.errorColor, size: 20),
           AppSpacing.horizontalGapS,
           Expanded(
             child: Text(

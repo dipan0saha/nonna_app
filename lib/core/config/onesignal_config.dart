@@ -9,9 +9,7 @@ class OneSignalConfig {
   static String get appId => dotenv.env['ONESIGNAL_APP_ID'] ?? '';
 
   /// Initialize OneSignal
-  static Future<void> initialize({
-    bool requestPermissionOnInit = false,
-  }) async {
+  static Future<void> initialize({bool requestPermissionOnInit = false}) async {
     if (appId.isEmpty) {
       debugPrint('⚠️ OneSignal App ID not found in .env file');
       return;
@@ -117,8 +115,9 @@ class OneSignalConfig {
   static Future<void> sendTags(Map<String, dynamic> tags) async {
     try {
       // Convert all values to strings for OneSignal
-      final stringTags =
-          tags.map((key, value) => MapEntry(key, value.toString()));
+      final stringTags = tags.map(
+        (key, value) => MapEntry(key, value.toString()),
+      );
       OneSignal.User.addTags(stringTags);
       debugPrint('✅ OneSignal tags sent: $tags');
     } catch (e) {

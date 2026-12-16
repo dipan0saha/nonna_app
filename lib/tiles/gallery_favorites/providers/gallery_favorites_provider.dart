@@ -13,16 +13,10 @@ class PhotoWithSquishes {
   final Photo photo;
   final int squishCount;
 
-  const PhotoWithSquishes({
-    required this.photo,
-    required this.squishCount,
-  });
+  const PhotoWithSquishes({required this.photo, required this.squishCount});
 
   Map<String, dynamic> toJson() {
-    return {
-      'photo': photo.toJson(),
-      'squishCount': squishCount,
-    };
+    return {'photo': photo.toJson(), 'squishCount': squishCount};
   }
 
   factory PhotoWithSquishes.fromJson(Map<String, dynamic> json) {
@@ -105,10 +99,7 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
         final cachedFavorites = await _loadFromCache(babyProfileId);
         if (!ref.mounted) return;
         if (cachedFavorites != null && cachedFavorites.isNotEmpty) {
-          state = state.copyWith(
-            favorites: cachedFavorites,
-            isLoading: false,
-          );
+          state = state.copyWith(favorites: cachedFavorites, isLoading: false);
           return;
         }
       }
@@ -121,10 +112,7 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
       await _saveToCache(babyProfileId, favorites);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        favorites: favorites,
-        isLoading: false,
-      );
+      state = state.copyWith(favorites: favorites, isLoading: false);
 
       debugPrint(
         '✅ Loaded ${favorites.length} gallery favorites for profile: $babyProfileId',
@@ -133,19 +121,13 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch gallery favorites: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
   /// Refresh favorites
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchFavorites(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchFavorites(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   /// Fetch users who squished a specific photo, newest first.
@@ -153,10 +135,7 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
     final databaseService = ref.read(databaseServiceProvider);
 
     final squishesResponse = await databaseService
-        .select(
-          SupabaseTables.photoSquishes,
-          columns: 'user_id, created_at',
-        )
+        .select(SupabaseTables.photoSquishes, columns: 'user_id, created_at')
         .eq('photo_id', photoId)
         .order('created_at', ascending: false);
 
@@ -227,10 +206,7 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
     final photosWithSquishes = photos
         .map((photo) {
           final count = squishCounts[photo.id] ?? 0;
-          return PhotoWithSquishes(
-            photo: photo,
-            squishCount: count,
-          );
+          return PhotoWithSquishes(photo: photo, squishCount: count);
         })
         .where((pws) => pws.squishCount >= _minSquishes)
         .toList();
@@ -281,8 +257,11 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
       if (cachedData == null) return null;
 
       return (cachedData as List)
-          .map((json) => PhotoWithSquishes.fromJson(
-              Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) => PhotoWithSquishes.fromJson(
+              Map<String, dynamic>.from(json as Map),
+            ),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
@@ -301,8 +280,11 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = favorites.map((fav) => fav.toJson()).toList();
-      await cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -323,6 +305,5 @@ class GalleryFavoritesNotifier extends Notifier<GalleryFavoritesState> {
 /// await notifier.fetchFavorites(babyProfileId: 'abc');
 /// ```
 final galleryFavoritesProvider = NotifierProvider.autoDispose<
-    GalleryFavoritesNotifier, GalleryFavoritesState>(
-  GalleryFavoritesNotifier.new,
-);
+    GalleryFavoritesNotifier,
+    GalleryFavoritesState>(GalleryFavoritesNotifier.new);

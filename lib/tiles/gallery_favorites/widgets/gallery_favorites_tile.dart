@@ -11,6 +11,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/gallery_favorites/providers/gallery_favorites_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 export 'package:nonna_app/tiles/gallery_favorites/providers/gallery_favorites_provider.dart'
     show PhotoWithSquishes;
@@ -41,7 +42,7 @@ class GalleryFavoritesTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('gallery_favorites_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -79,11 +80,7 @@ class GalleryFavoritesTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -115,11 +112,7 @@ class GalleryFavoritesTile extends StatelessWidget {
 }
 
 class _FavoriteRow extends StatelessWidget {
-  const _FavoriteRow({
-    required this.item,
-    this.onTap,
-    this.onSquishTap,
-  });
+  const _FavoriteRow({required this.item, this.onTap, this.onSquishTap});
 
   final PhotoWithSquishes item;
   final void Function(Photo)? onTap;
@@ -186,11 +179,7 @@ class _FavoriteRow extends StatelessWidget {
 }
 
 class _SquishBadge extends StatelessWidget {
-  const _SquishBadge({
-    super.key,
-    required this.count,
-    this.onTap,
-  });
+  const _SquishBadge({super.key, required this.count, this.onTap});
 
   final int count;
   final VoidCallback? onTap;

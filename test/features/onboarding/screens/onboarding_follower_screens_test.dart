@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nonna_app/core/enums/user_role.dart';
 import 'package:nonna_app/features/baby_profile/presentation/providers/invite_accept_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart';
-import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
 import 'package:nonna_app/features/onboarding/presentation/screens/follower/onboarding_follower_invite_screen.dart';
 import 'package:nonna_app/features/onboarding/presentation/screens/follower/onboarding_relationship_screen.dart';
 import 'package:nonna_app/core/themes/app_theme.dart';
@@ -20,8 +19,9 @@ class _FakeInviteAcceptNotifier extends InviteAcceptNotifier {
 }
 
 void main() {
-  testWidgets('OnboardingFollowerInviteScreen shows prototype copy',
-      (tester) async {
+  testWidgets('OnboardingFollowerInviteScreen shows prototype copy', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -50,8 +50,9 @@ void main() {
     expect(find.text('Accept Invitation'), findsOneWidget);
   });
 
-  testWidgets('OnboardingRelationshipScreen shows relationship badge',
-      (tester) async {
+  testWidgets('OnboardingRelationshipScreen shows relationship badge', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

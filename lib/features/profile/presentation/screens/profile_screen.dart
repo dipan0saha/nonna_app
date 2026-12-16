@@ -56,9 +56,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             backgroundColor: theme.scaffoldBackgroundColor,
             scrolledUnderElevation: 0,
           ),
-          SliverToBoxAdapter(
-            child: _buildBody(state),
-          ),
+          SliverToBoxAdapter(child: _buildBody(state)),
         ],
       ),
     );
@@ -137,10 +135,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     children: [
                       Text(
                         profile.displayName,
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -164,7 +162,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           if (state.stats != null) ...[
             Padding(
               padding: const EdgeInsets.only(
-                  left: AppSpacing.m, bottom: AppSpacing.xs),
+                left: AppSpacing.m,
+                bottom: AppSpacing.xs,
+              ),
               child: Text(
                 'Activity',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -180,7 +180,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           // Actions Section
           Padding(
             padding: const EdgeInsets.only(
-                left: AppSpacing.m, bottom: AppSpacing.xs),
+              left: AppSpacing.m,
+              bottom: AppSpacing.xs,
+            ),
             child: Text(
               'Account',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -214,8 +216,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       title: 'Edit Profile',
                       onTap: widget.onEditTap ??
                           () {
-                            context.push('${AppRoutes.profile}/edit',
-                                extra: {'userId': widget.userId});
+                            context.push(
+                              '${AppRoutes.profile}/edit',
+                              extra: {'userId': widget.userId},
+                            );
                           },
                     ),
                     const _Divider(),
@@ -295,8 +299,10 @@ class _EnhancedListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: AppSpacing.m, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.m,
+        vertical: 4,
+      ),
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(

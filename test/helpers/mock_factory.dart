@@ -66,15 +66,6 @@ class MockFactory {
     return MockLocalStorageService();
   }
 
-  /// Create a BackupService mock with common default behaviors
-  static MockBackupService createBackupService() {
-    final mock = MockBackupService();
-
-    // Add default behaviors as needed based on actual BackupService methods
-
-    return mock;
-  }
-
   /// Create a NotificationService mock with common default behaviors
   static MockNotificationService createNotificationService() {
     final mock = MockNotificationService();
@@ -110,8 +101,9 @@ class MockFactory {
   ///
   /// By default, this creates a client with realtime channel support enabled.
   /// Set [withRealtimeSupport] to false if you need a basic client without stubs.
-  static MockSupabaseClient createSupabaseClient(
-      {bool withRealtimeSupport = true}) {
+  static MockSupabaseClient createSupabaseClient({
+    bool withRealtimeSupport = true,
+  }) {
     final mock = MockSupabaseClient();
     if (withRealtimeSupport) {
       MockHelpers.setupSupabaseRealtimeChannels(mock);
@@ -174,7 +166,6 @@ class MockFactory {
       storage: createStorageService(),
       auth: createAuthService(),
       localStorage: createLocalStorageService(),
-      backup: createBackupService(),
       notification: createNotificationService(),
       analytics: createAnalyticsService(),
       observability: createObservabilityService(),
@@ -192,7 +183,6 @@ class MockServiceContainer {
   final MockStorageService storage;
   final MockAuthService auth;
   final MockLocalStorageService localStorage;
-  final MockBackupService backup;
   final MockNotificationService notification;
   final MockAnalyticsService analytics;
   final MockObservabilityService observability;
@@ -204,7 +194,6 @@ class MockServiceContainer {
     required this.storage,
     required this.auth,
     required this.localStorage,
-    required this.backup,
     required this.notification,
     required this.analytics,
     required this.observability,
@@ -226,8 +215,9 @@ class MockHelpers {
     String table,
     List<Map<String, dynamic>> data,
   ) {
-    when(mock.select(table, columns: anyNamed('columns')))
-        .thenAnswer((_) => FakePostgrestBuilder(data));
+    when(
+      mock.select(table, columns: anyNamed('columns')),
+    ).thenAnswer((_) => FakePostgrestBuilder(data));
   }
 
   /// Configure a database mock to throw an error
@@ -254,8 +244,9 @@ class MockHelpers {
     String table,
     Map<String, dynamic> returnData,
   ) {
-    when(mock.update(table, any))
-        .thenAnswer((_) => FakePostgrestBuilder([returnData]));
+    when(
+      mock.update(table, any),
+    ).thenAnswer((_) => FakePostgrestBuilder([returnData]));
   }
 
   // ==========================================
@@ -263,11 +254,7 @@ class MockHelpers {
   // ==========================================
 
   /// Configure a cache mock to return specific data for a key
-  static void setupCacheGet(
-    MockCacheService mock,
-    String key,
-    dynamic data,
-  ) {
+  static void setupCacheGet(MockCacheService mock, String key, dynamic data) {
     when(mock.get(key)).thenAnswer((_) async => data);
   }
 
@@ -297,11 +284,13 @@ class MockHelpers {
     String table,
     Stream<dynamic> dataStream,
   ) {
-    when(mock.subscribe(
-      table: table,
-      channelName: anyNamed('channelName'),
-      filter: anyNamed('filter'),
-    )).thenAnswer((_) => dataStream);
+    when(
+      mock.subscribe(
+        table: table,
+        channelName: anyNamed('channelName'),
+        filter: anyNamed('filter'),
+      ),
+    ).thenAnswer((_) => dataStream);
   }
 
   /// Configure a realtime mock with a single emission
@@ -310,11 +299,13 @@ class MockHelpers {
     String table,
     dynamic data,
   ) {
-    when(mock.subscribe(
-      table: table,
-      channelName: anyNamed('channelName'),
-      filter: anyNamed('filter'),
-    )).thenAnswer((_) => Stream.value(data));
+    when(
+      mock.subscribe(
+        table: table,
+        channelName: anyNamed('channelName'),
+        filter: anyNamed('filter'),
+      ),
+    ).thenAnswer((_) => Stream.value(data));
   }
 
   /// Configure a realtime mock that emits multiple values
@@ -323,11 +314,13 @@ class MockHelpers {
     String table,
     List<dynamic> dataList,
   ) {
-    when(mock.subscribe(
-      table: table,
-      channelName: anyNamed('channelName'),
-      filter: anyNamed('filter'),
-    )).thenAnswer((_) => Stream.fromIterable(dataList));
+    when(
+      mock.subscribe(
+        table: table,
+        channelName: anyNamed('channelName'),
+        filter: anyNamed('filter'),
+      ),
+    ).thenAnswer((_) => Stream.fromIterable(dataList));
   }
 
   // ==========================================
@@ -340,11 +333,13 @@ class MockHelpers {
     String bucket,
     String url,
   ) {
-    when(mock.uploadFile(
-      filePath: anyNamed('filePath'),
-      storageKey: anyNamed('storageKey'),
-      bucket: bucket,
-    )).thenAnswer((_) async => url);
+    when(
+      mock.uploadFile(
+        filePath: anyNamed('filePath'),
+        storageKey: anyNamed('storageKey'),
+        bucket: bucket,
+      ),
+    ).thenAnswer((_) async => url);
   }
 
   /// Configure a storage mock to fail uploads
@@ -353,11 +348,13 @@ class MockHelpers {
     String bucket,
     Exception error,
   ) {
-    when(mock.uploadFile(
-      filePath: anyNamed('filePath'),
-      storageKey: anyNamed('storageKey'),
-      bucket: bucket,
-    )).thenThrow(error);
+    when(
+      mock.uploadFile(
+        filePath: anyNamed('filePath'),
+        storageKey: anyNamed('storageKey'),
+        bucket: bucket,
+      ),
+    ).thenThrow(error);
   }
 
   // ==========================================
@@ -365,10 +362,7 @@ class MockHelpers {
   // ==========================================
 
   /// Configure an auth mock with a logged-in user
-  static void setupAuthenticatedUser(
-    MockAuthService mock,
-    MockUser user,
-  ) {
+  static void setupAuthenticatedUser(MockAuthService mock, MockUser user) {
     when(mock.isAuthenticated).thenReturn(true);
     when(mock.currentUser).thenReturn(user);
   }
@@ -396,13 +390,15 @@ class MockHelpers {
       final mockChannel = MockFactory.createRealtimeChannel();
 
       // Stub the onPostgresChanges method to return the channel (for method chaining)
-      when(mockChannel.onPostgresChanges(
-        event: anyNamed('event'),
-        schema: anyNamed('schema'),
-        table: anyNamed('table'),
-        filter: anyNamed('filter'),
-        callback: anyNamed('callback'),
-      )).thenReturn(mockChannel);
+      when(
+        mockChannel.onPostgresChanges(
+          event: anyNamed('event'),
+          schema: anyNamed('schema'),
+          table: anyNamed('table'),
+          filter: anyNamed('filter'),
+          callback: anyNamed('callback'),
+        ),
+      ).thenReturn(mockChannel);
 
       // Stub the subscribe method to return the channel and immediately call the callback
       when(mockChannel.subscribe(any, any)).thenAnswer((subscribeInvocation) {

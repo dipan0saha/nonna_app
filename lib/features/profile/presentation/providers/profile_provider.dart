@@ -95,10 +95,7 @@ class ProfileNotifier extends Notifier<ProfileState> {
         final cachedProfile = await _loadFromCache(userId);
         if (!ref.mounted) return;
         if (cachedProfile != null) {
-          state = state.copyWith(
-            profile: cachedProfile,
-            isLoading: false,
-          );
+          state = state.copyWith(profile: cachedProfile, isLoading: false);
           // Load stats in background
           _loadUserStats(userId);
           return;
@@ -123,10 +120,7 @@ class ProfileNotifier extends Notifier<ProfileState> {
       await _saveToCache(userId, profile);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        profile: profile,
-        isLoading: false,
-      );
+      state = state.copyWith(profile: profile, isLoading: false);
 
       // Load stats
       await _loadUserStats(userId);
@@ -137,10 +131,7 @@ class ProfileNotifier extends Notifier<ProfileState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to load profile: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -166,15 +157,21 @@ class ProfileNotifier extends Notifier<ProfileState> {
 
   /// Enable edit mode
   void enterEditMode() {
-    state =
-        state.copyWith(isEditMode: true, saveError: null, saveSuccess: false);
+    state = state.copyWith(
+      isEditMode: true,
+      saveError: null,
+      saveSuccess: false,
+    );
     debugPrint('✅ Entered edit mode');
   }
 
   /// Cancel edit mode
   void cancelEdit() {
-    state =
-        state.copyWith(isEditMode: false, saveError: null, saveSuccess: false);
+    state = state.copyWith(
+      isEditMode: false,
+      saveError: null,
+      saveSuccess: false,
+    );
     debugPrint('✅ Cancelled edit mode');
   }
 
@@ -185,8 +182,11 @@ class ProfileNotifier extends Notifier<ProfileState> {
     String? avatarUrl,
   }) async {
     try {
-      state =
-          state.copyWith(isSaving: true, saveError: null, saveSuccess: false);
+      state = state.copyWith(
+        isSaving: true,
+        saveError: null,
+        saveSuccess: false,
+      );
 
       // Validate
       if (displayName.trim().isEmpty) {
@@ -246,8 +246,11 @@ class ProfileNotifier extends Notifier<ProfileState> {
   }) async {
     final keepAliveLink = ref.keepAlive();
     try {
-      state =
-          state.copyWith(isSaving: true, saveError: null, saveSuccess: false);
+      state = state.copyWith(
+        isSaving: true,
+        saveError: null,
+        saveSuccess: false,
+      );
 
       if (displayName.trim().isEmpty) {
         throw Exception('Display name is required');
@@ -289,10 +292,7 @@ class ProfileNotifier extends Notifier<ProfileState> {
       await loadProfile(userId: userId, forceRefresh: true);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        isSaving: false,
-        saveSuccess: true,
-      );
+      state = state.copyWith(isSaving: false, saveSuccess: true);
 
       await ref.read(authProvider.notifier).refreshSession();
       debugPrint('✅ Profile upserted successfully');

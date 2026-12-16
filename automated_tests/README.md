@@ -7,7 +7,6 @@ This folder contains all scripts and documentation for automated test execution 
 - **run_tests_and_update.py** - Main Python script to run all tests and update TEST_COMMANDS.md
 - **TEST_COMMANDS.md** - Overview document with test organization and current results
 - **quick_test.py** - Quick test runner for specific categories
-- **run_tests.sh** - Shell script wrapper for the Python test runner
 - **TEST_RUNNER_README.md** - Comprehensive documentation
 - **QUICK_START.md** - Quick reference guide
 - **SETUP_COMPLETE.md** - Setup summary and info
@@ -16,10 +15,6 @@ This folder contains all scripts and documentation for automated test execution 
 
 ### From Project Root
 ```bash
-# Using the convenience wrapper
-./run_tests.sh
-
-# Using make
 make test-all
 make test-quick CATEGORY=core
 
@@ -30,10 +25,7 @@ python3 automated_tests/quick_test.py core
 
 ### From This Directory
 ```bash
-# Run the automation script
-./run_tests.sh
-
-# Quick test
+python3 run_tests_and_update.py
 python3 quick_test.py core
 ```
 

@@ -146,6 +146,3 @@ Future<FirstMomentPersistResult> persistFirstMomentContent({
     return FirstMomentPersistResult(error: e.toString());
   }
 }
-
-bool canSelectMoreEvents(Set<String> selected) =>
-    selected.length < FirstMomentPresets.maxSelectableEvents;

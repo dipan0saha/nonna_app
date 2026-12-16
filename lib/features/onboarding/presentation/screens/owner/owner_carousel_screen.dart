@@ -55,8 +55,9 @@ class _OwnerCarouselScreenState extends ConsumerState<OwnerCarouselScreen> {
     final coordinator = ref.read(onboardingCoordinatorProvider.notifier);
     await coordinator.setPath(OnboardingPath.owner);
     await coordinator.goToStep(OnboardingStep.signup);
-    if (mounted)
+    if (mounted) {
       context.go(OnboardingRoutes.signupPathFor(OnboardingPath.owner));
+    }
   }
 
   @override
@@ -117,8 +118,10 @@ class _OwnerCarouselScreenState extends ConsumerState<OwnerCarouselScreen> {
                     const SizedBox(height: 28),
                     OnboardingHeadline(slide.$1, textAlign: TextAlign.center),
                     const SizedBox(height: 12),
-                    OnboardingSupportText(slide.$2,
-                        textAlign: TextAlign.center),
+                    OnboardingSupportText(
+                      slide.$2,
+                      textAlign: TextAlign.center,
+                    ),
                   ],
                 );
               },

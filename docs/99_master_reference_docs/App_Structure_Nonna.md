@@ -118,9 +118,6 @@ nonna_app/
 ├── supabase/                     # Supabase schema definitions, edge functions, migrations
 ├── scripts/                      # DB utilities, l10n setup, test user generation scripts
 ├── Makefile                      # Principal local command runner (deps, tests, linting, builds)
-├── run_tests.sh                  # Shell script for running tests
-├── run_all_tests.sh              # Shell script for comprehensive test suites
-├── run_integration_tests.sh      # Shell script for managing simulators & integration tests
 └── pubspec.yaml                  # Flutter package dependencies
 ```
 
@@ -308,28 +305,14 @@ make test
 make coverage-report
 ```
 
-### 4. Continuous Integration
+### 4. Local quality checks (no GitHub Actions / pre-commit)
 ```bash
-# Run the automated test runner (categorized runner that outputs updates to automated_tests/TEST_COMMANDS.md)
-make test-all
-
-# Run the complete CI pipeline (doctor -> deps -> format -> analyze -> test -> pre-commit check)
-make ci
+make format && make analyze && make test
+# Optional categorized runner: make test-all
+# Device QA: scripts/ops_emulator_signoff.sh or scripts/qa_run_automation_gates.sh
 ```
 
-### 5. Running Integration Tests (Automated Emulator Orchestration)
-```bash
-# Run full integration suites with automatic simulator setup (recommended)
-make test-integration
-
-# Run integration tests on an already active Android device or emulator
-make test-integration-android
-
-# Run integration tests on an already active iOS Simulator
-make test-integration-ios
-```
-
-### 6. Executing App Builds
+### 5. Executing App Builds
 ```bash
 # Release APK for Android
 make build-android

@@ -185,11 +185,7 @@ extension ContextExtensions on BuildContext {
     String message, {
     Duration duration = const Duration(seconds: 4),
   }) {
-    showSnackBar(
-      message,
-      duration: duration,
-      backgroundColor: errorColor,
-    );
+    showSnackBar(message, duration: duration, backgroundColor: errorColor);
   }
 
   /// Show a success snackbar
@@ -297,11 +293,7 @@ extension ContextExtensions on BuildContext {
   bool get isDesktop => screenWidth >= 1024;
 
   /// Get responsive value based on screen width
-  T responsive<T>({
-    required T mobile,
-    T? tablet,
-    T? desktop,
-  }) {
+  T responsive<T>({required T mobile, T? tablet, T? desktop}) {
     if (isDesktop && desktop != null) {
       return desktop;
     } else if (isTablet && tablet != null) {

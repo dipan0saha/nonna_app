@@ -77,10 +77,7 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         key: const Key('search_icon_button'),
         icon: const Icon(Icons.search),
         onPressed: () {
-          showSearch(
-            context: context,
-            delegate: GlobalSearchDelegate(),
-          );
+          showSearch(context: context, delegate: GlobalSearchDelegate());
         },
       ),
       // Title — brand name or baby profile switcher
@@ -188,27 +185,37 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
             ),
             onSelected: (value) {
               if (value == 'create') {
-                context.push(AppRoutes.babyProfileCreate,
-                    extra: {'userId': userId});
+                context.push(
+                  AppRoutes.babyProfileCreate,
+                  extra: {'userId': userId},
+                );
               } else if (value == 'info' && selectedProfile != null) {
                 if (selectedRole == UserRole.owner) {
                   // Owners go directly to the edit screen — skips the intermediate info screen
                   context.push(
-                    AppRoutes.babyProfileEdit
-                        .replaceFirst(':id', selectedProfile.id),
+                    AppRoutes.babyProfileEdit.replaceFirst(
+                      ':id',
+                      selectedProfile.id,
+                    ),
                     extra: {'currentUserId': userId},
                   );
                 } else {
-                  context.push(AppRoutes.babyProfile, extra: {
-                    'babyProfileId': selectedProfile.id,
-                    'currentUserId': userId,
-                  });
+                  context.push(
+                    AppRoutes.babyProfile,
+                    extra: {
+                      'babyProfileId': selectedProfile.id,
+                      'currentUserId': userId,
+                    },
+                  );
                 }
               } else if (value == 'followers' && selectedProfile != null) {
-                context.push(AppRoutes.babyProfileFollowers, extra: {
-                  'babyProfileId': selectedProfile.id,
-                  'currentUserId': userId,
-                });
+                context.push(
+                  AppRoutes.babyProfileFollowers,
+                  extra: {
+                    'babyProfileId': selectedProfile.id,
+                    'currentUserId': userId,
+                  },
+                );
               }
             },
             itemBuilder: (BuildContext context) => [

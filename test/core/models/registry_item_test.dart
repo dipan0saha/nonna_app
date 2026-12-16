@@ -168,10 +168,7 @@ void main() {
 
     group('copyWith', () {
       test('creates a copy with updated fields', () {
-        final updated = item.copyWith(
-          name: 'Baby Crib',
-          priority: 4,
-        );
+        final updated = item.copyWith(name: 'Baby Crib', priority: 4);
 
         expect(updated.id, item.id);
         expect(updated.babyProfileId, item.babyProfileId);

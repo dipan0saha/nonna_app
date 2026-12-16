@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/event.dart';
 import 'package:nonna_app/core/models/event_rsvp.dart';
@@ -45,7 +46,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: RsvpTasksTile(
         events: events,
@@ -105,8 +106,9 @@ void main() {
       expect(find.byKey(const Key('rsvp_task_ev3')), findsNothing);
     });
 
-    testWidgets('shows pending badge when there are pending tasks',
-        (tester) async {
+    testWidgets('shows pending badge when there are pending tasks', (
+      tester,
+    ) async {
       final tasks = [_makeTask(needsResponse: true)];
       await tester.pumpWidget(_buildWidget(events: tasks));
       expect(find.byKey(const Key('pending_rsvp_badge')), findsOneWidget);
@@ -134,8 +136,9 @@ void main() {
       expect(tapped, equals(task));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(find.byKey(const Key('rsvp_tasks_view_all')), findsOneWidget);
     });

@@ -64,8 +64,9 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
   late final _databaseService = ref.read(databaseServiceProvider);
   late final _cacheService = ref.read(cacheServiceProvider);
   String? _subscriptionId;
-  late final _subscriptionManager =
-      ref.read(realtimeSubscriptionManagerProvider);
+  late final _subscriptionManager = ref.read(
+    realtimeSubscriptionManagerProvider,
+  );
 
   @override
   RecentPurchasesState build() {
@@ -143,10 +144,7 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to fetch recent purchases: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -157,10 +155,7 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
 
   /// Refresh purchases
   Future<void> refresh({required String babyProfileId}) async {
-    await fetchPurchases(
-      babyProfileId: babyProfileId,
-      forceRefresh: true,
-    );
+    await fetchPurchases(babyProfileId: babyProfileId, forceRefresh: true);
   }
 
   // ==========================================
@@ -206,8 +201,10 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
         .limit(_maxPurchases);
 
     return (response as List)
-        .map((json) =>
-            RegistryPurchase.fromJson(Map<String, dynamic>.from(json as Map)))
+        .map(
+          (json) =>
+              RegistryPurchase.fromJson(Map<String, dynamic>.from(json as Map)),
+        )
         .toList();
   }
 
@@ -222,8 +219,11 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
       if (cachedData == null) return null;
 
       return (cachedData as List)
-          .map((json) =>
-              RegistryPurchase.fromJson(Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) => RegistryPurchase.fromJson(
+              Map<String, dynamic>.from(json as Map),
+            ),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load from cache: $e');
@@ -241,8 +241,11 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
     try {
       final cacheKey = _getCacheKey(babyProfileId);
       final jsonData = purchases.map((p) => p.toJson()).toList();
-      await _cacheService.put(cacheKey, jsonData,
-          ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes);
+      await _cacheService.put(
+        cacheKey,
+        jsonData,
+        ttlMinutes: PerformanceLimits.tileCacheDuration.inMinutes,
+      );
     } catch (e) {
       debugPrint('⚠️  Failed to save to cache: $e');
     }
@@ -269,10 +272,7 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
       final stream = _realtimeService.subscribe(
         table: SupabaseTables.registryPurchases,
         channelName: channelName,
-        filter: {
-          'column': 'registry_item_id',
-          'value': itemIds,
-        },
+        filter: {'column': 'registry_item_id', 'value': itemIds},
       );
 
       _subscriptionId = channelName;
@@ -331,10 +331,7 @@ class RecentPurchasesNotifier extends Notifier<RecentPurchasesState> {
       if (!ref.mounted) return;
       await _saveToCache(babyProfileId, purchases);
       if (!ref.mounted) return;
-      state = state.copyWith(
-        purchases: purchases,
-        unthankedCount: 0,
-      );
+      state = state.copyWith(purchases: purchases, unthankedCount: 0);
     } catch (e) {
       debugPrint('⚠️ Background refresh failed: $e');
     }

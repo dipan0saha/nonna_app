@@ -110,9 +110,9 @@ class _OnboardingCompleteProfileScreenState
     final uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open $url')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not open $url')));
     }
   }
 
@@ -122,8 +122,9 @@ class _OnboardingCompleteProfileScreenState
     if (!_termsAccepted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content:
-              Text('Please accept the Terms of Service and Privacy Policy.'),
+          content: Text(
+            'Please accept the Terms of Service and Privacy Policy.',
+          ),
         ),
       );
       return;
@@ -143,19 +144,17 @@ class _OnboardingCompleteProfileScreenState
     if (_selectedImage != null) {
       setState(() => _isUploadingPhoto = true);
       try {
-        final storagePath =
-            await ref.read(storageServiceProvider).uploadUserAvatar(
-                  imageFile: _selectedImage!,
-                  userId: userId,
-                );
+        final storagePath = await ref
+            .read(storageServiceProvider)
+            .uploadUserAvatar(imageFile: _selectedImage!, userId: userId);
         avatarUrl = ref
             .read(storageServiceProvider)
             .getPublicUrl('user-avatars', storagePath);
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error uploading photo: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error uploading photo: $e')));
         setState(() {
           _isSaving = false;
           _isUploadingPhoto = false;
@@ -197,7 +196,8 @@ class _OnboardingCompleteProfileScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                acceptResult.errorMessage ?? 'Could not accept invitation.'),
+              acceptResult.errorMessage ?? 'Could not accept invitation.',
+            ),
           ),
         );
         return;
@@ -229,7 +229,8 @@ class _OnboardingCompleteProfileScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                acceptResult.errorMessage ?? 'Could not accept invitation.'),
+              acceptResult.errorMessage ?? 'Could not accept invitation.',
+            ),
           ),
         );
         return;
@@ -269,7 +270,9 @@ class _OnboardingCompleteProfileScreenState
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-            color: Theme.of(context).colorScheme.outline, width: 1.5),
+          color: Theme.of(context).colorScheme.outline,
+          width: 1.5,
+        ),
         color: Theme.of(context).colorScheme.surface,
       ),
       child: Icon(
@@ -368,8 +371,9 @@ class _OnboardingCompleteProfileScreenState
                     child: GestureDetector(
                       onTap: isLoading
                           ? null
-                          : () =>
-                              setState(() => _termsAccepted = !_termsAccepted),
+                          : () => setState(
+                                () => _termsAccepted = !_termsAccepted,
+                              ),
                       child: RichText(
                         text: TextSpan(
                           style: GoogleFonts.inter(

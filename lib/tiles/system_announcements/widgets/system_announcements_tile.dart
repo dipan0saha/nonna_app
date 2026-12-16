@@ -8,6 +8,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays global system announcements with per-user dismissal.
 class SystemAnnouncementsTile extends StatelessWidget {
@@ -45,7 +46,7 @@ class SystemAnnouncementsTile extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return Card(
+    return TileCard(
       key: const Key('system_announcements_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -66,12 +67,7 @@ class SystemAnnouncementsTile extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
-      return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
-      );
+      return const Column(children: [ShimmerListTile(), ShimmerListTile()]);
     }
 
     if (error != null) {
@@ -81,22 +77,14 @@ class SystemAnnouncementsTile extends StatelessWidget {
     return Column(
       children: _visible
           .take(3)
-          .map(
-            (a) => _AnnouncementCard(
-              announcement: a,
-              onDismiss: onDismiss,
-            ),
-          )
+          .map((a) => _AnnouncementCard(announcement: a, onDismiss: onDismiss))
           .toList(),
     );
   }
 }
 
 class _AnnouncementCard extends StatelessWidget {
-  const _AnnouncementCard({
-    required this.announcement,
-    this.onDismiss,
-  });
+  const _AnnouncementCard({required this.announcement, this.onDismiss});
 
   final SystemAnnouncement announcement;
   final void Function(String)? onDismiss;
@@ -137,11 +125,7 @@ class _AnnouncementCard extends StatelessWidget {
         key: Key('announcement_${announcement.id}'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            _priorityIcon(announcement.priority),
-            size: 20,
-            color: color,
-          ),
+          Icon(_priorityIcon(announcement.priority), size: 20, color: color),
           AppSpacing.horizontalGapS,
           Expanded(
             child: Column(

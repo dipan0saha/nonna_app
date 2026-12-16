@@ -10,28 +10,23 @@ import 'package:nonna_app/features/home/presentation/providers/home_screen_provi
 import 'package:nonna_app/features/home/presentation/providers/user_baby_profiles_provider.dart';
 import 'package:nonna_app/core/di/providers.dart';
 
-final registryEffectiveRoleProvider =
-    FutureProvider.autoDispose.family<UserRole, String>(
-  (ref, babyProfileId) async {
-    final selectedRole =
-        ref.watch(homeScreenProvider.select((s) => s.selectedRole));
+final registryEffectiveRoleProvider = FutureProvider.autoDispose
+    .family<UserRole, String>((ref, babyProfileId) async {
+  final selectedRole = ref.watch(
+    homeScreenProvider.select((s) => s.selectedRole),
+  );
 
-    try {
-      return await ref.watch(
-        currentUserRoleForBabyProfileProvider(babyProfileId).future,
-      );
-    } catch (_) {
-      return selectedRole ?? UserRole.follower;
-    }
-  },
-);
+  try {
+    return await ref.watch(
+      currentUserRoleForBabyProfileProvider(babyProfileId).future,
+    );
+  } catch (_) {
+    return selectedRole ?? UserRole.follower;
+  }
+});
 
 class RegistryScreen extends ConsumerStatefulWidget {
-  const RegistryScreen({
-    super.key,
-    this.babyProfileId,
-    this.userRole,
-  });
+  const RegistryScreen({super.key, this.babyProfileId, this.userRole});
 
   /// ID of the baby profile whose registry to display
   final String? babyProfileId;
@@ -74,11 +69,9 @@ class _RegistryScreenState extends ConsumerState<RegistryScreen> {
       // Always force-refresh on the initial load so the list reflects the
       // current DB state rather than a potentially stale cache entry. The
       // cache-first path is kept for subsequent manual refreshes only.
-      ref.read(registryScreenProvider.notifier).loadItems(
-            babyProfileId: babyId,
-            role: role,
-            forceRefresh: true,
-          );
+      ref
+          .read(registryScreenProvider.notifier)
+          .loadItems(babyProfileId: babyId, role: role, forceRefresh: true);
     }
   }
 
@@ -88,11 +81,9 @@ class _RegistryScreenState extends ConsumerState<RegistryScreen> {
     if (babyId != null) {
       final role = await _resolveEffectiveRole(babyId);
 
-      await ref.read(registryScreenProvider.notifier).loadItems(
-            babyProfileId: babyId,
-            role: role,
-            forceRefresh: true,
-          );
+      await ref
+          .read(registryScreenProvider.notifier)
+          .loadItems(babyProfileId: babyId, role: role, forceRefresh: true);
     }
   }
 
@@ -109,19 +100,14 @@ class _RegistryScreenState extends ConsumerState<RegistryScreen> {
 
     final created = await context.push<bool>(
       AppRoutes.registryItemCreate,
-      extra: {
-        'babyProfileId': babyId,
-        'createdByUserId': userId,
-      },
+      extra: {'babyProfileId': babyId, 'createdByUserId': userId},
     );
 
     if (created == true && mounted) {
       final role = await _resolveEffectiveRole(babyId);
-      await ref.read(registryScreenProvider.notifier).loadItems(
-            babyProfileId: babyId,
-            role: role,
-            forceRefresh: true,
-          );
+      await ref
+          .read(registryScreenProvider.notifier)
+          .loadItems(babyProfileId: babyId, role: role, forceRefresh: true);
     }
   }
 
@@ -152,9 +138,7 @@ class _RegistryScreenState extends ConsumerState<RegistryScreen> {
     final isOwner = role == UserRole.owner;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Registry'),
-      ),
+      appBar: AppBar(title: const Text('Registry')),
       floatingActionButton: isOwner
           ? FloatingActionButton(
               key: const Key('add_registry_item_fab'),

@@ -49,6 +49,7 @@ class OnboardingTextField extends StatelessWidget {
     this.onFieldSubmitted,
     this.textInputAction,
     this.fieldKey,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final TextEditingController? controller;
@@ -62,6 +63,7 @@ class OnboardingTextField extends StatelessWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final TextInputAction? textInputAction;
   final Key? fieldKey;
+  final TextCapitalization textCapitalization;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +94,7 @@ class OnboardingTextField extends StatelessWidget {
             validator: validator,
             onFieldSubmitted: onFieldSubmitted,
             textInputAction: textInputAction,
+            textCapitalization: textCapitalization,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface,
             ),
@@ -325,10 +328,7 @@ class OnboardingBottomLink extends StatelessWidget {
               TextSpan(text: prefix),
               TextSpan(
                 text: actionLabel,
-                style: TextStyle(
-                  color: linkColor,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: TextStyle(color: linkColor, fontWeight: FontWeight.w700),
               ),
             ],
           ),

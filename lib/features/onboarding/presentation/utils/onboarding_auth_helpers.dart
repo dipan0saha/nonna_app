@@ -1,7 +1,6 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import 'package:nonna_app/core/router/app_router.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
@@ -25,43 +24,42 @@ OnboardingPath onboardingPathFromRoute(Uri uri) {
 /// Post-auth navigation for onboarding signup/login (email + OAuth).
 Future<void> navigateAfterOnboardingAuth({
   required WidgetRef ref,
-  required BuildContext context,
   required bool usedOAuth,
   required bool isSignUp,
 }) async {
-  if (!context.mounted) return;
-
+  final router = ref.read(routerProvider);
   final coordinator = ref.read(onboardingCoordinatorProvider.notifier);
   final path = ref.read(onboardingCoordinatorProvider).path;
 
   if (usedOAuth) {
     await coordinator.setUsedOAuth(true);
     await coordinator.goToStep(OnboardingStep.completeProfile);
-    if (context.mounted) context.go(OnboardingRoutes.completeProfile);
+    router.go(OnboardingRoutes.completeProfile);
     return;
   }
 
   if (isSignUp) {
+    await coordinator.setAwaitingEmailVerification(true);
     await coordinator.goToStep(OnboardingStep.emailVerify);
-    if (context.mounted) context.go(OnboardingRoutes.emailVerify);
+    router.go(OnboardingRoutes.emailVerify);
     return;
   }
 
   // Login — mid-invite (#27) or owner signup "Log in".
   if (ref.read(onboardingCoordinatorProvider).pendingInviteToken != null) {
     await coordinator.goToStep(OnboardingStep.completeProfile);
-    if (context.mounted) context.go(OnboardingRoutes.completeProfile);
+    router.go(OnboardingRoutes.completeProfile);
     return;
   }
 
   if (path == OnboardingPath.owner) {
     await coordinator.goToStep(OnboardingStep.completeProfile);
-    if (context.mounted) context.go(OnboardingRoutes.completeProfile);
+    router.go(OnboardingRoutes.completeProfile);
     return;
   }
 
   await coordinator.goToStep(OnboardingStep.completeProfile);
-  if (context.mounted) context.go(OnboardingRoutes.completeProfile);
+  router.go(OnboardingRoutes.completeProfile);
 }
 
 /// OAuth display name from Supabase user metadata (#42).
@@ -91,8 +89,9 @@ String? onboardingAvatarUrlFromMetadata(Map<String, dynamic>? metadata) {
 String? validateDisplayName(String? value) {
   final trimmed = value?.trim() ?? '';
   if (trimmed.isEmpty) return 'Display name is required';
-  if (trimmed.length > 100)
+  if (trimmed.length > 100) {
     return 'Display name must be 100 characters or less';
+  }
   return null;
 }
 

@@ -10,11 +10,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:nonna_app/core/di/providers.dart';
+import 'package:nonna_app/core/themes/colors.dart';
 import 'package:nonna_app/core/enums/gender.dart';
 import 'package:nonna_app/features/auth/presentation/providers/auth_provider.dart';
 import 'package:nonna_app/features/baby_profile/presentation/providers/baby_profile_provider.dart';
 import 'package:nonna_app/features/home/presentation/providers/user_baby_profiles_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart';
+import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_create_baby_draft_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
 import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_analytics.dart';
@@ -55,6 +57,7 @@ class _OnboardingCreateBabyScreenState
   final _picker = ImagePicker();
 
   var _syncedStep = false;
+  var _draftListenersAttached = false;
   var _babyStatus = BabyStatus.expecting;
   var _genderPill = _genderUnsure;
   DateTime? _selectedDate;
@@ -62,8 +65,30 @@ class _OnboardingCreateBabyScreenState
   var _isUploadingPhoto = false;
   String? _createdProfileId;
 
+  void _syncDraft() {
+    ref.read(onboardingCreateBabyDraftProvider.notifier).replace(
+          OnboardingCreateBabyDraft(
+            babyStatus: _babyStatus,
+            genderPill: _genderPill,
+            selectedDate: _selectedDate,
+            boyName: _boyNameController.text,
+            girlName: _girlNameController.text,
+            photoPath: _selectedImage?.path,
+          ),
+        );
+  }
+
+  void _attachDraftListeners() {
+    if (_draftListenersAttached) return;
+    _draftListenersAttached = true;
+    _boyNameController.addListener(_syncDraft);
+    _girlNameController.addListener(_syncDraft);
+  }
+
   @override
   void dispose() {
+    _boyNameController.removeListener(_syncDraft);
+    _girlNameController.removeListener(_syncDraft);
     _boyNameController.dispose();
     _girlNameController.dispose();
     super.dispose();
@@ -75,12 +100,24 @@ class _OnboardingCreateBabyScreenState
     if (_syncedStep) return;
     _syncedStep = true;
 
-    final storedStatus = ref.read(onboardingCoordinatorProvider).babyStatus ??
-        BabyStatus.expecting;
+    final coordinator = ref.read(onboardingCoordinatorProvider);
+    final draft = ref.read(onboardingCreateBabyDraftProvider);
+    final storedStatus = coordinator.babyStatus ?? draft.babyStatus;
+
     _babyStatus = storedStatus;
-    _genderPill = storedStatus == BabyStatus.born ? _genderBoy : _genderUnsure;
-    _createdProfileId =
-        ref.read(onboardingCoordinatorProvider).createdBabyProfileId;
+    _genderPill = draft.genderPill;
+    if (storedStatus == BabyStatus.born && _genderPill == _genderUnsure) {
+      _genderPill = _genderBoy;
+    }
+    _selectedDate = draft.selectedDate;
+    _boyNameController.text = draft.boyName;
+    _girlNameController.text = draft.girlName;
+    if (draft.photoPath != null) {
+      _selectedImage = XFile(draft.photoPath!);
+    }
+    _createdProfileId = coordinator.createdBabyProfileId;
+
+    _attachDraftListeners();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref
@@ -114,6 +151,10 @@ class _OnboardingCreateBabyScreenState
       if (status == BabyStatus.born && _genderPill == _genderUnsure) {
         _genderPill = _genderBoy;
       }
+      if (status == BabyStatus.born) {
+        _selectedDate = onboardingSanitizeBornBirthDate(_selectedDate);
+      }
+      _syncDraft();
     });
     await ref
         .read(onboardingCoordinatorProvider.notifier)
@@ -122,9 +163,12 @@ class _OnboardingCreateBabyScreenState
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
+    final initialDate = _babyStatus == BabyStatus.born
+        ? onboardingBornDatePickerInitial(_selectedDate, now)
+        : (_selectedDate ?? now);
     final picked = await showDatePicker(
       context: context,
-      initialDate: _selectedDate ?? now,
+      initialDate: initialDate,
       firstDate: _babyStatus == BabyStatus.expecting
           ? now
           : now.subtract(const Duration(days: 365 * 5)),
@@ -132,13 +176,23 @@ class _OnboardingCreateBabyScreenState
           ? now.add(const Duration(days: 365))
           : now,
     );
-    if (picked != null) setState(() => _selectedDate = picked);
+    if (picked != null) {
+      setState(() {
+        _selectedDate = picked;
+        _syncDraft();
+      });
+    }
   }
 
   Future<void> _pickPhoto() async {
     try {
       final picked = await _picker.pickImage(source: ImageSource.gallery);
-      if (picked != null && mounted) setState(() => _selectedImage = picked);
+      if (picked != null && mounted) {
+        setState(() {
+          _selectedImage = picked;
+          _syncDraft();
+        });
+      }
     } catch (e) {
       debugPrint('Error picking image: $e');
     }
@@ -147,6 +201,15 @@ class _OnboardingCreateBabyScreenState
   Future<void> _handleContinue() async {
     final babyState = ref.read(babyProfileProvider);
     if (babyState.isSaving || _isUploadingPhoto) return;
+
+    if (_babyStatus == BabyStatus.born &&
+        _selectedDate != null &&
+        onboardingBirthDateIsInFuture(_selectedDate!)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Date of birth cannot be in the future.')),
+      );
+      return;
+    }
 
     final userId = ref.read(currentAuthUserProvider)?.id;
     if (userId == null) {
@@ -168,6 +231,11 @@ class _OnboardingCreateBabyScreenState
 
     if (_createdProfileId != null) {
       profileId = _createdProfileId!;
+      await notifier.loadProfile(
+        babyProfileId: profileId,
+        currentUserId: userId,
+      );
+      if (!mounted) return;
     } else {
       final profile = await notifier.createProfile(
         name: name,
@@ -216,9 +284,9 @@ class _OnboardingCreateBabyScreenState
         );
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error uploading photo: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error uploading photo: $e')));
         setState(() => _isUploadingPhoto = false);
         return;
       }
@@ -243,6 +311,8 @@ class _OnboardingCreateBabyScreenState
     await coordinator.setBabyStatus(_babyStatus);
     await coordinator.setCreatedBabyProfileId(profileId);
 
+    _syncDraft();
+
     final nextRoute = OnboardingRoutes.ownerFirstMoment;
     await coordinator.advanceToRoute(nextRoute);
     if (mounted) context.go(nextRoute);
@@ -257,6 +327,7 @@ class _OnboardingCreateBabyScreenState
               controller: _boyNameController,
               label: "Boy's name (optional)",
               hint: 'e.g. Liam',
+              textCapitalization: TextCapitalization.words,
               fieldKey: const Key('onboarding_create_baby_boy_name'),
             ),
             const SizedBox(height: 16),
@@ -264,6 +335,7 @@ class _OnboardingCreateBabyScreenState
               controller: _girlNameController,
               label: "Girl's name (optional)",
               hint: 'e.g. Olivia',
+              textCapitalization: TextCapitalization.words,
               fieldKey: const Key('onboarding_create_baby_girl_name'),
             ),
           ],
@@ -273,6 +345,7 @@ class _OnboardingCreateBabyScreenState
           controller: _boyNameController,
           label: "Boy's name (optional)",
           hint: 'e.g. Liam',
+          textCapitalization: TextCapitalization.words,
           fieldKey: const Key('onboarding_create_baby_born_name'),
         );
       case OnboardingBabyNameFieldsMode.bornSingleGirl:
@@ -280,6 +353,7 @@ class _OnboardingCreateBabyScreenState
           controller: _girlNameController,
           label: "Girl's name (optional)",
           hint: 'e.g. Olivia',
+          textCapitalization: TextCapitalization.words,
           fieldKey: const Key('onboarding_create_baby_born_name'),
         );
     }
@@ -308,7 +382,9 @@ class _OnboardingCreateBabyScreenState
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                      color: Theme.of(context).colorScheme.outline, width: 1.5),
+                    color: Theme.of(context).colorScheme.outline,
+                    width: 1.5,
+                  ),
                 ),
                 child: Icon(
                   Icons.photo_camera_outlined,
@@ -393,8 +469,18 @@ class _OnboardingCreateBabyScreenState
                 options: genderOptions,
                 selectedIndex:
                     selectedGenderIndex >= 0 ? selectedGenderIndex : null,
-                onSelected: (index) =>
-                    setState(() => _genderPill = genderOptions[index]),
+                selectedStyleForIndex: (index) {
+                  if (genderOptions[index] != _genderGirl) return null;
+                  return OnboardingPillSelectedStyle(
+                    background: AppColors.girlNameSegmentSelected,
+                    border: context.nonnaTheme.peachDark,
+                    foreground: context.nonnaTheme.peachDark,
+                  );
+                },
+                onSelected: (index) => setState(() {
+                  _genderPill = genderOptions[index];
+                  _syncDraft();
+                }),
               ),
               const SizedBox(height: 18),
               _buildNameFields(),
@@ -405,12 +491,12 @@ class _OnboardingCreateBabyScreenState
                 Text(
                   babyState.saveError!,
                   style: TextStyle(
-                      color: Theme.of(context).colorScheme.error, fontSize: 13),
+                    color: Theme.of(context).colorScheme.error,
+                    fontSize: 13,
+                  ),
                   textAlign: TextAlign.center,
                 ),
-                const OnboardingHelperText(
-                  'Tap Continue to try again.',
-                ),
+                const OnboardingHelperText('Tap Continue to try again.'),
               ],
             ],
           ),

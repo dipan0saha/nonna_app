@@ -9,6 +9,7 @@ import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
 import 'package:nonna_app/tiles/storage_usage/providers/storage_usage_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 export 'package:nonna_app/tiles/storage_usage/providers/storage_usage_provider.dart'
     show StorageUsageInfo;
@@ -30,7 +31,7 @@ class StorageUsageTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('storage_usage_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -51,12 +52,7 @@ class StorageUsageTile extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
-      return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
-      );
+      return const Column(children: [ShimmerListTile(), ShimmerListTile()]);
     }
 
     if (error != null) {

@@ -11,11 +11,7 @@ import 'package:nonna_app/features/gamification/presentation/providers/gamificat
 ///
 /// **Functional Requirements**: Section 3.6.4 - Additional Feature Screens
 class GamificationScreen extends ConsumerStatefulWidget {
-  const GamificationScreen({
-    super.key,
-    this.babyProfileId,
-    this.userRole,
-  });
+  const GamificationScreen({super.key, this.babyProfileId, this.userRole});
 
   /// Optional baby profile ID. When null, falls back to [selectedBabyProfileProvider].
   final String? babyProfileId;
@@ -44,11 +40,9 @@ class _GamificationScreenState extends ConsumerState<GamificationScreen> {
         UserRole.follower;
 
     if (id.isNotEmpty) {
-      ref.read(gamificationProvider.notifier).load(
-            babyProfileId: id,
-            role: role,
-            forceRefresh: forceRefresh,
-          );
+      ref
+          .read(gamificationProvider.notifier)
+          .load(babyProfileId: id, role: role, forceRefresh: forceRefresh);
     }
   }
 
@@ -84,9 +78,7 @@ class _GamificationScreenState extends ConsumerState<GamificationScreen> {
 
     return Scaffold(
       key: const Key('gamification_screen'),
-      appBar: AppBar(
-        title: const Text('Fun & Games'),
-      ),
+      appBar: AppBar(title: const Text('Fun & Games')),
       body: TileListView(
         tiles: state.tiles,
         isLoading: state.isLoading,

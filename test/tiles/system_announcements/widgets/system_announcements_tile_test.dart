@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/system_announcement.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -30,7 +31,7 @@ Widget _buildWidget({
   void Function(String)? onDismiss,
   VoidCallback? onRefresh,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: SystemAnnouncementsTile(
         announcements: announcements,
@@ -51,7 +52,9 @@ void main() {
         _buildWidget(announcements: [_makeAnnouncement(id: 'a1')]),
       );
       expect(
-          find.byKey(const Key('system_announcements_tile')), findsOneWidget);
+        find.byKey(const Key('system_announcements_tile')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows shimmer when isLoading is true', (tester) async {
@@ -64,13 +67,13 @@ void main() {
       expect(find.text('Something went wrong'), findsOneWidget);
     });
 
-    testWidgets('hides tile when all announcements are dismissed',
-        (tester) async {
+    testWidgets('hides tile when all announcements are dismissed', (
+      tester,
+    ) async {
       final a = _makeAnnouncement(id: 'a1');
-      await tester.pumpWidget(_buildWidget(
-        announcements: [a],
-        dismissedIds: {'a1'},
-      ));
+      await tester.pumpWidget(
+        _buildWidget(announcements: [a], dismissedIds: {'a1'}),
+      );
       expect(find.byKey(const Key('system_announcements_tile')), findsNothing);
     });
 
@@ -101,30 +104,29 @@ void main() {
         _makeAnnouncement(id: 'a1', title: 'Visible'),
         _makeAnnouncement(id: 'a2', title: 'Dismissed'),
       ];
-      await tester.pumpWidget(_buildWidget(
-        announcements: announcements,
-        dismissedIds: {'a2'},
-      ));
+      await tester.pumpWidget(
+        _buildWidget(announcements: announcements, dismissedIds: {'a2'}),
+      );
       expect(find.byKey(const Key('announcement_a1')), findsOneWidget);
       expect(find.byKey(const Key('announcement_a2')), findsNothing);
     });
 
     testWidgets('shows at most 3 announcements', (tester) async {
-      final announcements =
-          List.generate(5, (i) => _makeAnnouncement(id: 'a$i'));
+      final announcements = List.generate(
+        5,
+        (i) => _makeAnnouncement(id: 'a$i'),
+      );
       await tester.pumpWidget(_buildWidget(announcements: announcements));
       // Each announcement row has a Key like 'announcement_a0', etc.
       expect(find.byType(Row).evaluate().length, greaterThanOrEqualTo(3));
     });
 
-    testWidgets('shows dismiss button when onDismiss is provided',
-        (tester) async {
+    testWidgets('shows dismiss button when onDismiss is provided', (
+      tester,
+    ) async {
       final a = _makeAnnouncement(id: 'a1');
       await tester.pumpWidget(
-        _buildWidget(
-          announcements: [a],
-          onDismiss: (_) {},
-        ),
+        _buildWidget(announcements: [a], onDismiss: (_) {}),
       );
       expect(find.byKey(const Key('dismiss_a1')), findsOneWidget);
     });
@@ -135,15 +137,13 @@ void main() {
       expect(find.byKey(const Key('dismiss_a1')), findsNothing);
     });
 
-    testWidgets('calls onDismiss with correct id when dismiss tapped',
-        (tester) async {
+    testWidgets('calls onDismiss with correct id when dismiss tapped', (
+      tester,
+    ) async {
       String? dismissed;
       final a = _makeAnnouncement(id: 'a1');
       await tester.pumpWidget(
-        _buildWidget(
-          announcements: [a],
-          onDismiss: (id) => dismissed = id,
-        ),
+        _buildWidget(announcements: [a], onDismiss: (id) => dismissed = id),
       );
       await tester.tap(find.byKey(const Key('dismiss_a1')));
       expect(dismissed, equals('a1'));
@@ -159,8 +159,11 @@ void main() {
     });
 
     testWidgets('shows announcement title and body', (tester) async {
-      final a =
-          _makeAnnouncement(id: 'a1', title: 'Big News', body: 'Details here');
+      final a = _makeAnnouncement(
+        id: 'a1',
+        title: 'Big News',
+        body: 'Details here',
+      );
       await tester.pumpWidget(_buildWidget(announcements: [a]));
       expect(find.text('Big News'), findsOneWidget);
       expect(find.text('Details here'), findsOneWidget);

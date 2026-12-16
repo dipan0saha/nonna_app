@@ -65,7 +65,10 @@ class NameSuggestionsState {
   /// Find the user's existing like for names of a given gender
   /// (to enforce 1 vote per gender category)
   NameSuggestionLike? userLikeForGender(
-      String userId, Gender gender, List<NameSuggestion> allSuggestions) {
+    String userId,
+    Gender gender,
+    List<NameSuggestion> allSuggestions,
+  ) {
     // Find all suggestion IDs of the given gender
     final genderSuggestionIds = allSuggestions
         .where((s) => s.gender == gender)
@@ -90,8 +93,10 @@ class NameSuggestionsNotifier extends Notifier<NameSuggestionsState> {
 
   String? _currentBabyProfileId;
 
-  Future<void> load(
-      {required String babyProfileId, bool forceRefresh = false}) async {
+  Future<void> load({
+    required String babyProfileId,
+    bool forceRefresh = false,
+  }) async {
     if (state.isLoading && !forceRefresh) return;
 
     _currentBabyProfileId = babyProfileId;
@@ -135,7 +140,10 @@ class NameSuggestionsNotifier extends Notifier<NameSuggestionsState> {
     } catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(
-          isLoading: false, isSubmitting: false, error: e.toString());
+        isLoading: false,
+        isSubmitting: false,
+        error: e.toString(),
+      );
     }
   }
 
@@ -166,7 +174,9 @@ class NameSuggestionsNotifier extends Notifier<NameSuggestionsState> {
       if (!ref.mounted) return false;
       debugPrint('❌ Failed to add name suggestion: $e');
       state = state.copyWith(
-          isSubmitting: false, error: 'Failed to add suggestion: $e');
+        isSubmitting: false,
+        error: 'Failed to add suggestion: $e',
+      );
       return false;
     }
   }
@@ -190,8 +200,11 @@ class NameSuggestionsNotifier extends Notifier<NameSuggestionsState> {
       );
 
       // Check if user already has a like in this gender category
-      final existingLike =
-          state.userLikeForGender(userId, suggestion.gender, state.suggestions);
+      final existingLike = state.userLikeForGender(
+        userId,
+        suggestion.gender,
+        state.suggestions,
+      );
 
       if (existingLike != null) {
         if (existingLike.nameSuggestionId == suggestionId) {

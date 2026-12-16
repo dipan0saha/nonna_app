@@ -29,19 +29,23 @@ void main() {
     });
 
     group('Subscription Lifecycle', () {
-      test('should successfully subscribe to event_rsvps table', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should successfully subscribe to event_rsvps table',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'event_rsvps',
-          channelName: 'test-event-rsvps-channel',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'event_rsvps',
+            channelName: 'test-event-rsvps-channel',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should filter RSVPs by event_id', () async {
         addTearDown(() async {
@@ -53,10 +57,7 @@ void main() {
         final stream = realtimeService.subscribe(
           table: 'event_rsvps',
           channelName: 'test-event-rsvps-event-filter',
-          filter: {
-            'column': 'event_id',
-            'value': testEventId,
-          },
+          filter: {'column': 'event_id', 'value': testEventId},
         );
 
         expect(stream, isNotNull);
@@ -78,19 +79,23 @@ void main() {
         expect(stream, isNotNull);
       }, timeout: Timeout(testTimeout));
 
-      test('should receive RSVP UPDATE events (status changes)', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive RSVP UPDATE events (status changes)',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'event_rsvps',
-          channelName: 'update-rsvp-test',
-          event: PostgresChangeEvent.update,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'event_rsvps',
+            channelName: 'update-rsvp-test',
+            event: PostgresChangeEvent.update,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should receive RSVP DELETE events', () async {
         addTearDown(() async {
@@ -108,18 +113,22 @@ void main() {
     });
 
     group('Attendance Count Updates', () {
-      test('should track RSVP count changes in real-time', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should track RSVP count changes in real-time',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'event_rsvps',
-          channelName: 'rsvp-count-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'event_rsvps',
+            channelName: 'rsvp-count-test',
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
   });
 }

@@ -53,27 +53,28 @@ void main() {
   group('onboardingDisplayNameFromMetadata', () {
     test('prefers full_name then name', () {
       expect(
-        onboardingDisplayNameFromMetadata(
-            {'name': 'Bob', 'full_name': 'Alice'}),
+        onboardingDisplayNameFromMetadata({
+          'name': 'Bob',
+          'full_name': 'Alice',
+        }),
         'Alice',
       );
-      expect(
-        onboardingDisplayNameFromMetadata({'name': 'Bob'}),
-        'Bob',
-      );
+      expect(onboardingDisplayNameFromMetadata({'name': 'Bob'}), 'Bob');
     });
   });
 
   group('onboardingAvatarUrlFromMetadata', () {
     test('reads avatar_url and picture', () {
       expect(
-        onboardingAvatarUrlFromMetadata(
-            {'picture': 'https://example.com/p.jpg'}),
+        onboardingAvatarUrlFromMetadata({
+          'picture': 'https://example.com/p.jpg',
+        }),
         'https://example.com/p.jpg',
       );
       expect(
-        onboardingAvatarUrlFromMetadata(
-            {'avatar_url': 'https://example.com/a.jpg'}),
+        onboardingAvatarUrlFromMetadata({
+          'avatar_url': 'https://example.com/a.jpg',
+        }),
         'https://example.com/a.jpg',
       );
     });

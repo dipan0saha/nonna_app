@@ -9,7 +9,7 @@ import 'package:nonna_app/core/navigation/navigation_service.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_coordinator_provider.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_routes.dart';
 import 'package:nonna_app/features/onboarding/presentation/providers/onboarding_types.dart';
-import 'package:nonna_app/features/onboarding/presentation/utils/onboarding_integration_helpers.dart';
+import 'helpers/onboarding_integration_helpers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'ops_supabase_test_support.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/di/providers.dart';
 import 'package:nonna_app/core/enums/gender.dart';
@@ -23,8 +24,10 @@ class _FakeNameSuggestionsNotifier extends NameSuggestionsNotifier {
   NameSuggestionsState build() => _state;
 
   @override
-  Future<void> load(
-      {required String babyProfileId, bool forceRefresh = false}) async {}
+  Future<void> load({
+    required String babyProfileId,
+    bool forceRefresh = false,
+  }) async {}
 
   @override
   Future<bool> addSuggestion({
@@ -81,14 +84,16 @@ Widget _buildWidget(NameSuggestionsState state, {AuthState? authState}) {
   final resolvedAuth = authState ?? const AuthState.unauthenticated();
   return ProviderScope(
     overrides: [
-      nameSuggestionsProvider
-          .overrideWith(() => _FakeNameSuggestionsNotifier(state)),
+      nameSuggestionsProvider.overrideWith(
+        () => _FakeNameSuggestionsNotifier(state),
+      ),
       authProvider.overrideWith(() => _FakeAuthNotifier(resolvedAuth)),
-      selectedBabyProfileProvider
-          .overrideWith(() => _FakeSelectedBabyProfileNotifier()),
+      selectedBabyProfileProvider.overrideWith(
+        () => _FakeSelectedBabyProfileNotifier(),
+      ),
     ],
-    child: const MaterialApp(
-      home: Scaffold(
+    child: localizedMaterialApp(
+      home: const Scaffold(
         body: NameSuggestionsSmartTile(babyProfileId: 'bp_1'),
       ),
     ),
@@ -107,23 +112,27 @@ void main() {
       expect(find.byKey(const Key('name_suggestions_tile')), findsOneWidget);
     });
 
-    testWidgets('shows CircularProgressIndicator when isLoading',
-        (tester) async {
+    testWidgets('shows CircularProgressIndicator when isLoading', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-          _buildWidget(const NameSuggestionsState(isLoading: true)));
+        _buildWidget(const NameSuggestionsState(isLoading: true)),
+      );
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('shows error text when error is set', (tester) async {
       await tester.pumpWidget(
-          _buildWidget(const NameSuggestionsState(error: 'Load failed')));
+        _buildWidget(const NameSuggestionsState(error: 'Load failed')),
+      );
       await tester.pump();
       expect(find.text('Load failed'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when suggestions list is empty',
-        (tester) async {
+    testWidgets('shows empty state when suggestions list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const NameSuggestionsState()));
       await tester.pump();
       expect(find.byType(EmptyState), findsOneWidget);
@@ -139,7 +148,8 @@ void main() {
         _makeSuggestion(id: 'ns_2', name: 'Liam', gender: Gender.male),
       ];
       await tester.pumpWidget(
-          _buildWidget(NameSuggestionsState(suggestions: suggestions)));
+        _buildWidget(NameSuggestionsState(suggestions: suggestions)),
+      );
       await tester.pump();
 
       expect(find.byKey(const Key('name_suggestion_ns_1')), findsOneWidget);
@@ -148,8 +158,9 @@ void main() {
       expect(find.text('Liam'), findsOneWidget);
     });
 
-    testWidgets('add_name_suggestion_button is present in header',
-        (tester) async {
+    testWidgets('add_name_suggestion_button is present in header', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const NameSuggestionsState()));
       await tester.pump();
       expect(
@@ -158,8 +169,9 @@ void main() {
       );
     });
 
-    testWidgets('tapping add button reveals the name suggestion form',
-        (tester) async {
+    testWidgets('tapping add button reveals the name suggestion form', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(const NameSuggestionsState()));
       await tester.pump();
 
@@ -188,7 +200,9 @@ void main() {
       await tester.tap(find.byKey(const Key('add_name_suggestion_button')));
       await tester.pump();
       expect(
-          find.byKey(const Key('name_suggestion_text_field')), findsOneWidget);
+        find.byKey(const Key('name_suggestion_text_field')),
+        findsOneWidget,
+      );
 
       // Close form
       await tester.tap(find.byKey(const Key('add_name_suggestion_button')));

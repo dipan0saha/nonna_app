@@ -187,10 +187,7 @@ class CalendarScreenNotifier extends Notifier<CalendarScreenState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to load calendar events: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -267,9 +264,7 @@ class CalendarScreenNotifier extends Notifier<CalendarScreenState> {
       return;
     }
 
-    await loadEvents(
-      babyProfileId: state.selectedBabyProfileId!,
-    );
+    await loadEvents(babyProfileId: state.selectedBabyProfileId!);
   }
 
   /// Retry after error
@@ -279,9 +274,7 @@ class CalendarScreenNotifier extends Notifier<CalendarScreenState> {
       return;
     }
 
-    await loadEvents(
-      babyProfileId: state.selectedBabyProfileId!,
-    );
+    await loadEvents(babyProfileId: state.selectedBabyProfileId!);
   }
 
   // ==========================================
@@ -448,4 +441,5 @@ class CalendarScreenNotifier extends Notifier<CalendarScreenState> {
 /// ```
 final calendarScreenProvider =
     NotifierProvider<CalendarScreenNotifier, CalendarScreenState>(
-        CalendarScreenNotifier.new);
+  CalendarScreenNotifier.new,
+);

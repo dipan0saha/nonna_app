@@ -92,10 +92,13 @@ void main() {
       });
 
       test('returns error for email exceeding 255 characters', () {
-        final invalid =
-            invitation.copyWith(inviteeEmail: '${'a' * 250}@example.com');
+        final invalid = invitation.copyWith(
+          inviteeEmail: '${'a' * 250}@example.com',
+        );
         expect(
-            invalid.validate(), 'Email address must be 255 characters or less');
+          invalid.validate(),
+          'Email address must be 255 characters or less',
+        );
       });
 
       test('returns error for expiration more than 7 days', () {
@@ -109,9 +112,7 @@ void main() {
       });
 
       test('returns error for accepted status without acceptedByUserId', () {
-        final invalid = invitation.copyWith(
-          status: InvitationStatus.accepted,
-        );
+        final invalid = invitation.copyWith(status: InvitationStatus.accepted);
         expect(
           invalid.validate(),
           'Accepted invitation must have acceptedByUserId',
@@ -123,10 +124,7 @@ void main() {
           status: InvitationStatus.accepted,
           acceptedByUserId: 'user-999',
         );
-        expect(
-          invalid.validate(),
-          'Accepted invitation must have acceptedAt',
-        );
+        expect(invalid.validate(), 'Accepted invitation must have acceptedAt');
       });
 
       test('returns null for properly accepted invitation', () {
@@ -165,16 +163,12 @@ void main() {
       });
 
       test('returns false for accepted invitation', () {
-        final accepted = invitation.copyWith(
-          status: InvitationStatus.accepted,
-        );
+        final accepted = invitation.copyWith(status: InvitationStatus.accepted);
         expect(accepted.canBeAccepted, false);
       });
 
       test('returns false for revoked invitation', () {
-        final revoked = invitation.copyWith(
-          status: InvitationStatus.revoked,
-        );
+        final revoked = invitation.copyWith(status: InvitationStatus.revoked);
         expect(revoked.canBeAccepted, false);
       });
     });

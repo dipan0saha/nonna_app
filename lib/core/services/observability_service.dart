@@ -19,9 +19,7 @@ class ObservabilityService {
   /// Initialize the observability service
   ///
   /// [environment] Environment name (e.g., 'development', 'production')
-  static Future<void> initialize({
-    String environment = 'production',
-  }) async {
+  static Future<void> initialize({String environment = 'production'}) async {
     if (_isInitialized) {
       debugPrint('⚠️  ObservabilityService already initialized');
       return;
@@ -31,13 +29,16 @@ class ObservabilityService {
       _environment = environment;
 
       // Disable Crashlytics collection in debug mode
-      await FirebaseCrashlytics.instance
-          .setCrashlyticsCollectionEnabled(!kDebugMode);
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+        !kDebugMode,
+      );
 
       // Tag every report with the current environment so crashes can be
       // filtered/grouped by environment in the Firebase console.
-      await FirebaseCrashlytics.instance
-          .setCustomKey('environment', environment);
+      await FirebaseCrashlytics.instance.setCustomKey(
+        'environment',
+        environment,
+      );
 
       _isInitialized = true;
 
@@ -118,10 +119,7 @@ class ObservabilityService {
     required String from,
     required String to,
   }) {
-    addBreadcrumb(
-      message: 'Navigation: $from -> $to',
-      category: 'navigation',
-    );
+    addBreadcrumb(message: 'Navigation: $from -> $to', category: 'navigation');
   }
 
   /// Add HTTP breadcrumb
@@ -177,8 +175,10 @@ class ObservabilityService {
       }
       if (extras != null) {
         for (final entry in extras.entries) {
-          await FirebaseCrashlytics.instance
-              .setCustomKey('user.extra.${entry.key}', entry.value.toString());
+          await FirebaseCrashlytics.instance.setCustomKey(
+            'user.extra.${entry.key}',
+            entry.value.toString(),
+          );
         }
       }
 

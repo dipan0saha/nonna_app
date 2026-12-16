@@ -23,15 +23,25 @@ void main() {
 
       test('headings decrease in size h1 > h2 > h3 > h4 > h5 > h6', () {
         expect(
-            AppTextStyles.h1.fontSize, greaterThan(AppTextStyles.h2.fontSize!));
+          AppTextStyles.h1.fontSize,
+          greaterThan(AppTextStyles.h2.fontSize!),
+        );
         expect(
-            AppTextStyles.h2.fontSize, greaterThan(AppTextStyles.h3.fontSize!));
+          AppTextStyles.h2.fontSize,
+          greaterThan(AppTextStyles.h3.fontSize!),
+        );
         expect(
-            AppTextStyles.h3.fontSize, greaterThan(AppTextStyles.h4.fontSize!));
+          AppTextStyles.h3.fontSize,
+          greaterThan(AppTextStyles.h4.fontSize!),
+        );
         expect(
-            AppTextStyles.h4.fontSize, greaterThan(AppTextStyles.h5.fontSize!));
+          AppTextStyles.h4.fontSize,
+          greaterThan(AppTextStyles.h5.fontSize!),
+        );
         expect(
-            AppTextStyles.h5.fontSize, greaterThan(AppTextStyles.h6.fontSize!));
+          AppTextStyles.h5.fontSize,
+          greaterThan(AppTextStyles.h6.fontSize!),
+        );
       });
 
       test('all headings have primary text color', () {
@@ -55,10 +65,14 @@ void main() {
       });
 
       test('body sizes decrease: large > medium > small', () {
-        expect(AppTextStyles.bodyLarge.fontSize,
-            greaterThan(AppTextStyles.bodyMedium.fontSize!));
-        expect(AppTextStyles.bodyMedium.fontSize,
-            greaterThan(AppTextStyles.bodySmall.fontSize!));
+        expect(
+          AppTextStyles.bodyLarge.fontSize,
+          greaterThan(AppTextStyles.bodyMedium.fontSize!),
+        );
+        expect(
+          AppTextStyles.bodyMedium.fontSize,
+          greaterThan(AppTextStyles.bodySmall.fontSize!),
+        );
       });
 
       test('bodySmall uses secondary text color', () {
@@ -123,8 +137,10 @@ void main() {
       });
 
       test('tile subtitle is smaller', () {
-        expect(AppTextStyles.tileSubtitle.fontSize,
-            lessThan(AppTextStyles.tileTitle.fontSize!));
+        expect(
+          AppTextStyles.tileSubtitle.fontSize,
+          lessThan(AppTextStyles.tileTitle.fontSize!),
+        );
       });
 
       test('number styles are bold', () {
@@ -174,8 +190,10 @@ void main() {
 
     group('Utility Methods', () {
       test('withColor changes text color', () {
-        final style =
-            AppTextStyles.withColor(AppTextStyles.bodyMedium, Colors.red);
+        final style = AppTextStyles.withColor(
+          AppTextStyles.bodyMedium,
+          Colors.red,
+        );
         expect(style.color, Colors.red);
         expect(style.fontSize, AppTextStyles.bodyMedium.fontSize);
       });

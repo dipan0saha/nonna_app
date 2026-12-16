@@ -72,9 +72,7 @@ Widget _buildScreen({
       homeScreenProvider.overrideWith(() => fakeHome),
       isOnlineProvider.overrideWith(() => _StaticOnlineNotifier(isOnline)),
     ],
-    child: const MaterialApp(
-      home: HomeScreen(),
-    ),
+    child: const MaterialApp(home: HomeScreen()),
   );
 }
 
@@ -90,9 +88,7 @@ void main() {
     testWidgets('1. banner is hidden when device is online', (tester) async {
       final fakeHome = _FakeHomeNotifier();
 
-      await tester.pumpWidget(
-        _buildScreen(isOnline: true, fakeHome: fakeHome),
-      );
+      await tester.pumpWidget(_buildScreen(isOnline: true, fakeHome: fakeHome));
       await tester.pump();
 
       expect(find.text('No internet connection'), findsNothing);
@@ -131,21 +127,23 @@ void main() {
     // -------------------------------------------------------------------------
     // 4. Tapping Retry calls refresh()
     // -------------------------------------------------------------------------
-    testWidgets('4. tapping Retry calls homeScreenProvider.notifier.refresh()',
-        (tester) async {
-      final fakeHome = _FakeHomeNotifier();
+    testWidgets(
+      '4. tapping Retry calls homeScreenProvider.notifier.refresh()',
+      (tester) async {
+        final fakeHome = _FakeHomeNotifier();
 
-      await tester.pumpWidget(
-        _buildScreen(isOnline: false, fakeHome: fakeHome),
-      );
-      await tester.pump();
+        await tester.pumpWidget(
+          _buildScreen(isOnline: false, fakeHome: fakeHome),
+        );
+        await tester.pump();
 
-      expect(fakeHome.refreshCallCount, equals(0));
+        expect(fakeHome.refreshCallCount, equals(0));
 
-      await tester.tap(find.text('Retry'));
-      await tester.pump();
+        await tester.tap(find.text('Retry'));
+        await tester.pump();
 
-      expect(fakeHome.refreshCallCount, equals(1));
-    });
+        expect(fakeHome.refreshCallCount, equals(1));
+      },
+    );
   });
 }

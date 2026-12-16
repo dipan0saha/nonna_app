@@ -118,10 +118,7 @@ class SystemAnnouncementsNotifier extends Notifier<SystemAnnouncementsState> {
       if (!ref.mounted) return;
       final errorMessage = 'Failed to load system announcements: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -206,8 +203,11 @@ class SystemAnnouncementsNotifier extends Notifier<SystemAnnouncementsState> {
       }
 
       return (cachedData as List)
-          .map((json) => SystemAnnouncement.fromJson(
-              Map<String, dynamic>.from(json as Map)))
+          .map(
+            (json) => SystemAnnouncement.fromJson(
+              Map<String, dynamic>.from(json as Map),
+            ),
+          )
           .toList();
     } catch (e) {
       debugPrint('⚠️  Failed to load announcements from cache: $e');
@@ -250,7 +250,9 @@ class SystemAnnouncementsNotifier extends Notifier<SystemAnnouncementsState> {
 
   /// Save dismissed announcement IDs for a user
   Future<void> _saveDismissedIds(
-      String userId, Set<String> dismissedIds) async {
+    String userId,
+    Set<String> dismissedIds,
+  ) async {
     final cacheService = ref.read(cacheServiceProvider);
     if (!cacheService.isInitialized) return;
 
@@ -277,6 +279,5 @@ class SystemAnnouncementsNotifier extends Notifier<SystemAnnouncementsState> {
 /// await notifier.loadAnnouncements(userId: 'user123');
 /// ```
 final systemAnnouncementsProvider = NotifierProvider.autoDispose<
-    SystemAnnouncementsNotifier, SystemAnnouncementsState>(
-  SystemAnnouncementsNotifier.new,
-);
+    SystemAnnouncementsNotifier,
+    SystemAnnouncementsState>(SystemAnnouncementsNotifier.new);

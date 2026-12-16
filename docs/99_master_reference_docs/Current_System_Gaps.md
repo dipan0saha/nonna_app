@@ -128,8 +128,8 @@ This document provides a comprehensive technical audit and a non-technical plain
 ---
 
 ### 8. Cloud Testing CI/CD Pipeline Deficiencies (High Severity)
-* **Underlying Code**: `.github/workflows/ci.yml` and `Makefile`
-* **Technical Detail**: Integration tests (`make test-integration`) run fine locally on an active Android Emulator or iOS Simulator, but there is no pipeline for cloud-hosted physical device testing.
+* **Underlying Code**: GitHub Actions CI removed (Sept 2026); use local scripts for integration/E2E
+* **Technical Detail**: Run device tests via `scripts/qa_run_automation_gates.sh` or `flutter test integration_test/... -d <device>`; no cloud CI pipeline.
 * **Why it's a Gap**: Local developer execution cannot guarantee that layout scales, dynamic text behaviors, biometric integrations, or native camera picker features will work across the highly fragmented list of real Android and iOS devices.
 * **Resolution Plan**: Integrate native integration testing with **Firebase Test Lab** or **AWS Device Farm** in the GitHub Actions configuration. Configure matrix runs testing layouts across multiple OS versions and screen resolutions.
 

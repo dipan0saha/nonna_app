@@ -30,17 +30,22 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(any))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.database.update(any, any))
-          .thenAnswer((_) => FakePostgrestUpdateBuilder());
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(any),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.database.update(any, any),
+      ).thenAnswer((_) => FakePostgrestUpdateBuilder());
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
 
       // Create a ProviderContainer with overrides
@@ -77,8 +82,9 @@ void main() {
 
         // Setup mock to delay response
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(any),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Start fetching
         final fetchFuture = notifier.fetchNotifications(userId: 'user_1');
@@ -96,13 +102,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
+        );
 
         await notifier.fetchNotifications(userId: 'user_1');
 
@@ -121,8 +130,9 @@ void main() {
         final notifier = container.read(notificationsProvider.notifier);
 
         // Setup cache to return data
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleNotification.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleNotification.toJson()]);
 
         await notifier.fetchNotifications(userId: 'user_1');
 
@@ -155,22 +165,23 @@ void main() {
         final notifier = container.read(notificationsProvider.notifier);
 
         // Setup mocks
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleNotification.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleNotification.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
-
-        await notifier.fetchNotifications(
-          userId: 'user_1',
-          forceRefresh: true,
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
         );
+
+        await notifier.fetchNotifications(userId: 'user_1', forceRefresh: true);
 
         // Verify database was called despite cache
         verify(mocks.database.select(any)).called(1);
@@ -183,23 +194,28 @@ void main() {
 
         final notif1 = sampleNotification.copyWith(id: 'notif_1', readAt: null);
         final notif2 = sampleNotification.copyWith(id: 'notif_2', readAt: null);
-        final notif3 =
-            sampleNotification.copyWith(id: 'notif_3', readAt: DateTime.now());
+        final notif3 = sampleNotification.copyWith(
+          id: 'notif_3',
+          readAt: DateTime.now(),
+        );
 
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  notif1.toJson(),
-                  notif2.toJson(),
-                  notif3.toJson(),
-                ]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(mocks.database.select(any)).thenAnswer(
+          (_) => FakePostgrestBuilder([
+            notif1.toJson(),
+            notif2.toJson(),
+            notif3.toJson(),
+          ]),
+        );
 
         await notifier.fetchNotifications(userId: 'user_1');
 
@@ -218,31 +234,33 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
+        );
         await notifier.fetchNotifications(userId: 'user_1');
 
         // Setup update mock
-        when(mocks.database.update(any, any))
-            .thenAnswer((_) => FakePostgrestUpdateBuilder());
+        when(
+          mocks.database.update(any, any),
+        ).thenAnswer((_) => FakePostgrestUpdateBuilder());
 
-        await notifier.markAsRead(
-          notificationId: 'notif_1',
-          userId: 'user_1',
-        );
+        await notifier.markAsRead(notificationId: 'notif_1', userId: 'user_1');
 
         // Verify database update
         verify(mocks.database.update(any, any)).called(1);
 
         // Verify state updated
         final state = container.read(notificationsProvider);
-        final notification =
-            state.notifications.firstWhere((n) => n.id == 'notif_1');
+        final notification = state.notifications.firstWhere(
+          (n) => n.id == 'notif_1',
+        );
         expect(notification.isRead, isTrue);
         expect(state.unreadCount, equals(0));
 
@@ -256,26 +274,28 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
+        );
         await notifier.fetchNotifications(userId: 'user_1');
 
-        when(mocks.database.update(any, any))
-            .thenAnswer((_) => FakePostgrestUpdateBuilder());
+        when(
+          mocks.database.update(any, any),
+        ).thenAnswer((_) => FakePostgrestUpdateBuilder());
 
-        await notifier.markAsRead(
-          notificationId: 'notif_1',
-          userId: 'user_1',
-        );
+        await notifier.markAsRead(notificationId: 'notif_1', userId: 'user_1');
 
         // Verify cache was updated
-        verify(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-            .called(greaterThanOrEqualTo(1));
+        verify(
+          mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+        ).called(greaterThanOrEqualTo(1));
 
         realtimeController.close();
       });
@@ -291,20 +311,21 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
-        when(mocks.database.select(any))
-            .thenAnswer((_) => FakePostgrestBuilder([
-                  notif1.toJson(),
-                  notif2.toJson(),
-                ]));
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
+        when(mocks.database.select(any)).thenAnswer(
+          (_) => FakePostgrestBuilder([notif1.toJson(), notif2.toJson()]),
+        );
         await notifier.fetchNotifications(userId: 'user_1');
 
-        when(mocks.database.update(any, any))
-            .thenAnswer((_) => FakePostgrestUpdateBuilder());
+        when(
+          mocks.database.update(any, any),
+        ).thenAnswer((_) => FakePostgrestUpdateBuilder());
 
         await notifier.markAllAsRead(userId: 'user_1');
 
@@ -326,17 +347,21 @@ void main() {
       test('refreshes notifications with force refresh', () async {
         final notifier = container.read(notificationsProvider.notifier);
 
-        when(mocks.cache.get(any))
-            .thenAnswer((_) async => [sampleNotification.toJson()]);
+        when(
+          mocks.cache.get(any),
+        ).thenAnswer((_) async => [sampleNotification.toJson()]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
+        );
 
         await notifier.refresh(userId: 'user_1');
 
@@ -355,13 +380,16 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          filter: anyNamed('filter'),
-          channelName: anyNamed('channelName'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            filter: anyNamed('filter'),
+            channelName: anyNamed('channelName'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
         when(mocks.database.select(any)).thenAnswer(
-            (_) => FakePostgrestBuilder([sampleNotification.toJson()]));
+          (_) => FakePostgrestBuilder([sampleNotification.toJson()]),
+        );
 
         await notifier.fetchNotifications(userId: 'user_1');
 

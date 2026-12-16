@@ -207,10 +207,7 @@ class AccessibilityHelpers {
         }
         return KeyEventResult.ignored;
       },
-      child: GestureDetector(
-        onTap: onPressed,
-        child: child,
-      ),
+      child: GestureDetector(onTap: onPressed, child: child),
     );
   }
 
@@ -311,10 +308,7 @@ class AccessibilityHelpers {
     double minSize = minimumTouchTarget,
   }) {
     return ConstrainedBox(
-      constraints: BoxConstraints(
-        minWidth: minSize,
-        minHeight: minSize,
-      ),
+      constraints: BoxConstraints(minWidth: minSize, minHeight: minSize),
       child: child,
     );
   }
@@ -338,10 +332,7 @@ class AccessibilityHelpers {
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minWidth: minSize,
-              minHeight: minSize,
-            ),
+            constraints: BoxConstraints(minWidth: minSize, minHeight: minSize),
             child: child,
           ),
         ),
@@ -394,17 +385,9 @@ class AccessibilityHelpers {
   }
 
   /// Merge semantics from children into parent
-  static Widget mergeSemantics({
-    required Widget child,
-    String? label,
-  }) {
+  static Widget mergeSemantics({required Widget child, String? label}) {
     return MergeSemantics(
-      child: label != null
-          ? Semantics(
-              label: label,
-              child: child,
-            )
-          : child,
+      child: label != null ? Semantics(label: label, child: child) : child,
     );
   }
 
@@ -442,10 +425,7 @@ class AccessibilityHelpers {
   // ============================================================
 
   /// Create a loading indicator with semantic label
-  static Widget loadingIndicator({
-    required String label,
-    Widget? child,
-  }) {
+  static Widget loadingIndicator({required String label, Widget? child}) {
     return Semantics(
       label: label,
       liveRegion: true,
@@ -454,10 +434,7 @@ class AccessibilityHelpers {
   }
 
   /// Create an error message with semantic label
-  static Widget errorMessage({
-    required String message,
-    Widget? child,
-  }) {
+  static Widget errorMessage({required String message, Widget? child}) {
     return Semantics(
       label: 'Error: $message',
       liveRegion: true,
@@ -467,10 +444,7 @@ class AccessibilityHelpers {
   }
 
   /// Create a success message with semantic label
-  static Widget successMessage({
-    required String message,
-    Widget? child,
-  }) {
+  static Widget successMessage({required String message, Widget? child}) {
     return Semantics(
       label: 'Success: $message',
       liveRegion: true,

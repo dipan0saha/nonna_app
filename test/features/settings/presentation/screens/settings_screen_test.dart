@@ -15,9 +15,6 @@ class _FakeSettingsNotifier extends SettingsNotifier {
   void toggleNotifications({required bool enabled}) {}
 
   @override
-  void changeLanguage(String language) {}
-
-  @override
   Future<void> saveSettings() async {}
 }
 
@@ -26,9 +23,7 @@ Widget _buildScreen(SettingsState state) {
     overrides: [
       settingsProvider.overrideWith(() => _FakeSettingsNotifier(state)),
     ],
-    child: const MaterialApp(
-      home: SettingsScreen(),
-    ),
+    child: const MaterialApp(home: SettingsScreen()),
   );
 }
 
@@ -51,11 +46,14 @@ void main() {
 
     testWidgets('notifications toggle reflects state', (tester) async {
       await tester.pumpWidget(
-          _buildScreen(const SettingsState(notificationsEnabled: false)));
-      final toggle = tester.widget<SwitchListTile>(find.descendant(
-        of: find.byKey(const Key('notifications_toggle')),
-        matching: find.byType(SwitchListTile),
-      ));
+        _buildScreen(const SettingsState(notificationsEnabled: false)),
+      );
+      final toggle = tester.widget<SwitchListTile>(
+        find.descendant(
+          of: find.byKey(const Key('notifications_toggle')),
+          matching: find.byType(SwitchListTile),
+        ),
+      );
       expect(toggle.value, isFalse);
     });
   });

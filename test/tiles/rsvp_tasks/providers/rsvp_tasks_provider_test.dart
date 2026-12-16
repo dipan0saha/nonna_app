@@ -45,18 +45,23 @@ void main() {
       mocks = MockFactory.createServiceContainer();
       when(mocks.cache.isInitialized).thenReturn(true);
       when(mocks.cache.get(any)).thenAnswer((_) async => null);
-      when(mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mocks.database.select(SupabaseTables.events))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mocks.database.select(SupabaseTables.eventRsvps))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.cache.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mocks.database.select(SupabaseTables.events),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mocks.database.select(SupabaseTables.eventRsvps),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
       when(mocks.database.insert(any, any)).thenAnswer((_) async => []);
-      when(mocks.realtime.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.empty());
+      when(
+        mocks.realtime.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.empty());
       when(mocks.realtime.unsubscribe(any)).thenAnswer((_) async {});
 
       container = ProviderContainer(
@@ -91,12 +96,14 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         // Mock event_rsvps query (not called if no events)
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -113,19 +120,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -168,8 +179,9 @@ void main() {
       test('handles errors gracefully', () async {
         // Setup mock to throw error
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
-        when(mocks.database.select(SupabaseTables.events))
-            .thenThrow(Exception('Database error'));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenThrow(Exception('Database error'));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -193,19 +205,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -226,19 +242,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -259,19 +279,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -280,8 +304,9 @@ void main() {
         );
 
         // Setup insert mock
-        when(mocks.database.insert(any, argThat(isA<Map<String, dynamic>>())))
-            .thenAnswer((_) async => [sampleRSVP.toJson()]);
+        when(
+          mocks.database.insert(any, argThat(isA<Map<String, dynamic>>())),
+        ).thenAnswer((_) async => [sampleRSVP.toJson()]);
 
         // Note: submitRSVP method may not exist, skip actual test
         final state = container.read(rsvpTasksProvider);
@@ -301,25 +326,26 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => [cachedData]);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
-        await notifier.refresh(
-          userId: 'user_1',
-          babyProfileId: 'profile_1',
-        );
+        await notifier.refresh(userId: 'user_1', babyProfileId: 'profile_1');
 
         // Verify database was called (bypassing cache)
         // Using greaterThanOrEqualTo because the provider makes multiple queries
@@ -335,19 +361,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(
@@ -377,19 +407,23 @@ void main() {
         when(mocks.cache.get(any)).thenAnswer((_) async => null);
         final realtimeController =
             StreamController<Map<String, dynamic>>.broadcast();
-        when(mocks.realtime.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => realtimeController.stream);
+        when(
+          mocks.realtime.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => realtimeController.stream);
 
         // Mock events query
-        when(mocks.database.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mocks.database.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         // Mock event_rsvps query
-        when(mocks.database.select(SupabaseTables.eventRsvps))
-            .thenAnswer((_) => FakePostgrestBuilder([]));
+        when(
+          mocks.database.select(SupabaseTables.eventRsvps),
+        ).thenAnswer((_) => FakePostgrestBuilder([]));
 
         final notifier = container.read(rsvpTasksProvider.notifier);
         await notifier.fetchRSVPTasks(

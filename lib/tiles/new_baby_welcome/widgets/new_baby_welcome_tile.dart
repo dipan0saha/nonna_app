@@ -12,6 +12,7 @@ import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile shown on the owner Home screen for 7 days after a baby is born.
 ///
@@ -39,7 +40,7 @@ class NewBabyWelcomeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('new_baby_welcome_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -222,10 +223,7 @@ class _StatsRow extends StatelessWidget {
       spacing: AppSpacing.m,
       runSpacing: AppSpacing.xs,
       children: [
-        _StatChip(
-          icon: Icons.calendar_today_outlined,
-          label: birthDate,
-        ),
+        _StatChip(icon: Icons.calendar_today_outlined, label: birthDate),
         if (weightKg != null)
           _StatChip(
             icon: Icons.monitor_weight_outlined,
@@ -274,7 +272,9 @@ class _DayCounterBadge extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s, vertical: AppSpacing.xs / 2),
+        horizontal: AppSpacing.s,
+        vertical: AppSpacing.xs / 2,
+      ),
       decoration: BoxDecoration(
         color: context.nonnaTheme.peachTint,
         borderRadius: BorderRadius.circular(20),
@@ -299,7 +299,10 @@ class _LoadingPlaceholder extends StatelessWidget {
         Row(
           children: [
             const ShimmerPlaceholder(
-                width: 80, height: 80, shape: BoxShape.circle),
+              width: 80,
+              height: 80,
+              shape: BoxShape.circle,
+            ),
             AppSpacing.horizontalGapM,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -330,18 +333,25 @@ class _ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.error_outline,
-            color: Theme.of(context).colorScheme.error, size: 20),
+        Icon(
+          Icons.error_outline,
+          color: Theme.of(context).colorScheme.error,
+          size: 20,
+        ),
         AppSpacing.horizontalGapS,
         Expanded(
-          child: Text(message,
-              style: context.textTheme.bodySmall
-                  ?.copyWith(color: Theme.of(context).colorScheme.error)),
+          child: Text(
+            message,
+            style: context.textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
         ),
         if (onRetry != null)
           TextButton(
-              onPressed: onRetry,
-              child: Text(AppLocalizations.of(context).common_retry)),
+            onPressed: onRetry,
+            child: Text(AppLocalizations.of(context).common_retry),
+          ),
       ],
     );
   }

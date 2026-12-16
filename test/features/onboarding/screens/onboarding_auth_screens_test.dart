@@ -47,12 +47,10 @@ Widget _wrap(Widget child, {required LocalStorageService storage}) {
       localStorageServiceProvider.overrideWithValue(storage),
       isAuthenticatedProvider.overrideWithValue(false),
       authProvider.overrideWith(
-          () => _FakeAuthNotifier(const AuthState.unauthenticated())),
+        () => _FakeAuthNotifier(const AuthState.unauthenticated()),
+      ),
     ],
-    child: MaterialApp(
-      theme: AppTheme.lightTheme,
-      home: child,
-    ),
+    child: MaterialApp(theme: AppTheme.lightTheme, home: child),
   );
 }
 
@@ -66,8 +64,9 @@ void main() {
   });
 
   group('OnboardingSignupScreen', () {
-    testWidgets('shows prototype elements without name or terms fields',
-        (tester) async {
+    testWidgets('shows prototype elements without name or terms fields', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _wrap(
           const OnboardingSignupScreen(path: OnboardingPath.owner),
@@ -82,8 +81,10 @@ void main() {
       expect(find.text('or sign up with email'), findsOneWidget);
       expect(find.text('At least 8 characters.'), findsOneWidget);
       expect(find.text('Create Account'), findsOneWidget);
-      expect(find.byKey(const Key('onboarding_signup_login_link')),
-          findsOneWidget);
+      expect(
+        find.byKey(const Key('onboarding_signup_login_link')),
+        findsOneWidget,
+      );
       expect(find.text('Full Name'), findsNothing);
       expect(find.byType(Checkbox), findsNothing);
     });
@@ -98,8 +99,10 @@ void main() {
 
       expect(find.text('Welcome back'), findsOneWidget);
       expect(find.text('Sign In'), findsOneWidget);
-      expect(find.byKey(const Key('onboarding_login_signup_link')),
-          findsOneWidget);
+      expect(
+        find.byKey(const Key('onboarding_login_signup_link')),
+        findsOneWidget,
+      );
     });
   });
 }

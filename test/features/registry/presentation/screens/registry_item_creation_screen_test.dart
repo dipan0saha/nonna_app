@@ -18,8 +18,9 @@ Widget _buildScreen({VoidCallback? onCreated, VoidCallback? onCancelled}) {
 
 void main() {
   group('RegistryItemCreationScreen', () {
-    testWidgets("renders Scaffold with key 'registry_item_creation_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'registry_item_creation_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen());
       expect(
         find.byKey(const Key('registry_item_creation_screen')),
@@ -55,7 +56,9 @@ void main() {
       var called = false;
       await tester.pumpWidget(_buildScreen(onCreated: () => called = true));
       await tester.enterText(
-          find.byKey(const Key('item_name_field')), 'Baby Crib');
+        find.byKey(const Key('item_name_field')),
+        'Baby Crib',
+      );
       await tester.tap(find.byKey(const Key('save_item_button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));

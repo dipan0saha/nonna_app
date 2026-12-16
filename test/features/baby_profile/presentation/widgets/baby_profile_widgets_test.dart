@@ -51,9 +51,7 @@ void main() {
     testWidgets("has key 'baby_profile_card'", (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(
-            body: BabyProfileCard(profile: _makeBabyProfile()),
-          ),
+          home: Scaffold(body: BabyProfileCard(profile: _makeBabyProfile())),
         ),
       );
       expect(find.byKey(const Key('baby_profile_card')), findsOneWidget);
@@ -70,8 +68,9 @@ void main() {
       expect(find.text('Oliver'), findsOneWidget);
     });
 
-    testWidgets('shows Due date when expected birth date is set and not born',
-        (tester) async {
+    testWidgets('shows Due date when expected birth date is set and not born', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -91,9 +90,7 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: BabyProfileCard(
-              profile: _makeBabyProfile(
-                actualBirthDate: DateTime(2024, 3, 10),
-              ),
+              profile: _makeBabyProfile(actualBirthDate: DateTime(2024, 3, 10)),
             ),
           ),
         ),
@@ -119,8 +116,9 @@ void main() {
       );
     });
 
-    testWidgets('shows remove button when onRemove is provided',
-        (tester) async {
+    testWidgets('shows remove button when onRemove is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -134,15 +132,12 @@ void main() {
       expect(find.byType(IconButton), findsOneWidget);
     });
 
-    testWidgets('does not show remove button when onRemove is null',
-        (tester) async {
+    testWidgets('does not show remove button when onRemove is null', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(
-            body: FollowerListItem(
-              membership: _makeMembership(),
-            ),
-          ),
+          home: Scaffold(body: FollowerListItem(membership: _makeMembership())),
         ),
       );
       expect(find.byType(IconButton), findsNothing);

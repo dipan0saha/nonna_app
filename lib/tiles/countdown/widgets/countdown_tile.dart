@@ -10,6 +10,7 @@ import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
 import 'package:nonna_app/tiles/countdown/providers/countdown_provider.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays due date countdowns for one or more baby profiles.
 class CountdownTile extends StatelessWidget {
@@ -28,7 +29,7 @@ class CountdownTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('countdown_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -49,12 +50,7 @@ class CountdownTile extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
-      return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
-      );
+      return const Column(children: [ShimmerListTile(), ShimmerListTile()]);
     }
 
     if (error != null) {

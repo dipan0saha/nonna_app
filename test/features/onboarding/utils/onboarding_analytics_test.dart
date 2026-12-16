@@ -20,9 +20,7 @@ void main() {
       analytics.enable();
 
       container = ProviderContainer(
-        overrides: [
-          analyticsServiceProvider.overrideWithValue(analytics),
-        ],
+        overrides: [analyticsServiceProvider.overrideWithValue(analytics)],
       );
     });
 
@@ -40,10 +38,7 @@ void main() {
       verify(
         mockAnalytics.logEvent(
           name: 'onboarding_step_viewed',
-          parameters: {
-            'step': 'carousel',
-            'path': 'owner',
-          },
+          parameters: {'step': 'carousel', 'path': 'owner'},
         ),
       ).called(1);
       verify(

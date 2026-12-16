@@ -29,21 +29,27 @@ void main() {
     });
 
     group('Subscription Lifecycle', () {
-      test('should successfully subscribe to events table', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should successfully subscribe to events table',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'test-events-channel',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'test-events-channel',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-        expect(realtimeService.activeChannelNames,
-            contains('test-events-channel'));
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+          expect(
+            realtimeService.activeChannelNames,
+            contains('test-events-channel'),
+          );
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should filter events by baby_profile_id', () async {
         addTearDown(() async {
@@ -55,37 +61,38 @@ void main() {
         final stream = realtimeService.subscribe(
           table: 'events',
           channelName: 'test-events-baby-filter',
-          filter: {
-            'column': 'baby_profile_id',
-            'value': testBabyProfileId,
-          },
+          filter: {'column': 'baby_profile_id', 'value': testBabyProfileId},
         );
 
         expect(stream, isNotNull);
         expect(realtimeService.activeChannelsCount, 1);
       }, timeout: Timeout(testTimeout));
 
-      test('should handle multiple baby profile event streams', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should handle multiple baby profile event streams',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream1 = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'events-baby-1',
-          filter: {'column': 'baby_profile_id', 'value': 'baby-1'},
-        );
+          final stream1 = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'events-baby-1',
+            filter: {'column': 'baby_profile_id', 'value': 'baby-1'},
+          );
 
-        final stream2 = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'events-baby-2',
-          filter: {'column': 'baby_profile_id', 'value': 'baby-2'},
-        );
+          final stream2 = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'events-baby-2',
+            filter: {'column': 'baby_profile_id', 'value': 'baby-2'},
+          );
 
-        expect(stream1, isNotNull);
-        expect(stream2, isNotNull);
-        expect(realtimeService.activeChannelsCount, 2);
-      }, timeout: Timeout(testTimeout));
+          expect(stream1, isNotNull);
+          expect(stream2, isNotNull);
+          expect(realtimeService.activeChannelsCount, 2);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Event CRUD Operations', () {
@@ -133,44 +140,52 @@ void main() {
     });
 
     group('Calendar Synchronization', () {
-      test('should sync event changes across multiple subscribers', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should sync event changes across multiple subscribers',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream1 = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'sync-test-1',
-        );
+          final stream1 = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'sync-test-1',
+          );
 
-        final stream2 = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'sync-test-2',
-        );
+          final stream2 = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'sync-test-2',
+          );
 
-        expect(stream1, isNotNull);
-        expect(stream2, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream1, isNotNull);
+          expect(stream2, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Performance', () {
-      test('should handle event subscriptions with low latency', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should handle event subscriptions with low latency',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stopwatch = Stopwatch()..start();
+          final stopwatch = Stopwatch()..start();
 
-        final stream = realtimeService.subscribe(
-          table: 'events',
-          channelName: 'latency-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'events',
+            channelName: 'latency-test',
+          );
 
-        stopwatch.stop();
+          stopwatch.stop();
 
-        expect(stream, isNotNull);
-        expect(stopwatch.elapsedMilliseconds, lessThan(2000));
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(stopwatch.elapsedMilliseconds, lessThan(2000));
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
   });
 }

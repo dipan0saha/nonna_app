@@ -352,9 +352,7 @@ class ScreenSizeUtils {
   ///
   /// Useful for creating centered, max-width containers.
   static BoxConstraints getContentConstraints(BuildContext context) {
-    return BoxConstraints(
-      maxWidth: getMaxContentWidth(context),
-    );
+    return BoxConstraints(maxWidth: getMaxContentWidth(context));
   }
 
   // ============================================================

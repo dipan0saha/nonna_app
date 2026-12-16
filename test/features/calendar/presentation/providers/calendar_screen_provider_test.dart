@@ -39,15 +39,19 @@ void main() {
 
       when(mockCacheService.isInitialized).thenReturn(true);
       when(mockCacheService.get(any)).thenAnswer((_) async => null);
-      when(mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')))
-          .thenAnswer((_) async {});
-      when(mockDatabaseService.select(SupabaseTables.events))
-          .thenAnswer((_) => FakePostgrestBuilder([]));
-      when(mockRealtimeService.subscribe(
-        table: anyNamed('table'),
-        channelName: anyNamed('channelName'),
-        filter: anyNamed('filter'),
-      )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+      when(
+        mockCacheService.put(any, any, ttlMinutes: anyNamed('ttlMinutes')),
+      ).thenAnswer((_) async {});
+      when(
+        mockDatabaseService.select(SupabaseTables.events),
+      ).thenAnswer((_) => FakePostgrestBuilder([]));
+      when(
+        mockRealtimeService.subscribe(
+          table: anyNamed('table'),
+          channelName: anyNamed('channelName'),
+          filter: anyNamed('filter'),
+        ),
+      ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
       when(mockRealtimeService.unsubscribe(any)).thenAnswer((_) async {});
 
       container = ProviderContainer(
@@ -88,11 +92,13 @@ void main() {
 
     group('loadEvents', () {
       test('sets loading state while fetching', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         final future = notifier.loadEvents(babyProfileId: 'profile_1');
@@ -102,16 +108,19 @@ void main() {
       });
 
       test('loads events from cache when available', () async {
-        when(mockCacheService.get(any)).thenAnswer((_) async => [
-              sampleEvent.toJson(),
-            ]);
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockCacheService.get(any),
+        ).thenAnswer((_) async => [sampleEvent.toJson()]);
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -123,13 +132,16 @@ void main() {
       });
 
       test('fetches events from database when cache is empty', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -146,14 +158,16 @@ void main() {
           startsAt: DateTime(2024, 6, 16, 10, 0),
         );
 
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
         when(mockDatabaseService.select(SupabaseTables.events)).thenAnswer(
-            (_) =>
-                FakePostgrestBuilder([sampleEvent.toJson(), event2.toJson()]));
+          (_) => FakePostgrestBuilder([sampleEvent.toJson(), event2.toJson()]),
+        );
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -164,13 +178,16 @@ void main() {
       });
 
       test('uses custom date range when provided', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final startDate = DateTime(2024, 5, 1);
         final endDate = DateTime(2024, 7, 31);
@@ -186,8 +203,9 @@ void main() {
       });
 
       test('handles errors gracefully', () async {
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenThrow(Exception('Database error'));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenThrow(Exception('Database error'));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -198,22 +216,27 @@ void main() {
       });
 
       test('sets up real-time subscription', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
 
-        verify(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).called(1);
+        verify(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).called(1);
       });
     });
 
@@ -228,13 +251,16 @@ void main() {
       });
 
       test('eventsForSelectedDate returns correct events', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -242,7 +268,9 @@ void main() {
 
         expect(notifier.state.eventsForSelectedDate, hasLength(1));
         expect(
-            notifier.state.eventsForSelectedDate.first.id, equals('event_1'));
+          notifier.state.eventsForSelectedDate.first.id,
+          equals('event_1'),
+        );
       });
 
       test('datesWithEvents returns all dates with events', () async {
@@ -251,14 +279,16 @@ void main() {
           startsAt: DateTime(2024, 6, 16, 10, 0),
         );
 
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
         when(mockDatabaseService.select(SupabaseTables.events)).thenAnswer(
-            (_) =>
-                FakePostgrestBuilder([sampleEvent.toJson(), event2.toJson()]));
+          (_) => FakePostgrestBuilder([sampleEvent.toJson(), event2.toJson()]),
+        );
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -326,13 +356,16 @@ void main() {
 
     group('refresh', () {
       test('refreshes events', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         notifier.state = notifier.state.copyWith(
@@ -356,14 +389,17 @@ void main() {
       test('handles INSERT event', () async {
         final streamController = StreamController<Map<String, dynamic>>();
 
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => streamController.stream);
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => streamController.stream);
 
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -396,14 +432,17 @@ void main() {
       test('handles UPDATE event', () async {
         final streamController = StreamController<Map<String, dynamic>>();
 
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => streamController.stream);
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => streamController.stream);
 
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -439,14 +478,17 @@ void main() {
       test('handles DELETE event', () async {
         final streamController = StreamController<Map<String, dynamic>>();
 
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => streamController.stream);
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => streamController.stream);
 
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -473,13 +515,16 @@ void main() {
 
     group('dispose', () {
       test('cancels real-time subscription on dispose', () async {
-        when(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).thenAnswer((_) => Stream.value(<String, dynamic>{}));
-        when(mockDatabaseService.select(SupabaseTables.events))
-            .thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
+        when(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).thenAnswer((_) => Stream.value(<String, dynamic>{}));
+        when(
+          mockDatabaseService.select(SupabaseTables.events),
+        ).thenAnswer((_) => FakePostgrestBuilder([sampleEvent.toJson()]));
 
         final notifier = container.read(calendarScreenProvider.notifier);
         await notifier.loadEvents(babyProfileId: 'profile_1');
@@ -488,11 +533,13 @@ void main() {
         // We can't manually call dispose on a Riverpod notifier
 
         // Just verify the subscription was created
-        verify(mockRealtimeService.subscribe(
-          table: anyNamed('table'),
-          channelName: anyNamed('channelName'),
-          filter: anyNamed('filter'),
-        )).called(1);
+        verify(
+          mockRealtimeService.subscribe(
+            table: anyNamed('table'),
+            channelName: anyNamed('channelName'),
+            filter: anyNamed('filter'),
+          ),
+        ).called(1);
       });
     });
   });

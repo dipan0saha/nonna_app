@@ -78,10 +78,7 @@ class NewBabyWelcomeNotifier extends Notifier<NewBabyWelcomeState> {
         final cached = await _loadFromCache(babyProfileId);
         if (!ref.mounted) return;
         if (cached != null) {
-          state = state.copyWith(
-            babyProfile: cached,
-            isLoading: false,
-          );
+          state = state.copyWith(babyProfile: cached, isLoading: false);
           return;
         }
       }
@@ -92,10 +89,7 @@ class NewBabyWelcomeNotifier extends Notifier<NewBabyWelcomeState> {
       await _saveToCache(babyProfileId, profile);
       if (!ref.mounted) return;
 
-      state = state.copyWith(
-        babyProfile: profile,
-        isLoading: false,
-      );
+      state = state.copyWith(babyProfile: profile, isLoading: false);
 
       debugPrint(
         '✅ NewBabyWelcome: loaded profile "${profile?.name}", '

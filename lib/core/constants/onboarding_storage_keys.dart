@@ -9,6 +9,10 @@ abstract class OnboardingStorageKeys {
       'onboarding_created_baby_profile_id';
   static const String inviteeEmail = 'onboarding_invitee_email';
   static const String usedOAuth = 'onboarding_used_oauth';
+
+  /// True after email/password sign-up until user leaves email-verify.
+  static const String awaitingEmailVerification =
+      'onboarding_awaiting_email_verification';
   static const String completed = 'onboarding_completed';
   static const String firstRunPendingBabyId = 'first_run_pending_baby_id';
 
@@ -25,6 +29,22 @@ abstract class OnboardingStorageKeys {
     createdBabyProfileId,
     inviteeEmail,
     usedOAuth,
+    awaitingEmailVerification,
+    completed,
+    firstRunPendingBabyId,
+  };
+
+  /// Keys excluded from Android auto-backup (reinstall should not restore these).
+  static const Set<String> noBackupKeys = {
+    path,
+    step,
+    carouselIndex,
+    pendingInviteToken,
+    babyStatus,
+    createdBabyProfileId,
+    inviteeEmail,
+    usedOAuth,
+    awaitingEmailVerification,
     completed,
     firstRunPendingBabyId,
   };
@@ -39,5 +59,6 @@ abstract class OnboardingStorageKeys {
     createdBabyProfileId,
     inviteeEmail,
     usedOAuth,
+    awaitingEmailVerification,
   };
 }

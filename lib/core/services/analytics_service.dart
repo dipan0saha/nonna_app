@@ -45,9 +45,11 @@ class AnalyticsService {
       debugPrint('✅ Analytics enabled');
     } catch (e) {
       debugPrint('❌ Error enabling analytics: $e');
-      await ObservabilityService.captureException(e,
-          hint:
-              'Failed to enable analytics - check Firebase configuration and permissions');
+      await ObservabilityService.captureException(
+        e,
+        hint:
+            'Failed to enable analytics - check Firebase configuration and permissions',
+      );
     }
   }
 
@@ -59,9 +61,11 @@ class AnalyticsService {
       debugPrint('✅ Analytics disabled');
     } catch (e) {
       debugPrint('❌ Error disabling analytics: $e');
-      await ObservabilityService.captureException(e,
-          hint:
-              'Failed to disable analytics - possible state conflict or API limitation');
+      await ObservabilityService.captureException(
+        e,
+        hint:
+            'Failed to disable analytics - possible state conflict or API limitation',
+      );
     }
   }
 
@@ -79,8 +83,10 @@ class AnalyticsService {
       await _analytics?.logSignUp(signUpMethod: signUpMethod);
     } catch (e) {
       debugPrint('❌ Error logging signup: $e');
-      await ObservabilityService.captureException(e,
-          hint: 'Failed to log signup event for method: $signUpMethod');
+      await ObservabilityService.captureException(
+        e,
+        hint: 'Failed to log signup event for method: $signUpMethod',
+      );
     }
   }
 
@@ -91,8 +97,10 @@ class AnalyticsService {
       await _analytics?.logLogin(loginMethod: loginMethod);
     } catch (e) {
       debugPrint('❌ Error logging login: $e');
-      await ObservabilityService.captureException(e,
-          hint: 'Failed to log login event for method: $loginMethod');
+      await ObservabilityService.captureException(
+        e,
+        hint: 'Failed to log login event for method: $loginMethod',
+      );
     }
   }
 
@@ -442,10 +450,7 @@ class AnalyticsService {
     try {
       await _analytics?.logEvent(
         name: 'onboarding_step_viewed',
-        parameters: {
-          'step': step,
-          'path': path,
-        },
+        parameters: {'step': step, 'path': path},
       );
     } catch (e) {
       debugPrint('❌ Error logging onboarding step viewed: $e');

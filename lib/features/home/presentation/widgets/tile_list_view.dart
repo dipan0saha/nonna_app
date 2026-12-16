@@ -17,7 +17,7 @@ import 'package:nonna_app/core/utils/tile_factory.dart';
 /// - Empty state when no tiles
 /// - Error state with retry
 /// - Pull-to-refresh support
-/// - Renders each TileConfig as a simple Card
+/// - Renders each TileConfig inside a branded [TileCard]
 class TileListView extends StatelessWidget {
   const TileListView({
     super.key,
@@ -63,10 +63,7 @@ class TileListView extends StatelessWidget {
     }
 
     if (error != null) {
-      return ErrorView(
-        message: error!,
-        onRetry: onRetry,
-      );
+      return ErrorView(message: error!, onRetry: onRetry);
     }
 
     if (tiles.isEmpty) {

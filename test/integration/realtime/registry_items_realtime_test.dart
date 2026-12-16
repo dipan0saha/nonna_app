@@ -29,97 +29,118 @@ void main() {
     });
 
     group('Subscription Lifecycle', () {
-      test('should successfully subscribe to registry_items table', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should successfully subscribe to registry_items table',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'test-registry-items-channel',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'test-registry-items-channel',
+          );
 
-        expect(stream, isNotNull);
-        expect(realtimeService.activeChannelsCount, 1);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+          expect(realtimeService.activeChannelsCount, 1);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should filter registry items by baby_profile_id', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should filter registry items by baby_profile_id',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        const testBabyProfileId = 'test-baby-123';
+          const testBabyProfileId = 'test-baby-123';
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'test-registry-items-baby-filter',
-          filter: {
-            'column': 'baby_profile_id',
-            'value': testBabyProfileId,
-          },
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'test-registry-items-baby-filter',
+            filter: {'column': 'baby_profile_id', 'value': testBabyProfileId},
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Registry Item Operations', () {
-      test('should receive new registry item INSERT events', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive new registry item INSERT events',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'insert-item-test',
-          event: PostgresChangeEvent.insert,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'insert-item-test',
+            event: PostgresChangeEvent.insert,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should receive registry item UPDATE events', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive registry item UPDATE events',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'update-item-test',
-          event: PostgresChangeEvent.update,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'update-item-test',
+            event: PostgresChangeEvent.update,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
-      test('should receive registry item DELETE events', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should receive registry item DELETE events',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'delete-item-test',
-          event: PostgresChangeEvent.delete,
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'delete-item-test',
+            event: PostgresChangeEvent.delete,
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
     });
 
     group('Purchase Status Updates', () {
-      test('should track purchase status changes in real-time', () async {
-        addTearDown(() async {
-          await realtimeService.dispose();
-        });
+      test(
+        'should track purchase status changes in real-time',
+        () async {
+          addTearDown(() async {
+            await realtimeService.dispose();
+          });
 
-        final stream = realtimeService.subscribe(
-          table: 'registry_items',
-          channelName: 'purchase-status-test',
-        );
+          final stream = realtimeService.subscribe(
+            table: 'registry_items',
+            channelName: 'purchase-status-test',
+          );
 
-        expect(stream, isNotNull);
-      }, timeout: Timeout(testTimeout));
+          expect(stream, isNotNull);
+        },
+        timeout: Timeout(testTimeout),
+      );
 
       test('should handle concurrent purchase updates', () async {
         addTearDown(() async {

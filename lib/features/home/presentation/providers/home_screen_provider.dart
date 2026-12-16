@@ -126,10 +126,12 @@ class HomeScreenNotifier extends Notifier<HomeScreenState> {
       // event doesn't fire (e.g., Android emulators) after markOffline().
       ref.read(isOnlineProvider.notifier).markOnline();
 
-      unawaited(_warmSecondaryScreenTileCaches(
-        babyProfileId: babyProfileId,
-        role: role,
-      ));
+      unawaited(
+        _warmSecondaryScreenTileCaches(
+          babyProfileId: babyProfileId,
+          role: role,
+        ),
+      );
 
       debugPrint('✅ Loaded ${tiles.length} tiles for home screen');
     } catch (e) {
@@ -145,10 +147,7 @@ class HomeScreenNotifier extends Notifier<HomeScreenState> {
       }
       final errorMessage = 'Failed to load home screen: $e';
       debugPrint('❌ $errorMessage');
-      state = state.copyWith(
-        isLoading: false,
-        error: errorMessage,
-      );
+      state = state.copyWith(isLoading: false, error: errorMessage);
     }
   }
 
@@ -169,15 +168,14 @@ class HomeScreenNotifier extends Notifier<HomeScreenState> {
       if (response != null) {
         final profileId = response['baby_profile_id'] as String;
         final roleStr = response['role'] as String;
-        final role = UserRole.values.firstWhere((r) => r.name == roleStr,
-            orElse: () => UserRole.follower);
+        final role = UserRole.values.firstWhere(
+          (r) => r.name == roleStr,
+          orElse: () => UserRole.follower,
+        );
 
         ref.read(selectedBabyProfileProvider.notifier).select(profileId);
 
-        await loadTiles(
-          babyProfileId: profileId,
-          role: role,
-        );
+        await loadTiles(babyProfileId: profileId, role: role);
       }
     } catch (e) {
       debugPrint('⚠️  Failed to auto-select baby profile: $e');
@@ -207,7 +205,10 @@ class HomeScreenNotifier extends Notifier<HomeScreenState> {
 
       // Update cache
       await _saveToCache(
-          state.selectedBabyProfileId!, state.selectedRole!, tiles);
+        state.selectedBabyProfileId!,
+        state.selectedRole!,
+        tiles,
+      );
       if (!ref.mounted) return;
 
       state = state.copyWith(
@@ -258,10 +259,7 @@ class HomeScreenNotifier extends Notifier<HomeScreenState> {
       return;
     }
 
-    await loadTiles(
-      babyProfileId: state.selectedBabyProfileId!,
-      role: newRole,
-    );
+    await loadTiles(babyProfileId: state.selectedBabyProfileId!, role: newRole);
   }
 
   /// Retry after error

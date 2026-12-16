@@ -67,10 +67,7 @@ Widget _buildScreen(BabyProfileState state) {
       babyProfileProvider.overrideWith(() => _FakeBabyProfileNotifier(state)),
     ],
     child: const MaterialApp(
-      home: BabyProfileScreen(
-        babyProfileId: 'baby-1',
-        currentUserId: 'user-1',
-      ),
+      home: BabyProfileScreen(babyProfileId: 'baby-1', currentUserId: 'user-1'),
     ),
   );
 }
@@ -81,8 +78,9 @@ Widget _buildScreen(BabyProfileState state) {
 
 void main() {
   group('BabyProfileScreen', () {
-    testWidgets("renders Scaffold with key 'baby_profile_screen'",
-        (tester) async {
+    testWidgets("renders Scaffold with key 'baby_profile_screen'", (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildScreen(const BabyProfileState()));
       expect(find.byKey(const Key('baby_profile_screen')), findsOneWidget);
     });
@@ -126,8 +124,9 @@ void main() {
       expect(find.byIcon(Icons.edit), findsNothing);
     });
 
-    testWidgets('shows follower list for owner when followers exist',
-        (tester) async {
+    testWidgets('shows follower list for owner when followers exist', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildScreen(
           BabyProfileState(

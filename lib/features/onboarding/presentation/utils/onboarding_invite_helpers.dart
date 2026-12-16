@@ -42,10 +42,9 @@ Future<void> ensureInvitePreviewLoaded(
       ? coordinator.path
       : fallbackPath;
 
-  await ref.read(inviteAcceptProvider.notifier).lookupAndSyncCoordinator(
-        token: token,
-        fallbackPath: pathHint,
-      );
+  await ref
+      .read(inviteAcceptProvider.notifier)
+      .lookupAndSyncCoordinator(token: token, fallbackPath: pathHint);
 }
 
 /// Post-frame helper for [ConsumerState] invite landing screens.

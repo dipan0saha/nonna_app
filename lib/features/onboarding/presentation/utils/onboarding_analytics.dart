@@ -16,10 +16,7 @@ class OnboardingAnalytics {
     required OnboardingStep step,
     required OnboardingPath path,
   }) {
-    return _analytics.logOnboardingStepViewed(
-      step: step.name,
-      path: path.name,
-    );
+    return _analytics.logOnboardingStepViewed(step: step.name, path: path.name);
   }
 
   Future<void> trackCompleted({required OnboardingPath path}) {

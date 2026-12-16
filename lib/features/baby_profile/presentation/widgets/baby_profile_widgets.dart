@@ -2,61 +2,53 @@ import 'package:flutter/material.dart';
 
 import 'package:nonna_app/core/themes/nonna_theme_extension.dart';
 import 'package:nonna_app/core/constants/spacing.dart';
+import 'package:nonna_app/core/widgets/nonna_surface.dart';
 import 'package:nonna_app/core/models/baby_membership.dart';
 import 'package:nonna_app/core/models/baby_profile.dart';
 
 /// Card displaying a baby profile summary (name, gender icon, birth status).
 class BabyProfileCard extends StatelessWidget {
-  const BabyProfileCard({
-    super.key,
-    required this.profile,
-  });
+  const BabyProfileCard({super.key, required this.profile});
 
   final BabyProfile profile;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return NonnaSurface(
       key: const Key('baby_profile_card'),
-      elevation: 2,
-      child: Padding(
-        padding: AppSpacing.cardPadding,
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: profile.gender.color.withValues(alpha: 0.2),
-              child: Icon(
-                profile.gender.icon,
-                color: profile.gender.color,
-              ),
+      padding: AppSpacing.cardPadding,
+      child: Row(
+        children: [
+          CircleAvatar(
+            backgroundColor: profile.gender.color.withValues(alpha: 0.2),
+            child: Icon(profile.gender.icon, color: profile.gender.color),
+          ),
+          AppSpacing.horizontalGapM,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  profile.name,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                AppSpacing.verticalGapXS,
+                Text(
+                  profile.isBorn
+                      ? 'Born ${_formatDate(profile.actualBirthDate!)}'
+                      : profile.expectedBirthDate != null
+                          ? 'Due ${_formatDate(profile.expectedBirthDate!)}'
+                          : 'Birth date unknown',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                ),
+              ],
             ),
-            AppSpacing.horizontalGapM,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    profile.name,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  AppSpacing.verticalGapXS,
-                  Text(
-                    profile.isBorn
-                        ? 'Born ${_formatDate(profile.actualBirthDate!)}'
-                        : profile.expectedBirthDate != null
-                            ? 'Due ${_formatDate(profile.expectedBirthDate!)}'
-                            : 'Birth date unknown',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -68,11 +60,7 @@ class BabyProfileCard extends StatelessWidget {
 
 /// Row widget representing a single membership with optional remove action.
 class FollowerListItem extends StatelessWidget {
-  const FollowerListItem({
-    super.key,
-    required this.membership,
-    this.onRemove,
-  });
+  const FollowerListItem({super.key, required this.membership, this.onRemove});
 
   final BabyMembership membership;
   final VoidCallback? onRemove;
@@ -131,7 +119,8 @@ class DeleteProfileDialog {
               onConfirm();
             },
             style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.error),
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: const Text('Delete'),
           ),
         ],

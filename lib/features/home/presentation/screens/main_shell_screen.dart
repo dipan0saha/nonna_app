@@ -10,10 +10,7 @@ import 'package:nonna_app/features/onboarding/presentation/providers/first_run_h
 
 /// Shell screen that hosts the 5 persistent tab destinations.
 class MainShellScreen extends ConsumerWidget {
-  const MainShellScreen({
-    super.key,
-    required this.navigationShell,
-  });
+  const MainShellScreen({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
@@ -27,10 +24,7 @@ class MainShellScreen extends ConsumerWidget {
       }
     }
 
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == current,
-    );
+    navigationShell.goBranch(index, initialLocation: index == current);
   }
 
   @override

@@ -96,14 +96,13 @@ class _OnboardingSignupScreenState
           displayName: onboardingEmailDisplayNamePlaceholder(email),
         );
 
-    if (mounted) setState(() => _isSubmitting = false);
-    if (!mounted || !success) return;
+    if (context.mounted) setState(() => _isSubmitting = false);
+    if (!context.mounted || !success) return;
 
     await ref.read(onboardingAnalyticsProvider).trackSignUp(method: 'email');
-
+    if (!context.mounted) return;
     await navigateAfterOnboardingAuth(
       ref: ref,
-      context: context,
       usedOAuth: false,
       isSignUp: true,
     );
@@ -112,13 +111,11 @@ class _OnboardingSignupScreenState
   Future<void> _signInWithOAuth(Future<void> Function() signIn) async {
     if (_isLoading) return;
     await signIn();
-    if (!mounted) return;
+    if (!context.mounted) return;
     final auth = ref.read(authProvider);
     if (auth.isAuthenticated) {
-      await ref.read(onboardingCoordinatorProvider.notifier).setUsedOAuth(true);
       await navigateAfterOnboardingAuth(
         ref: ref,
-        context: context,
         usedOAuth: true,
         isSignUp: true,
       );
@@ -163,7 +160,9 @@ class _OnboardingSignupScreenState
             Text(
               auth.errorMessage!,
               style: TextStyle(
-                  color: Theme.of(context).colorScheme.error, fontSize: 13),
+                color: Theme.of(context).colorScheme.error,
+                fontSize: 13,
+              ),
             ),
             const SizedBox(height: 12),
           ],

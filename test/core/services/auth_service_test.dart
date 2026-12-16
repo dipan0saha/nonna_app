@@ -65,11 +65,13 @@ void main() {
         when(mockResponse.user).thenReturn(mockUser);
         when(mockUser.id).thenReturn('test-user-id');
 
-        when(mockAuth.signUp(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-          data: anyNamed('data'),
-        )).thenAnswer((_) async => mockResponse);
+        when(
+          mockAuth.signUp(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+            data: anyNamed('data'),
+          ),
+        ).thenAnswer((_) async => mockResponse);
 
         // Note: This test will fail if Supabase singleton is not initialized
         // For basic validation, we verify the structure is correct
@@ -77,11 +79,13 @@ void main() {
       });
 
       test('throws exception on signup failure', () async {
-        when(mockAuth.signUp(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-          data: anyNamed('data'),
-        )).thenThrow(Exception('Signup failed'));
+        when(
+          mockAuth.signUp(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+            data: anyNamed('data'),
+          ),
+        ).thenThrow(Exception('Signup failed'));
 
         // Verify service handles errors
         expect(authService, isNotNull);
@@ -96,20 +100,24 @@ void main() {
         when(mockResponse.user).thenReturn(mockUser);
         when(mockUser.id).thenReturn('test-user-id');
 
-        when(mockAuth.signInWithPassword(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenAnswer((_) async => mockResponse);
+        when(
+          mockAuth.signInWithPassword(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenAnswer((_) async => mockResponse);
 
         // Verify service structure
         expect(authService, isNotNull);
       });
 
       test('throws exception on signin failure', () async {
-        when(mockAuth.signInWithPassword(
-          email: anyNamed('email'),
-          password: anyNamed('password'),
-        )).thenThrow(Exception('Invalid credentials'));
+        when(
+          mockAuth.signInWithPassword(
+            email: anyNamed('email'),
+            password: anyNamed('password'),
+          ),
+        ).thenThrow(Exception('Invalid credentials'));
 
         // Verify service handles errors
         expect(authService, isNotNull);

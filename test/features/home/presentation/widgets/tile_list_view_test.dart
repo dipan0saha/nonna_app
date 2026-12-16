@@ -55,8 +55,9 @@ void main() {
       expect(find.text('Something went wrong'), findsOneWidget);
     });
 
-    testWidgets('shows retry button when error and onRetry provided',
-        (tester) async {
+    testWidgets('shows retry button when error and onRetry provided', (
+      tester,
+    ) async {
       bool retried = false;
       await tester.pumpWidget(
         _build(error: 'Oops', onRetry: () => retried = true),
@@ -75,30 +76,28 @@ void main() {
       expect(find.text('photo_tile'), findsOneWidget);
     });
 
-    testWidgets('has tile_list_view key when tiles are present',
-        (tester) async {
+    testWidgets('has tile_list_view key when tiles are present', (
+      tester,
+    ) async {
       final tiles = [_makeTile('1', 'some_tile', 1)];
       await tester.pumpWidget(_build(tiles: tiles));
       expect(find.byKey(const Key('tile_list_view')), findsOneWidget);
     });
 
-    testWidgets('wraps list in RefreshIndicator when onRefresh provided',
-        (tester) async {
+    testWidgets('wraps list in RefreshIndicator when onRefresh provided', (
+      tester,
+    ) async {
       final tiles = [_makeTile('1', 'some_tile', 1)];
-      await tester.pumpWidget(
-        _build(
-          tiles: tiles,
-          onRefresh: () async {},
-        ),
-      );
+      await tester.pumpWidget(_build(tiles: tiles, onRefresh: () async {}));
       expect(
         find.byKey(const Key('tile_list_refresh_indicator')),
         findsOneWidget,
       );
     });
 
-    testWidgets('does not show RefreshIndicator when onRefresh is null',
-        (tester) async {
+    testWidgets('does not show RefreshIndicator when onRefresh is null', (
+      tester,
+    ) async {
       final tiles = [_makeTile('1', 'some_tile', 1)];
       await tester.pumpWidget(_build(tiles: tiles));
       expect(

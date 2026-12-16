@@ -31,9 +31,7 @@ void main() {
     });
 
     testWidgets('shows month/year header', (tester) async {
-      await tester.pumpWidget(
-        _buildCalendar(focusedMonth: DateTime(2024, 6)),
-      );
+      await tester.pumpWidget(_buildCalendar(focusedMonth: DateTime(2024, 6)));
       expect(find.text('June 2024'), findsOneWidget);
     });
 
@@ -53,8 +51,9 @@ void main() {
       );
     });
 
-    testWidgets('calls onMonthChanged with earlier month on prev tap',
-        (tester) async {
+    testWidgets('calls onMonthChanged with earlier month on prev tap', (
+      tester,
+    ) async {
       DateTime? changed;
       await tester.pumpWidget(
         _buildCalendar(
@@ -67,8 +66,9 @@ void main() {
       expect(changed!.month, equals(5));
     });
 
-    testWidgets('calls onMonthChanged with later month on next tap',
-        (tester) async {
+    testWidgets('calls onMonthChanged with later month on next tap', (
+      tester,
+    ) async {
       DateTime? changed;
       await tester.pumpWidget(
         _buildCalendar(
@@ -82,9 +82,7 @@ void main() {
     });
 
     testWidgets('renders day numbers in the grid', (tester) async {
-      await tester.pumpWidget(
-        _buildCalendar(focusedMonth: DateTime(2024, 6)),
-      );
+      await tester.pumpWidget(_buildCalendar(focusedMonth: DateTime(2024, 6)));
       // June has 30 days
       expect(find.text('1'), findsOneWidget);
       expect(find.text('30'), findsOneWidget);
@@ -111,8 +109,9 @@ void main() {
       expect(find.text('Sa'), findsOneWidget);
     });
 
-    testWidgets('shows event indicator dots for dates with events',
-        (tester) async {
+    testWidgets('shows event indicator dots for dates with events', (
+      tester,
+    ) async {
       final eventDate = DateTime(2024, 6, 10);
 
       await tester.pumpWidget(
@@ -123,8 +122,9 @@ void main() {
         ),
       );
 
-      final eventIndicatorKey =
-          Key('calendar_event_indicator_${eventDate.toIso8601String()}');
+      final eventIndicatorKey = Key(
+        'calendar_event_indicator_${eventDate.toIso8601String()}',
+      );
       expect(find.byKey(eventIndicatorKey), findsOneWidget);
     });
   });

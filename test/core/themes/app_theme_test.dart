@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nonna_app/core/themes/app_metrics.dart';
 import 'package:nonna_app/core/themes/app_theme.dart';
 import 'package:nonna_app/core/themes/colors.dart';
 
@@ -83,7 +84,7 @@ void main() {
         expect(theme.bottomNavigationBarTheme, isNotNull);
         expect(
           theme.bottomNavigationBarTheme.selectedItemColor,
-          AppColors.secondaryDark,
+          AppColors.primaryDark,
         );
         expect(
           theme.bottomNavigationBarTheme.unselectedItemColor,
@@ -92,61 +93,21 @@ void main() {
       });
     });
 
-    group('Dark Theme', () {
-      test('dark theme uses Material 3', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme, isNotNull);
-        expect(theme.brightness, Brightness.dark);
-        expect(theme.useMaterial3, isTrue);
-      });
-
-      test('dark theme has dark scaffold background', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.scaffoldBackgroundColor, AppColors.gray900);
-      });
-
-      test('dark theme has primary color', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.colorScheme.primary, AppColors.primary);
-      });
-
-      test('dark theme has dark surface color', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.colorScheme.surface, AppColors.gray800);
-      });
-
-      test('dark theme has text theme with light colors', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.textTheme, isNotNull);
-      });
-
-      test('dark theme app bar has dark background', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.appBarTheme.backgroundColor, AppColors.gray800);
-      });
-
-      test('dark theme card has dark background', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.cardTheme.color, AppColors.gray800);
-      });
-
-      test('dark theme input has dark fill color', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.inputDecorationTheme.fillColor, AppColors.gray800);
-      });
-    });
-
     group('Button Themes', () {
       test('elevated button has minimum size', () {
         final theme = AppTheme.lightTheme;
         final buttonStyle = theme.elevatedButtonTheme.style;
         expect(buttonStyle, isNotNull);
+        final minSize = buttonStyle!.minimumSize?.resolve({});
+        expect(minSize?.height, AppMetrics.buttonMinHeight);
       });
 
       test('outlined button has border', () {
         final theme = AppTheme.lightTheme;
         final buttonStyle = theme.outlinedButtonTheme.style;
         expect(buttonStyle, isNotNull);
+        final minSize = buttonStyle!.minimumSize?.resolve({});
+        expect(minSize?.height, AppMetrics.buttonMinHeight);
       });
 
       test('text button has no elevation', () {
@@ -246,12 +207,6 @@ void main() {
         expect(theme.primaryIconTheme, isNotNull);
         expect(theme.primaryIconTheme.color, AppColors.primaryDark);
       });
-
-      test('dark theme has icon theme with light colors', () {
-        final theme = AppTheme.darkTheme;
-        expect(theme.iconTheme, isNotNull);
-        expect(theme.iconTheme.color, AppColors.gray300);
-      });
     });
 
     group('Theme Integration', () {
@@ -259,22 +214,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: Text('Test'),
-            ),
-          ),
-        );
-
-        expect(find.text('Test'), findsOneWidget);
-      });
-
-      testWidgets('dark theme can be applied to app', (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.darkTheme,
-            home: const Scaffold(
-              body: Text('Test'),
-            ),
+            home: const Scaffold(body: Text('Test')),
           ),
         );
 

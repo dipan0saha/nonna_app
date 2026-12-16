@@ -8,6 +8,7 @@ import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 /// Tile widget that displays recent notifications with read/unread state.
 class NotificationsTile extends StatelessWidget {
@@ -34,7 +35,7 @@ class NotificationsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('notifications_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -103,11 +104,7 @@ class NotificationsTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -126,10 +123,7 @@ class NotificationsTile extends StatelessWidget {
     return Column(
       children: displayNotifications
           .map(
-            (n) => _NotificationItem(
-              notification: n,
-              onTap: onNotificationTap,
-            ),
+            (n) => _NotificationItem(notification: n, onTap: onNotificationTap),
           )
           .toList(),
     );

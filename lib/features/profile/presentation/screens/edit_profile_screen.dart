@@ -81,9 +81,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             .getPublicUrl('user-avatars', storagePath);
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error uploading photo: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error uploading photo: $e')));
         setState(() => _isUploadingPhoto = false);
         return;
       }

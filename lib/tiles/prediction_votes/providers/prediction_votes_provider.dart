@@ -62,8 +62,10 @@ class PredictionVotesNotifier extends Notifier<PredictionVotesState> {
 
   String? _currentBabyProfileId;
 
-  Future<void> load(
-      {required String babyProfileId, bool forceRefresh = false}) async {
+  Future<void> load({
+    required String babyProfileId,
+    bool forceRefresh = false,
+  }) async {
     if (state.isLoading && !forceRefresh) return;
 
     _currentBabyProfileId = babyProfileId;
@@ -81,12 +83,18 @@ class PredictionVotesNotifier extends Notifier<PredictionVotesState> {
       if (!ref.mounted) return;
 
       final votes = rawData.map((json) => Vote.fromJson(json)).toList();
-      state =
-          state.copyWith(isLoading: false, isSubmitting: false, votes: votes);
+      state = state.copyWith(
+        isLoading: false,
+        isSubmitting: false,
+        votes: votes,
+      );
     } catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(
-          isLoading: false, isSubmitting: false, error: e.toString());
+        isLoading: false,
+        isSubmitting: false,
+        error: e.toString(),
+      );
     }
   }
 

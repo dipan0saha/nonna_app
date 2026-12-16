@@ -41,8 +41,9 @@ class OwnerUpdateMarker {
     return OwnerUpdateMarker(
       id: json['id'] as String,
       babyProfileId: json['baby_profile_id'] as String,
-      tilesLastUpdatedAt:
-          DateTime.parse(json['tiles_last_updated_at'] as String),
+      tilesLastUpdatedAt: DateTime.parse(
+        json['tiles_last_updated_at'] as String,
+      ),
       updatedByUserId: json['updated_by_user_id'] as String,
       reason: json['reason'] as String?,
       createdAt: DateTime.parse(json['created_at'] as String),

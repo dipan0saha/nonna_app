@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nonna_app/core/constants/spacing.dart';
+import 'package:nonna_app/core/widgets/nonna_surface.dart';
 import 'package:nonna_app/core/enums/user_role.dart';
 import 'package:nonna_app/core/models/event.dart';
 import 'package:nonna_app/core/widgets/empty_state.dart';
@@ -28,11 +29,7 @@ import 'package:nonna_app/features/home/presentation/providers/user_baby_profile
 /// - Pull-to-refresh
 /// - Loading, error, and empty states
 class CalendarScreen extends ConsumerStatefulWidget {
-  const CalendarScreen({
-    super.key,
-    this.babyProfileId,
-    this.userRole,
-  });
+  const CalendarScreen({super.key, this.babyProfileId, this.userRole});
 
   /// The ID of the baby profile whose events to load
   final String? babyProfileId;
@@ -67,10 +64,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         UserRole.follower;
     if (babyProfileId != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(calendarScreenProvider.notifier).loadEvents(
-              babyProfileId: babyProfileId,
-              role: userRole,
-            );
+        ref
+            .read(calendarScreenProvider.notifier)
+            .loadEvents(babyProfileId: babyProfileId, role: userRole);
       });
     }
   }
@@ -80,12 +76,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 
   Future<void> _onAddEventTap(
-      UserRole effectiveRole, String babyProfileId) async {
+    UserRole effectiveRole,
+    String babyProfileId,
+  ) async {
     if (effectiveRole != UserRole.owner) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Only owners can add events.'),
-        ),
+        const SnackBar(content: Text('Only owners can add events.')),
       );
       return;
     }
@@ -93,10 +89,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final userId = ref.read(authProvider).user?.id ?? '';
     final created = await context.push(
       '/calendar/event/create',
-      extra: {
-        'babyProfileId': babyProfileId,
-        'createdByUserId': userId,
-      },
+      extra: {'babyProfileId': babyProfileId, 'createdByUserId': userId},
     );
 
     if (created == true && mounted) {
@@ -109,9 +102,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     // Listen to changes in the globally selected baby profile
     ref.listen<String?>(selectedBabyProfileProvider, (previous, next) {
       if (next != previous && next != null) {
-        ref.read(calendarScreenProvider.notifier).loadEvents(
-              babyProfileId: next,
-            );
+        ref
+            .read(calendarScreenProvider.notifier)
+            .loadEvents(babyProfileId: next);
       }
     });
 
@@ -119,7 +112,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         widget.babyProfileId ?? ref.watch(selectedBabyProfileProvider);
     final resolvedRole = currentBabyProfileId != null
         ? ref
-            .watch(currentUserRoleForBabyProfileProvider(currentBabyProfileId))
+            .watch(
+              currentUserRoleForBabyProfileProvider(currentBabyProfileId),
+            )
             .asData
             ?.value
         : null;
@@ -144,9 +139,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final hasSelectedDateEvents = state.eventsForSelectedDate.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Calendar'),
-      ),
+      appBar: AppBar(title: const Text('Calendar')),
       floatingActionButton: effectiveRole == UserRole.owner
           ? FloatingActionButton(
               key: const Key('add_event_fab'),
@@ -208,7 +201,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                 ),
-              ]
+              ],
             ],
           ),
         ),
@@ -252,9 +245,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
-      children: [
-        ...events.map((event) => _EventCard(event: event)),
-      ],
+      children: [...events.map((event) => _EventCard(event: event))],
     );
   }
 }
@@ -267,14 +258,13 @@ class _EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return NonnaSurface(
       margin: const EdgeInsets.only(bottom: AppSpacing.s),
+      padding: EdgeInsets.zero,
       child: ListTile(
         leading: const Icon(Icons.event),
         title: Text(event.title),
-        subtitle: Text(
-          DateFormat('h:mm a').format(event.startsAt),
-        ),
+        subtitle: Text(DateFormat('h:mm a').format(event.startsAt)),
         trailing: event.location != null
             ? const Icon(Icons.location_on_outlined, size: 16)
             : null,

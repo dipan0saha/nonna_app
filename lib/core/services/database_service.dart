@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../middleware/error_handler.dart';
 import '../network/interceptors/auth_interceptor.dart';
 import '../network/supabase_client.dart';
 
@@ -82,15 +81,12 @@ class DatabaseService {
     Map<String, dynamic> data, {
     String? onConflict,
   }) async {
-    return await _authInterceptor.executeWithRetry(
-      () async {
-        final query = onConflict != null
-            ? _client.from(table).upsert(data, onConflict: onConflict)
-            : _client.from(table).upsert(data);
-        return await query.select();
-      },
-      operationName: 'upserting into $table',
-    );
+    return await _authInterceptor.executeWithRetry(() async {
+      final query = onConflict != null
+          ? _client.from(table).upsert(data, onConflict: onConflict)
+          : _client.from(table).upsert(data);
+      return await query.select();
+    }, operationName: 'upserting into $table');
   }
 
   /// Upsert multiple rows into a table
@@ -103,15 +99,12 @@ class DatabaseService {
     List<Map<String, dynamic>> data, {
     String? onConflict,
   }) async {
-    return await _authInterceptor.executeWithRetry(
-      () async {
-        final query = onConflict != null
-            ? _client.from(table).upsert(data, onConflict: onConflict)
-            : _client.from(table).upsert(data);
-        return await query.select();
-      },
-      operationName: 'upserting multiple rows into $table',
-    );
+    return await _authInterceptor.executeWithRetry(() async {
+      final query = onConflict != null
+          ? _client.from(table).upsert(data, onConflict: onConflict)
+          : _client.from(table).upsert(data);
+      return await query.select();
+    }, operationName: 'upserting multiple rows into $table');
   }
 
   /// Delete data from a table
@@ -224,7 +217,8 @@ class DatabaseService {
         await _client.from(table).insert(batch);
 
         debugPrint(
-            '✅ Inserted batch ${i ~/ batchSize + 1} (${batch.length} items)');
+          '✅ Inserted batch ${i ~/ batchSize + 1} (${batch.length} items)',
+        );
       }
     }, operationName: 'in batch insert');
   }
@@ -243,14 +237,11 @@ class DatabaseService {
     required String column,
     required dynamic value,
   }) async {
-    return await _authInterceptor.executeWithRetry(
-      () async {
-        final response =
-            await _client.from(table).select('id').eq(column, value).limit(1);
-        return (response as List).isNotEmpty;
-      },
-      operationName: 'checking existence in $table',
-    );
+    return await _authInterceptor.executeWithRetry(() async {
+      final response =
+          await _client.from(table).select('id').eq(column, value).limit(1);
+      return (response as List).isNotEmpty;
+    }, operationName: 'checking existence in $table');
   }
 
   /// Count records in a table

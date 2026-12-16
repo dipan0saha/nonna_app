@@ -43,7 +43,7 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
 
   // Follower invite state
   List<BabyMembership> _followers = [];
-  Set<String> _selectedFollowerIds = {};
+  final Set<String> _selectedFollowerIds = {};
   bool _loadingFollowers = true;
 
   @override
@@ -123,8 +123,9 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
     if (_selectedFollowerIds.isEmpty) return;
 
     final supabaseClient = ref.read(supabaseClientProvider);
-    final selectedFollowers =
-        _followers.where((f) => _selectedFollowerIds.contains(f.userId));
+    final selectedFollowers = _followers.where(
+      (f) => _selectedFollowerIds.contains(f.userId),
+    );
 
     for (final follower in selectedFollowers) {
       try {
@@ -136,10 +137,7 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
             'title': "You're invited: ${_titleController.text.trim()}",
             'message':
                 'You have been invited to an event. Tap to view details.',
-            'data': {
-              'eventId': eventId,
-              'babyProfileId': widget.babyProfileId,
-            },
+            'data': {'eventId': eventId, 'babyProfileId': widget.babyProfileId},
           },
         );
       } catch (e) {
@@ -236,8 +234,10 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
         await widget.onSaveEvent!(payload);
       } else {
         final databaseService = ref.read(databaseServiceProvider);
-        final rows =
-            await databaseService.insert(SupabaseTables.events, payload);
+        final rows = await databaseService.insert(
+          SupabaseTables.events,
+          payload,
+        );
         final eventId = (rows.first as Map)['id'] as String;
         await _sendEventInvites(eventId);
       }
@@ -320,7 +320,8 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
                 contentPadding: EdgeInsets.zero,
                 title: const Text('End Date (optional)'),
                 subtitle: Text(
-                    _endsAt != null ? dateFormat.format(_endsAt!) : 'Not set'),
+                  _endsAt != null ? dateFormat.format(_endsAt!) : 'Not set',
+                ),
                 trailing: const Icon(Icons.calendar_today),
                 onTap: _pickEndDate,
               ),
@@ -359,8 +360,9 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
                   spacing: AppSpacing.xs,
                   runSpacing: AppSpacing.xs,
                   children: _followers.map((follower) {
-                    final isSelected =
-                        _selectedFollowerIds.contains(follower.userId);
+                    final isSelected = _selectedFollowerIds.contains(
+                      follower.userId,
+                    );
                     final label =
                         follower.displayName ?? follower.userId.substring(0, 8);
                     return FilterChip(

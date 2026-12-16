@@ -12,6 +12,7 @@ import 'package:nonna_app/core/enums/user_role.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 class RegistryListSmartTile extends ConsumerWidget {
   const RegistryListSmartTile({super.key});
@@ -24,9 +25,12 @@ class RegistryListSmartTile extends ConsumerWidget {
     final isOwner = role == UserRole.owner;
 
     if (state.isLoading) {
-      return Card(
-        child: Column(
-          children: List.generate(5, (_) => const ShimmerListTile()),
+      return TileCard(
+        child: Padding(
+          padding: AppSpacing.cardPadding,
+          child: Column(
+            children: List.generate(5, (_) => const ShimmerListTile()),
+          ),
         ),
       );
     }
@@ -35,7 +39,7 @@ class RegistryListSmartTile extends ConsumerWidget {
     final availableItems = items.where((item) => !item.isPurchased).toList();
     final purchasedItems = items.where((item) => item.isPurchased).toList();
 
-    return Card(
+    return TileCard(
       key: const Key('registry_list_smart_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -74,8 +78,9 @@ class RegistryListSmartTile extends ConsumerWidget {
                       itemWithStatus: itemWithStatus,
                       isOwner: isOwner,
                       onTap: () => context.push(
-                          AppRoutes.registryItemRoute(itemWithStatus.item.id),
-                          extra: itemWithStatus.item),
+                        AppRoutes.registryItemRoute(itemWithStatus.item.id),
+                        extra: itemWithStatus.item,
+                      ),
                       onTogglePurchase: () => ref
                           .read(registryScreenProvider.notifier)
                           .togglePurchase(itemWithStatus),
@@ -93,8 +98,9 @@ class RegistryListSmartTile extends ConsumerWidget {
                         itemWithStatus: itemWithStatus,
                         isOwner: isOwner,
                         onTap: () => context.push(
-                            AppRoutes.registryItemRoute(itemWithStatus.item.id),
-                            extra: itemWithStatus.item),
+                          AppRoutes.registryItemRoute(itemWithStatus.item.id),
+                          extra: itemWithStatus.item,
+                        ),
                         onTogglePurchase: () => ref
                             .read(registryScreenProvider.notifier)
                             .togglePurchase(itemWithStatus),
@@ -130,10 +136,7 @@ class _SectionHeader extends StatelessWidget {
           Container(
             width: 6,
             height: 6,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           AppSpacing.horizontalGapXS,
           Text(
@@ -221,9 +224,9 @@ class _RegistryItemRow extends StatelessWidget {
           Expanded(
             child: Text(
               item.name,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -279,10 +282,7 @@ class _PriorityBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: color.withValues(alpha: 0.4),
-          width: 1,
-        ),
+        border: Border.all(color: color.withValues(alpha: 0.4), width: 1),
       ),
       child: Text(
         'P$priority',

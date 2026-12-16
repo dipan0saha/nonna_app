@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../helpers/pump_localized_app.dart';
 
 import 'package:nonna_app/core/models/registry_purchase.dart';
 import 'package:nonna_app/core/widgets/shimmer_placeholder.dart';
@@ -28,7 +29,7 @@ Widget _buildWidget({
   VoidCallback? onRefresh,
   VoidCallback? onViewAll,
 }) {
-  return MaterialApp(
+  return localizedMaterialApp(
     home: Scaffold(
       body: RecentPurchasesTile(
         purchases: purchases,
@@ -59,8 +60,9 @@ void main() {
       expect(find.text('Fetch failed'), findsOneWidget);
     });
 
-    testWidgets('shows empty state when purchases list is empty',
-        (tester) async {
+    testWidgets('shows empty state when purchases list is empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget());
       expect(find.text('No recent purchases'), findsOneWidget);
     });
@@ -71,10 +73,7 @@ void main() {
     });
 
     testWidgets('shows purchases when provided', (tester) async {
-      final purchases = [
-        _makePurchase(id: 'p1'),
-        _makePurchase(id: 'p2'),
-      ];
+      final purchases = [_makePurchase(id: 'p1'), _makePurchase(id: 'p2')];
       await tester.pumpWidget(_buildWidget(purchases: purchases));
       expect(find.byKey(const Key('purchase_row_p1')), findsOneWidget);
       expect(find.byKey(const Key('purchase_row_p2')), findsOneWidget);
@@ -105,11 +104,14 @@ void main() {
       expect(tapped, equals(purchase));
     });
 
-    testWidgets('shows view all button when onViewAll is provided',
-        (tester) async {
+    testWidgets('shows view all button when onViewAll is provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(_buildWidget(onViewAll: () {}));
       expect(
-          find.byKey(const Key('recent_purchases_view_all')), findsOneWidget);
+        find.byKey(const Key('recent_purchases_view_all')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('hides view all button when onViewAll is null', (tester) async {

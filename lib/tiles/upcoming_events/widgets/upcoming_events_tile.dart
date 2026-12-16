@@ -11,6 +11,7 @@ import 'package:nonna_app/core/extensions/context_extensions.dart';
 import 'package:nonna_app/tiles/upcoming_events/models/event_with_rsvp.dart';
 import 'package:nonna_app/tiles/core/tile_icons.dart';
 import 'package:nonna_app/tiles/core/widgets/tile_header.dart';
+import 'package:nonna_app/tiles/core/widgets/tile_card.dart';
 
 export 'package:nonna_app/tiles/upcoming_events/models/event_with_rsvp.dart';
 
@@ -39,7 +40,7 @@ class UpcomingEventsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TileCard(
       key: const Key('upcoming_events_tile'),
       child: Padding(
         padding: AppSpacing.cardPadding,
@@ -77,11 +78,7 @@ class UpcomingEventsTile extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     if (isLoading) {
       return const Column(
-        children: [
-          ShimmerListTile(),
-          ShimmerListTile(),
-          ShimmerListTile(),
-        ],
+        children: [ShimmerListTile(), ShimmerListTile(), ShimmerListTile()],
       );
     }
 
@@ -162,9 +159,9 @@ class _EventCard extends StatelessWidget {
                           child: Text(
                             event.location!,
                             style: context.textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -200,11 +197,7 @@ class _RsvpBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: status.displayName,
-      child: Icon(
-        status.icon,
-        size: 18,
-        color: status.color,
-      ),
+      child: Icon(status.icon, size: 18, color: status.color),
     );
   }
 }

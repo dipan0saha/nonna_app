@@ -78,10 +78,7 @@ class TileHeader extends StatelessWidget {
               ),
           ],
         ),
-        if (bottom != null) ...[
-          AppSpacing.verticalGapXS,
-          bottom!,
-        ],
+        if (bottom != null) ...[AppSpacing.verticalGapXS, bottom!],
       ],
     );
   }

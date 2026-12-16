@@ -61,9 +61,9 @@ class _CreateBabyProfileScreenState
 
   Future<void> _create() async {
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Baby name is required')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Baby name is required')));
       return;
     }
 
@@ -81,10 +81,9 @@ class _CreateBabyProfileScreenState
       } else {
         ref.read(selectedBabyProfileProvider.notifier).select(profile.id);
         ref.invalidate(userBabyProfilesProvider);
-        ref.read(homeScreenProvider.notifier).switchBabyProfile(
-              babyProfileId: profile.id,
-              role: UserRole.owner,
-            );
+        ref
+            .read(homeScreenProvider.notifier)
+            .switchBabyProfile(babyProfileId: profile.id, role: UserRole.owner);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Baby profile created successfully!')),
         );
@@ -114,10 +113,7 @@ class _CreateBabyProfileScreenState
               textInputAction: TextInputAction.next,
             ),
             AppSpacing.verticalGapM,
-            Text(
-              'Gender',
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            Text('Gender', style: Theme.of(context).textTheme.labelLarge),
             AppSpacing.verticalGapXS,
             SegmentedButton<Gender>(
               segments: Gender.values

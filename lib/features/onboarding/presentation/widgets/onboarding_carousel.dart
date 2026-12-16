@@ -61,8 +61,9 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
 
   PageController get _controller =>
       widget.controller ??
-      (_internalController ??=
-          PageController(initialPage: widget.currentIndex));
+      (_internalController ??= PageController(
+        initialPage: widget.currentIndex,
+      ));
 
   @override
   void dispose() {
@@ -119,6 +120,12 @@ class OnboardingSegmentedControl extends StatelessWidget {
     required this.isLeftSelected,
     required this.onLeftTap,
     required this.onRightTap,
+    this.leftSegmentKey,
+    this.rightSegmentKey,
+    this.leftSelectedBackgroundColor,
+    this.rightSelectedBackgroundColor,
+    this.leftSelectedForegroundColor,
+    this.rightSelectedForegroundColor,
   });
 
   final String leftLabel;
@@ -126,9 +133,16 @@ class OnboardingSegmentedControl extends StatelessWidget {
   final bool isLeftSelected;
   final VoidCallback onLeftTap;
   final VoidCallback onRightTap;
+  final Key? leftSegmentKey;
+  final Key? rightSegmentKey;
+  final Color? leftSelectedBackgroundColor;
+  final Color? rightSelectedBackgroundColor;
+  final Color? leftSelectedForegroundColor;
+  final Color? rightSelectedForegroundColor;
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.nonnaTheme;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: Theme.of(context).colorScheme.outline),
@@ -137,14 +151,24 @@ class OnboardingSegmentedControl extends StatelessWidget {
       child: Row(
         children: [
           _Segment(
+            segmentKey: leftSegmentKey,
             label: leftLabel,
             selected: isLeftSelected,
             onTap: onLeftTap,
+            selectedBackgroundColor:
+                leftSelectedBackgroundColor ?? theme.sageTint,
+            selectedForegroundColor:
+                leftSelectedForegroundColor ?? theme.sageDark,
           ),
           _Segment(
+            segmentKey: rightSegmentKey,
             label: rightLabel,
             selected: !isLeftSelected,
             onTap: onRightTap,
+            selectedBackgroundColor:
+                rightSelectedBackgroundColor ?? theme.sageTint,
+            selectedForegroundColor:
+                rightSelectedForegroundColor ?? theme.sageDark,
           ),
         ],
       ),
@@ -154,25 +178,33 @@ class OnboardingSegmentedControl extends StatelessWidget {
 
 class _Segment extends StatelessWidget {
   const _Segment({
+    this.segmentKey,
     required this.label,
     required this.selected,
     required this.onTap,
+    required this.selectedBackgroundColor,
+    required this.selectedForegroundColor,
   });
 
+  final Key? segmentKey;
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final Color selectedBackgroundColor;
+  final Color selectedForegroundColor;
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: GestureDetector(
+        key: segmentKey,
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: selected ? context.nonnaTheme.sageTint : Colors.transparent,
+            color: selected ? selectedBackgroundColor : Colors.transparent,
             borderRadius: BorderRadius.circular(AppMetrics.fieldRadius),
           ),
           alignment: Alignment.center,
@@ -180,9 +212,8 @@ class _Segment extends StatelessWidget {
             label,
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w600,
-              color: selected
-                  ? context.nonnaTheme.sageDark
-                  : context.nonnaTheme.muted,
+              color:
+                  selected ? selectedForegroundColor : context.nonnaTheme.muted,
             ),
           ),
         ),
@@ -191,25 +222,44 @@ class _Segment extends StatelessWidget {
   }
 }
 
+/// Optional selected-state colors for one pill in [OnboardingPillSelect].
+class OnboardingPillSelectedStyle {
+  const OnboardingPillSelectedStyle({
+    required this.background,
+    required this.border,
+    required this.foreground,
+  });
+
+  final Color background;
+  final Color border;
+  final Color foreground;
+}
+
 class OnboardingPillSelect extends StatelessWidget {
   const OnboardingPillSelect({
     super.key,
     required this.options,
     required this.selectedIndex,
     required this.onSelected,
+    this.selectedStyleForIndex,
   });
 
   final List<String> options;
   final int? selectedIndex;
   final ValueChanged<int> onSelected;
 
+  /// When non-null for a selected index, overrides default sage styling.
+  final OnboardingPillSelectedStyle? Function(int index)? selectedStyleForIndex;
+
   @override
   Widget build(BuildContext context) {
+    final theme = context.nonnaTheme;
     return Wrap(
       spacing: 10,
       runSpacing: 10,
       children: List.generate(options.length, (index) {
         final selected = selectedIndex == index;
+        final override = selected ? selectedStyleForIndex?.call(index) : null;
         return GestureDetector(
           onTap: () => onSelected(index),
           child: AnimatedContainer(
@@ -217,12 +267,12 @@ class OnboardingPillSelect extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             decoration: BoxDecoration(
               color: selected
-                  ? context.nonnaTheme.sageTint
+                  ? (override?.background ?? theme.sageTint)
                   : Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(999),
               border: Border.all(
                 color: selected
-                    ? context.nonnaTheme.sageDark
+                    ? (override?.border ?? theme.sageDark)
                     : Theme.of(context).colorScheme.outline,
               ),
             ),
@@ -231,7 +281,7 @@ class OnboardingPillSelect extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 color: selected
-                    ? context.nonnaTheme.sageDark
+                    ? (override?.foreground ?? theme.sageDark)
                     : Theme.of(context).colorScheme.onSurface,
               ),
             ),
@@ -254,33 +304,40 @@ class OnboardingChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  static TextStyle _chipTextStyle(BuildContext context, bool selected) {
+    final base = Theme.of(context).textTheme.labelLarge;
+    return (base ?? const TextStyle()).copyWith(
+      fontSize: 13,
+      fontWeight: FontWeight.w600,
+      color: selected
+          ? context.nonnaTheme.primaryButtonForeground
+          : Theme.of(context).colorScheme.onSurface,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected
-              ? Theme.of(context).colorScheme.primary
-              : Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(
+    final borderRadius = BorderRadius.circular(999);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: borderRadius,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
             color: selected
                 ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.outline,
+                : Theme.of(context).colorScheme.surface,
+            borderRadius: borderRadius,
+            border: Border.all(
+              color: selected
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.outline,
+            ),
           ),
-        ),
-        child: Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: selected
-                ? context.nonnaTheme.primaryButtonForeground
-                : Theme.of(context).colorScheme.onSurface,
-          ),
+          child: Text(label, style: _chipTextStyle(context, selected)),
         ),
       ),
     );
@@ -320,11 +377,11 @@ class OnboardingMomentCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.baloo2(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
           ),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: children),
